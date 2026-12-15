@@ -1,7 +1,7 @@
 name: Web image
 
-# The web app + Caddy as one image, ghcr.io/<owner>/tubehaus-web (Dockerfile.web), for amd64 and arm64.
-# It only copies files, so one runner builds both. App stores run it next to ghcr.io/<owner>/tubehaus.
+# The web app + Caddy as one image, ghcr.io/<owner>/enhanceyt-web (Dockerfile.web), for amd64 and arm64.
+# It only copies files, so one runner builds both. App stores run it next to ghcr.io/<owner>/enhanceyt.
 # With the secrets DOCKERHUB_USERNAME and DOCKERHUB_TOKEN, both images are also copied to Docker Hub.
 on:
   release:
@@ -13,7 +13,7 @@ permissions:
   packages: write
 
 env:
-  IMAGE: ghcr.io/${{ github.repository_owner }}/tubehaus-web
+  IMAGE: ghcr.io/${{ github.repository_owner }}/enhanceyt-web
 
 jobs:
   web:
@@ -46,10 +46,10 @@ jobs:
           platforms: linux/amd64,linux/arm64
           labels: |
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
-            org.opencontainers.image.description=The TubeHaus web app and its Caddy front door, the one port you open. Needs the tubehaus server image
+            org.opencontainers.image.description=The EnhanceYT web app and its Caddy front door, the one port you open. Needs the enhanceyt server image
             org.opencontainers.image.licenses=AGPL-3.0
           annotations: |
-            index:org.opencontainers.image.description=The TubeHaus web app and its Caddy front door, the one port you open. Needs the tubehaus server image
+            index:org.opencontainers.image.description=The EnhanceYT web app and its Caddy front door, the one port you open. Needs the enhanceyt server image
             index:org.opencontainers.image.source=https://github.com/${{ github.repository }}
           tags: |
             ${{ env.IMAGE }}:latest
@@ -66,7 +66,7 @@ jobs:
         run: |
           if [ -z "$DH_USER" ] || [ -z "$DH_TOKEN" ]; then echo "no Docker Hub secrets: skipped"; exit 0; fi
           echo "$DH_TOKEN" | docker login docker.io -u "$DH_USER" --password-stdin
-          for name in tubehaus tubehaus-web; do
+          for name in enhanceyt enhanceyt-web; do
             tags="-t docker.io/$DH_USER/$name:latest"
             [ "$V" != "dev" ] && tags="$tags -t docker.io/$DH_USER/$name:$V"
             # the server image is built by image.yml at the same time: wait until this release's tag is there

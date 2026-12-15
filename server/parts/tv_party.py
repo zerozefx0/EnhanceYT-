@@ -1,4 +1,4 @@
-# TubeHaus server, part "tv_party": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "tv_party": loaded by enhanceyt_server.py into its one namespace, in order
 # ---------- "send to TV": open screens long-poll for commands, a phone posts them ----------
 cast_cond = threading.Condition()
 cast_devs = {}     # device id -> {"name", "tv", "seen"}

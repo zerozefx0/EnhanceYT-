@@ -1,4 +1,4 @@
-# TubeHaus server, part "server_settings": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "server_settings": loaded by enhanceyt_server.py into its one namespace, in order
 # ---------- first start and the server settings page (/y/server.html) ----------
 # A new server (no config.json, nothing set in .env, no library or accounts yet) asks how it will be used
 # before anything else: alone, a family with accounts, anyone (public) or no sign-in at all. Whoever opens
@@ -12,7 +12,7 @@ SETTING_SECRETS = ("HT_OIDC_CLIENT_SECRET",)
 
 
 def _installed_before():
-    if any((os.environ.get(k) or "").strip() for k in SETTING_KEYS + ("TUBEHAUS_AUTH",)):
+    if any((os.environ.get(k) or "").strip() for k in SETTING_KEYS + ("ENHANCEYT_AUTH",)):
         return True
     return any(os.path.exists(x) for x in (USERS, YTLIB, SHORTS))
 
@@ -96,8 +96,8 @@ def settings_view():
     for k in SETTING_KEYS:
         v = env(k, "")
         vals[k] = "" if k in SETTING_SECRETS else v
-    auth = (os.environ.get("TUBEHAUS_AUTH") or "").strip()
-    if auth:                      # TUBEHAUS_AUTH decides accounts (env_fixed): show what it decided
+    auth = (os.environ.get("ENHANCEYT_AUTH") or "").strip()
+    if auth:                      # ENHANCEYT_AUTH decides accounts (env_fixed): show what it decided
         vals["HT_ACCOUNTS"] = "1" if auth == "accounts" else "0"
     return {"values": vals, "secrets": {k: bool(env(k, "")) for k in SETTING_SECRETS},
             "fixed": [k for k in SETTING_KEYS if env_fixed(k)], "owner": settings_owner() if ACCOUNTS else None,
@@ -206,7 +206,7 @@ def settings_save(b):
             else:
                 d.pop("admin_salt", None)
                 d.pop("admin_hash", None)
-        accounts_on = (os.environ.get("TUBEHAUS_AUTH") or "").strip() == "accounts" or (
+        accounts_on = (os.environ.get("ENHANCEYT_AUTH") or "").strip() == "accounts" or (
             not env_fixed("HT_ACCOUNTS") and d.get("HT_ACCOUNTS") == "1")
         made = None
         # accounts turned on with none there yet: the owner's account comes with it (else a stranger could be first)

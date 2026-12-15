@@ -1,4 +1,4 @@
-# TubeHaus server, part "feed": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "feed": loaded by enhanceyt_server.py into its one namespace, in order
 # ---------- live now: RSS lists a channel's 15 newest uploads, so a stream that began hours or days ago
 # (a 24/7 radio, a news channel's live desk) is not in it, and one that is shows as a plain upload (#237).
 # The channel's Live tab says what is live right now. It is read every refresh for channels that streamed

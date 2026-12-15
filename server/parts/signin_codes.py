@@ -1,4 +1,4 @@
-# TubeHaus server, part "signin_codes": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "signin_codes": loaded by enhanceyt_server.py into its one namespace, in order
 # ---------- signing a device in with a code (a TV, a shared computer), allowed from a phone ----------
 # The waiting device asks for a code and shows it with a QR code of <server>/activate?c=CODE. Someone signed in
 # opens that on a phone or computer, sees what is asking and presses Allow; the waiting device, asking every few
@@ -22,13 +22,13 @@ CODE_TOO_MANY = "Too many attempts. Please wait a few minutes"
 # what a device says it is, only ever from these lists (nothing the requester wrote reaches the page)
 _DEV_SYSTEMS = (
     (r"Tizen", "tv", "Samsung TV"), (r"Web0S|webOS|NetCast", "tv", "LG TV"), (r"AFT[A-Z]", "tv", "Fire TV"),
-    (r"CrKey", "tv", "Chromecast"), (r"Android ?TV|Google ?TV|BRAVIA|TubeHausTV|HomeTubeTV", "tv", "Android TV"),
+    (r"CrKey", "tv", "Chromecast"), (r"Android ?TV|Google ?TV|BRAVIA|EnhanceYTTV|HomeTubeTV", "tv", "Android TV"),
     (r"SMART-TV|SmartTV|HbbTV", "tv", "Smart TV"), (r"iPhone|iPod", "phone", "iPhone"), (r"iPad", "tablet", "iPad"),
     (r"Android.*Mobile", "phone", "Android"), (r"Android", "tablet", "Android"), (r"Windows", "computer", "Windows"),
     (r"CrOS", "computer", "ChromeOS"), (r"Macintosh|Mac OS X", "computer", "macOS"), (r"Linux|X11", "computer", "Linux"),
 )
 _DEV_BROWSERS = (
-    (r"TubeHaus|HomeTube", "TubeHaus"), (r"Edg(e|A|iOS)?/", "Edge"), (r"SamsungBrowser", "Samsung Internet"),
+    (r"EnhanceYT|HomeTube", "EnhanceYT"), (r"Edg(e|A|iOS)?/", "Edge"), (r"SamsungBrowser", "Samsung Internet"),
     (r"OPR/|Opera|OPiOS", "Opera"), (r"Firefox/|FxiOS", "Firefox"), (r"Chrome/|CriOS|Chromium", "Chrome"),
     (r"Safari/", "Safari"),
 )

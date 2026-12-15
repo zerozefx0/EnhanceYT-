@@ -1,4 +1,4 @@
-# TubeHaus server, part "engine_playlists_comments": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "engine_playlists_comments": loaded by enhanceyt_server.py into its one namespace, in order
 # ---- playlists and mixes ----
 eng_pl_heads = {}        # (playlist, hl) -> (time, its page 1's header and metadata): what its later pages show on top
 

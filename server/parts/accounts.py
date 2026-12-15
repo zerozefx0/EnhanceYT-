@@ -1,4 +1,4 @@
-# TubeHaus server, part "accounts": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "accounts": loaded by enhanceyt_server.py into its one namespace, in order
 # ---------- accounts: sign-up required on a public instance ----------
 # Users live in STATE/users.json as PBKDF2-SHA256 hashes (600k rounds, random salt). A session
 # is an HMAC-signed cookie (user, expiry, password generation); the key never leaves the server.
@@ -12,7 +12,7 @@ COOKIE = "th_session"
 OIDC_COOKIE = "th_oidc"
 auth_lk = threading.Lock()
 auth_tries = {}      # key -> [timestamps] for sign-up / login rate limits
-basic_fails = {}     # address -> times Caddy's basic_auth refused a password from it (TUBEHAUS_AUTH=basic)
+basic_fails = {}     # address -> times Caddy's basic_auth refused a password from it (ENHANCEYT_AUTH=basic)
 USERNAME = re.compile(r"[a-z0-9_]{3,24}")
 
 

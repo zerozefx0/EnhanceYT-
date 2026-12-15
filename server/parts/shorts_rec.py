@@ -1,4 +1,4 @@
-# TubeHaus server, part "shorts_rec": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "shorts_rec": loaded by enhanceyt_server.py into its one namespace, in order
 # ---------- Shorts recommendations, learned on this server only ----------
 # No Google account and no cloud: every Short you watch reports how long you watched it,
 # whether you looped, liked, disliked or swiped away. That moves a score per channel and

@@ -1,4 +1,4 @@
-# TubeHaus server, part "music": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "music": loaded by enhanceyt_server.py into its one namespace, in order
 def _best_img(o):
     """the largest picture anywhere below o"""
     best, bw = "", -1

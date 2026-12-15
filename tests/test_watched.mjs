@@ -240,8 +240,8 @@ assert.equal(libAll().wl.length, wlBefore + 1);
 assert.equal(libAll().likes.length, likesBefore + 2);
 assert.deepEqual(libMerge(imp), { format: "video-list", subs: 0, hist: 0, playlists: 0, wl: 0, likes: 0 });   // the same file again
 // a video twice in one import is added and counted once, as on the server
-assert.deepEqual(libMerge({ format: "tubehaus-backup", wl: [{ id: VID_B }, { id: VID_B }], hist: [{ id: VID_B, at: 1 }, { id: VID_B, at: 2 }] }),
-  { format: "tubehaus-backup", subs: 0, hist: 1, playlists: 0, wl: 1, likes: 0 });
+assert.deepEqual(libMerge({ format: "enhanceyt-backup", wl: [{ id: VID_B }, { id: VID_B }], hist: [{ id: VID_B, at: 1 }, { id: VID_B, at: 2 }] }),
+  { format: "enhanceyt-backup", subs: 0, hist: 1, playlists: 0, wl: 1, likes: 0 });
 assert.equal(libAll().wl.filter((x) => x.id === VID_B).length, 1);
 assert.equal(libAll().hist.filter((x) => x.id === VID_B).length, 1);
 const full = libAll();
@@ -274,7 +274,7 @@ assert.equal(libFillTitles({ [VID_B]: { id: VID_B, title: "Fits" } }), true);
 assert.equal(libAll().hist[0].title, "Fits");
 
 // 12) The same backup twice adds no playlist: compared as kept ("Imported" for no title, 5,000 videos at most), as on the server
-const plBackup = { format: "tubehaus-backup", playlists: [
+const plBackup = { format: "enhanceyt-backup", playlists: [
   { title: "", items: [{ id: VID_A }] },
   { title: "Big", items: Array.from({ length: 5001 }, (_, i) => ({ id: "p" + String(i).padStart(10, "0") })) },
   { title: "Twice", items: [{ id: VID_B }] }, { title: "Twice", items: [{ id: VID_B }] }] };

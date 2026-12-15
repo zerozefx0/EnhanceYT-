@@ -5,7 +5,7 @@ body:
   - type: dropdown
     id: platform
     attributes:
-      label: Which TubeHaus?
+      label: Which EnhanceYT?
       description: Pick every one where it happens
       multiple: true
       options:
@@ -57,5 +57,5 @@ body:
     id: logs
     attributes:
       label: Logs
-      description: "`docker compose logs tubehaus --tail 100` (and the output of `--doctor`, see Troubleshooting). Remove anything private."
+      description: "`docker compose logs enhanceyt --tail 100` (and the output of `--doctor`, see Troubleshooting). Remove anything private."
       render: text

@@ -1,4 +1,4 @@
-# TubeHaus server, part "engine_search_channels": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "engine_search_channels": loaded by enhanceyt_server.py into its one namespace, in order
 # ---- search ----
 _FEATURES = {"hd": 4, "subtitles": 5, "creative_commons": 6, "3d": 7, "live": 8, "purchased": 9, "4k": 14, "360": 15,
              "location": 23, "hdr": 25, "vr180": 26}

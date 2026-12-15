@@ -1,4 +1,4 @@
-# TubeHaus server, part "googlevideo": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "googlevideo": loaded by enhanceyt_server.py into its one namespace, in order
 def gv_url(path):
     """/companion/videoplayback?<query>&host=<YouTube's host> (the stream addresses the web player and the apps use) ->
     YouTube's address of that stream, or None when it isn't one"""

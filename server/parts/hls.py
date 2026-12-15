@@ -1,4 +1,4 @@
-# TubeHaus server, part "hls": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "hls": loaded by enhanceyt_server.py into its one namespace, in order
 # ---------- HLS for ordinary videos (the iPad/iPhone app) ----------
 # Apple's player plays HLS, not DASH, and YouTube's own HLS is only handed to its
 # iOS client. The same MP4 streams the DASH manifest lists work as HLS too: each

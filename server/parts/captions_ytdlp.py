@@ -1,4 +1,4 @@
-# TubeHaus server, part "captions_ytdlp": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "captions_ytdlp": loaded by enhanceyt_server.py into its one namespace, in order
 # ---------- captions through yt-dlp when YouTube refuses the engine's ----------
 # YouTube answers caption requests from one address with 429 for hours at a time (the engine's and
 # yt-dlp's over the proxy alike). Then yt-dlp fetches the same track over this server's own line (then

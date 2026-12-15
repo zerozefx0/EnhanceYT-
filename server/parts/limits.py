@@ -1,4 +1,4 @@
-# TubeHaus server, part "limits": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "limits": loaded by enhanceyt_server.py into its one namespace, in order
 # ---------- usage counts (public instances only) ----------
 # How many people visit and watch, per hour, so the operator can see how the instance is used.
 # Only numbers are kept: no addresses, accounts or videos. People are told apart within an hour
@@ -166,7 +166,7 @@ def feed_for(chs):
 
 
 # The personal parts (library, history, downloads, casting, sign-in, usage) answer only pages of
-# TubeHaus' own address: another web site open in the same browser can neither read nor change
+# EnhanceYT' own address: another web site open in the same browser can neither read nor change
 # them. The playback parts below stay open to every origin, like Invidious' API, because players
 # on other origins (Invidious' own page for live streams) load them.
 # Requests are routed by how their path ends or what it contains, so a path is open only when it is

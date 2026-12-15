@@ -1,4 +1,4 @@
-# TubeHaus server, part "handler": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "handler": loaded by enhanceyt_server.py into its one namespace, in order
 class H(BaseHTTPRequestHandler):
     # Invidious re-dialled TCP for every companion call under HTTP/1.0; 1.1 keeps
     # the socket. Every reply below either sends a real Content-Length or sets
@@ -123,7 +123,7 @@ class H(BaseHTTPRequestHandler):
         return hops[0]                     # all private: someone at home, as the first proxy saw them
 
     def basic_guard(self, p):
-        """TUBEHAUS_AUTH=basic: Caddy's basic_auth has no limit on wrong passwords, so Caddy asks here first
+        """ENHANCEYT_AUTH=basic: Caddy's basic_auth has no limit on wrong passwords, so Caddy asks here first
         (/api/p/auth/basic-gate, only for requests that carry a password) and tells us each one it refused
         (/api/p/auth/basic-fail, from its handle_errors). 10 wrong in 10 minutes from one address: "too many"
         until the oldest of them is 10 minutes old. True when the request was one of these two and has been answered."""

@@ -1,9 +1,9 @@
-# A hardened public TubeHaus: Anubis bot check, sign-up wall, load limits, nothing kept about
+# A hardened public EnhanceYT: Anubis bot check, sign-up wall, load limits, nothing kept about
 # visitors' viewing. Run from the repo root:
-#   cp .env.example .env    (set TUBEHAUS_SITE / TUBEHAUS_URL and ANUBIS_KEY)
+#   cp .env.example .env    (set ENHANCEYT_SITE / ENHANCEYT_URL and ANUBIS_KEY)
 #   docker compose --env-file .env -f deploy/docker-compose.public.yml up -d
 # Also firewall the box so the containers reach the internet only (see "Running a public instance").
-name: tubehaus-public
+name: enhanceyt-public
 
 x-hardening: &hard
   restart: unless-stopped
@@ -24,9 +24,9 @@ services:
       - "443:443"
       - "443:443/udp"
     environment:
-      TUBEHAUS_SITE: ${TUBEHAUS_SITE}
+      ENHANCEYT_SITE: ${ENHANCEYT_SITE}
     volumes:
-      - ./Caddyfile.public:/etc/caddy/Caddyfile:ro${TUBEHAUS_MOUNT_LABEL:-}
+      - ./Caddyfile.public:/etc/caddy/Caddyfile:ro${ENHANCEYT_MOUNT_LABEL:-}
       - ../web:/srv/web:ro
       - caddy-data:/data
       - caddy-config:/config
@@ -47,7 +47,7 @@ services:
       ED25519_PRIVATE_KEY_HEX: ${ANUBIS_KEY}       # openssl rand -hex 32; keeps passes valid across restarts
       SERVE_ROBOTS_TXT: "false"
     volumes:
-      - ./anubis-policy.yaml:/policy.yaml:ro${TUBEHAUS_MOUNT_LABEL:-}
+      - ./anubis-policy.yaml:/policy.yaml:ro${ENHANCEYT_MOUNT_LABEL:-}
     cap_drop: [ALL]
     read_only: true
     networks: [pub]
@@ -55,22 +55,22 @@ services:
     mem_limit: 256m
     pids_limit: 256
 
-  tubehaus:
+  enhanceyt:
     <<: *hard
-    image: ghcr.io/biolend83/tubehaus:latest
+    image: ghcr.io/biolend83/enhanceyt:latest
     cap_add: [NET_ADMIN]       # WARP sets up its own routing, inside this container only
     init: true                 # reaps finished helper processes (yt-dlp, ffmpeg)
     environment:
-      HT_PUBLIC_URL: ${TUBEHAUS_URL}
+      HT_PUBLIC_URL: ${ENHANCEYT_URL}
       HT_PUBLIC_MODE: "1"
       HT_ACCOUNTS: "1"
-      HT_MAX_VIEWERS: ${TUBEHAUS_MAX_VIEWERS:-15}
-      HT_ADMIN_TOKEN: ${TUBEHAUS_ADMIN_TOKEN:-}     # opens /y/admin.html (usage counts); empty = off
-      HT_MAX_HEIGHT: ${TUBEHAUS_MAX_HEIGHT:-720}
-      HT_RATE_PER_MIN: ${TUBEHAUS_RATE_PER_MIN:-120}
+      HT_MAX_VIEWERS: ${ENHANCEYT_MAX_VIEWERS:-15}
+      HT_ADMIN_TOKEN: ${ENHANCEYT_ADMIN_TOKEN:-}     # opens /y/admin.html (usage counts); empty = off
+      HT_MAX_HEIGHT: ${ENHANCEYT_MAX_HEIGHT:-720}
+      HT_RATE_PER_MIN: ${ENHANCEYT_RATE_PER_MIN:-120}
       HT_MAX_CONNECTIONS: "128"
       HT_WHISPER_BIN: ""          # live captions use a whole CPU core; off on a public instance
-      HT_SUB_LANG: ${TUBEHAUS_SUB_LANG:-en}
+      HT_SUB_LANG: ${ENHANCEYT_SUB_LANG:-en}
     volumes:
       - data:/data
       - warp:/var/lib/cloudflare-warp
@@ -82,7 +82,7 @@ services:
   bgutil:
     <<: *hard
     image: brainicism/bgutil-ytdlp-pot-provider
-    network_mode: "service:tubehaus"
+    network_mode: "service:enhanceyt"
     cpus: 0.5
     mem_limit: 512m
     pids_limit: 256

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""TubeHaus server - the API behind the TubeHaus web app.
+"""EnhanceYT server - the API behind the EnhanceYT web app.
 
 It asks YouTube itself (the built-in engine below, which answers in Invidious' API shapes, so
 the web app and the apps' server mode read it as they read Invidious) and adds:
@@ -8,7 +8,7 @@ the web app and the apps' server mode read it as they read Invidious) and adds:
   * YouTube live streams as HLS, with segments pulled ahead of the player;
   * live captions transcribed on the fly with whisper.cpp;
   * machine-translated subtitles for videos that have none in your language;
-  * "send to TV": a phone starts playback on another open TubeHaus screen;
+  * "send to TV": a phone starts playback on another open EnhanceYT screen;
   * high-quality offline save (separate video + audio merged with ffmpeg);
   * a cache in front of /api/v1/videos so clicks answer instantly.
 
@@ -48,5 +48,5 @@ if __name__ == "__main__":
     threading.Thread(target=autosave_loop, name="autosave", daemon=True).start()
     threading.Thread(target=mem_gc_loop, name="mem-gc", daemon=True).start()
     threading.Thread(target=stats_loop, daemon=True).start()
-    log("start", "TubeHaus server on %s:%d, built-in YouTube engine%s" % (BIND[0], BIND[1], ", through " + YT_PROXY if YT_PROXY else ""), every=0)
+    log("start", "EnhanceYT server on %s:%d, built-in YouTube engine%s" % (BIND[0], BIND[1], ", through " + YT_PROXY if YT_PROXY else ""), every=0)
     Server(BIND, H).serve_forever()

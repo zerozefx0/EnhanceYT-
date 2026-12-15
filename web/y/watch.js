@@ -708,7 +708,7 @@ function renderPlaylistPanel(page) {
 }
 
 // ---------------------------------------------------------------- side panel: transcript / chapters
-// (the transcript's language picker and download came from Vildor Pierre's fork, micronlogivdev/tubehaus)
+// (the transcript's language picker and download came from Vildor Pierre's fork, micronlogivdev/enhanceyt)
 const vttSec = (s) => s.split(":").reduce((a, x) => a * 60 + parseFloat(x.replace(",", ".")), 0);
 // a caption file -> transcript lines [{s, e, text}]. Automatic captions roll: each cue repeats the line before it,
 // and between two cues comes a 10 ms one with the same words; both are kept once.

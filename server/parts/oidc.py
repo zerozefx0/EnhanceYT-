@@ -1,4 +1,4 @@
-# TubeHaus server, part "oidc": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "oidc": loaded by enhanceyt_server.py into its one namespace, in order
 # ---------- single sign-on (OpenID Connect) ----------
 # Signing in through your own identity provider (Authentik, Authelia, Keycloak, Pocket ID, Google, ...)
 # next to, or instead of, passwords. The provider's client gets the redirect URI
@@ -26,7 +26,7 @@ _read_oidc()
 oidc_pending = {}          # state -> (PKCE verifier, where to go back to, expiry, account to link, invite code)
 
 
-OIDC_UA = {"User-Agent": "TubeHaus/%s (+https://github.com/biolend83/tubehaus)" % VERSION}
+OIDC_UA = {"User-Agent": "EnhanceYT/%s (+https://github.com/biolend83/enhanceyt)" % VERSION}
 
 
 def _oidc_conf():

@@ -1,4 +1,4 @@
-# TubeHaus server, part "lyrics": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "lyrics": loaded by enhanceyt_server.py into its one namespace, in order
 # lyrics: what to search LRCLIB for. YouTube's titles carry extras ("[MV] IU(아이유) _ Blueming(블루밍)",
 # "Palette (feat. G-DRAGON)") and channel names ("이지금 [IU Official]", "IU - Topic"); the lyrics are
 # under the plain title and artist. The same rules as the apps' (engine/Lyrics.kt).

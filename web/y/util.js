@@ -142,10 +142,10 @@ export class HttpError extends Error {
   constructor(status, msg) { super(msg); this.status = status; }
 }
 // EnhanceYT has no accounts of its own; put it behind your own login (auth proxy).
-// Set window.TUBEHAUS_LOGIN_URL (e.g. "/login?r=") to send expired sessions there;
+// Set window.ENHANCEYT_LOGIN_URL (e.g. "/login?r=") to send expired sessions there;
 // otherwise the page is simply reloaded so the auth proxy can step in.
 export function toGate(back = location.href) {
-  const login = window.TUBEHAUS_LOGIN_URL;
+  const login = window.ENHANCEYT_LOGIN_URL;
   // a same-site login page only takes a path back
   if (login && login.startsWith("/") && back.startsWith(location.origin)) back = back.slice(location.origin.length) || "/";
   const to = new URL(login ? login + encodeURIComponent(back) : back, location.origin);
@@ -234,7 +234,7 @@ export const modeReady = fetch("/api/p/health", { credentials: "same-origin" })
     KEEP = !!h.keep_on_server;
     if (h.music_likes_max > 0) MUSIC_LIKES_MAX = h.music_likes_max;
     LIVE_CC_ENGINES = Array.isArray(h.live_caption_engines) ? h.live_caption_engines : h.live_captions ? ["whisper"] : [];
-    if (h.accounts && !window.TUBEHAUS_LOGIN_URL) window.TUBEHAUS_LOGIN_URL = "/login?r=";   // sign-up required
+    if (h.accounts && !window.ENHANCEYT_LOGIN_URL) window.ENHANCEYT_LOGIN_URL = "/login?r=";   // sign-up required
     // a new server: how it will be used comes first
     if (h.setup) { location.replace("/y/server.html"); return new Promise(() => { }); }
     return fetch("/api/p/auth/me", { credentials: "same-origin" }).then((r) => r.json()).then((m) => {

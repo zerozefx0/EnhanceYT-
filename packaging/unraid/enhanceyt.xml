@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>EnhanceYT</Name>
+  <Repository>ghcr.io/biolend83/enhanceyt:latest</Repository>
+  <Registry>https://github.com/biolend83/enhanceyt/pkgs/container/enhanceyt</Registry>
+  <Network>bridge</Network>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/biolend83/enhanceyt/issues</Support>
+  <Project>https://github.com/biolend83/enhanceyt</Project>
+  <Overview>Part 1 of 2, install EnhanceYT-Web too: this container is the server and has no web page of its own.&#xD;
+&#xD;
+The EnhanceYT server: your own YouTube for the whole household, without ads or tracking. It keeps one library (subscriptions, history, playlists, resume points) for every device, plays live streams with live captions, saves videos offline and casts to TVs.&#xD;
+&#xD;
+It asks YouTube itself (no Invidious or database needed) and needs only the EnhanceYT-Web container, which serves the app and routes to this one. Easiest of all is the pair in one go with the Docker Compose Manager plugin and deploy/docker-compose.home.yml from the project.</Overview>
+  <Category>MediaApp:Video MediaServer:Video</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/biolend83/enhanceyt/main/packaging/unraid/enhanceyt.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/biolend83/enhanceyt/main/web/y/icon-512.png</Icon>
+  <ExtraParams>--init</ExtraParams>
+  <Config Name="Server port" Target="3010" Default="3010" Mode="tcp" Description="EnhanceYT-Web reaches the server here" Type="Port" Display="always" Required="true" Mask="false">3010</Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/enhanceyt" Mode="rw" Description="The library, offline saves and caches" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/enhanceyt</Config>
+  <Config Name="WARP" Target="HT_WARP" Default="0" Mode="" Description="0: YouTube straight from your connection (normal at home). 1: through Cloudflare WARP (also add --cap-add=NET_ADMIN to Extra Parameters)" Type="Variable" Display="advanced" Required="false" Mask="false">0</Config>
+  <Config Name="Accounts" Target="ENHANCEYT_AUTH" Default="none" Mode="" Description="none: everyone shares one library. accounts: everyone signs up and gets their own (set the same on EnhanceYT-Web)" Type="Variable" Display="advanced" Required="false" Mask="false">none</Config>
+</Container>

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "enhanceyt",
+  "appType": "bring-your-own",
+  "stack": "enhanceyt",
+  "port": 3010,
+  "exposeViaProxy": false,
+  "env": {
+    "HT_PUBLIC_URL": "${ENHANCEYT_URL}",
+    "HT_SUB_LANG": "${ENHANCEYT_SUB_LANG:-en}",
+    "HT_WHISPER_LANG": "${ENHANCEYT_CAPTION_LANG:-auto}",
+    "HT_PUBLIC_MODE": "${ENHANCEYT_PUBLIC:-0}",
+    "ENHANCEYT_AUTH": "${ENHANCEYT_AUTH:-none}",
+    "HT_MAX_ACCOUNTS": "${ENHANCEYT_MAX_ACCOUNTS:-1000}",
+    "HT_INVITE_ONLY": "${ENHANCEYT_INVITE_ONLY:-}",
+    "HT_VID_PREFETCH": "${ENHANCEYT_PREFETCH:-4}",
+    "HT_MAX_VIEWERS": "${ENHANCEYT_MAX_VIEWERS:-0}",
+    "HT_MAX_HEIGHT": "${ENHANCEYT_MAX_HEIGHT:-0}",
+    "HT_RATE_PER_MIN": "${ENHANCEYT_RATE_PER_MIN:-}"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "capAdd": [
+      "NET_ADMIN"
+    ],
+    "init": true
+  },
+  "volumes": [
+    {
+      "source": "enhanceyt-data",
+      "target": "/data"
+    },
+    {
+      "source": "warp-data",
+      "target": "/var/lib/cloudflare-warp"
+    }
+  ],
+  "image": "ghcr.io/biolend83/enhanceyt:latest"
+}

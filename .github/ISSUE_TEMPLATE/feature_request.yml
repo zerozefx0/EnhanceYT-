@@ -9,7 +9,7 @@ body:
   - type: dropdown
     id: platform
     attributes:
-      label: Which TubeHaus?
+      label: Which EnhanceYT?
       multiple: true
       options:
         - Android app (phone or tablet)

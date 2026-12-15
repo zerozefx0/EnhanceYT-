@@ -1,4 +1,4 @@
-# TubeHaus server, part "home_rec": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "home_rec": loaded by enhanceyt_server.py into its one namespace, in order
 # ---------- Home recommendations, learned on this server only ----------
 # Opt-in per account ("Personal recommendations", off by default): Home is ordered by the same channel and
 # keyword scores the Shorts learn (shorts_rec), kept on this server and nowhere else. Subscriptions' new uploads

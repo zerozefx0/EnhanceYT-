@@ -1,25 +1,25 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.9.0.schema.json
-PackageIdentifier: biolend83.TubeHaus
+PackageIdentifier: biolend83.EnhanceYT
 PackageVersion: 2.9.0
 PackageLocale: en-US
 Publisher: biolend83
 PublisherUrl: https://github.com/biolend83
-PublisherSupportUrl: https://github.com/biolend83/tubehaus/issues
-PackageName: TubeHaus
-PackageUrl: https://github.com/biolend83/tubehaus
+PublisherSupportUrl: https://github.com/biolend83/enhanceyt/issues
+PackageName: EnhanceYT
+PackageUrl: https://github.com/biolend83/enhanceyt
 License: GPL-3.0
-LicenseUrl: https://github.com/biolend83/tubehaus/blob/android-app/LICENSE
+LicenseUrl: https://github.com/biolend83/enhanceyt/blob/android-app/LICENSE
 ShortDescription: Private YouTube client with no Google account, no ads and no tracking
 Description: |-
-  TubeHaus is a free, open-source YouTube client. It needs no Google account, shows no ads and
+  EnhanceYT is a free, open-source YouTube client. It needs no Google account, shows no ads and
   doesn't track you: subscriptions, history and playlists stay on your computer. It has its own
-  YouTube engine, plays up to 4K with mpv, and can sync its library with a TubeHaus server you run
+  YouTube engine, plays up to 4K with mpv, and can sync its library with a EnhanceYT server you run
   yourself. Not affiliated with YouTube or Google.
 Tags:
 - youtube
 - video
 - privacy
 - open-source
-ReleaseNotesUrl: https://github.com/biolend83/tubehaus/releases/tag/app-v2.9.0
+ReleaseNotesUrl: https://github.com/biolend83/enhanceyt/releases/tag/app-v2.9.0
 ManifestType: defaultLocale
 ManifestVersion: 1.9.0

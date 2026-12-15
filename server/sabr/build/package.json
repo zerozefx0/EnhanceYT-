@@ -1,5 +1,5 @@
 {
-  "name": "tubehaus-sabr-vendor",
+  "name": "enhanceyt-sabr-vendor",
   "private": true,
   "description": "the npm libraries server/sabr/sabr.mjs uses, bundled into ../vendor.mjs by build-vendor.mjs",
   "type": "module",

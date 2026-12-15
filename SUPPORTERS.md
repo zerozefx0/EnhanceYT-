@@ -1,7 +1,7 @@
 # Thank you, supporters
 
-TubeHaus is free and stays free: every feature, on every device, for everyone. Nothing is locked behind a payment.
-The people below keep it going by supporting it on [Ko-fi](https://ko-fi.com/tubehaus_official). Thank you.
+EnhanceYT is free and stays free: every feature, on every device, for everyone. Nothing is locked behind a payment.
+The people below keep it going by supporting it on [Ko-fi](https://ko-fi.com/enhanceyt_official). Thank you.
 
 ## What supporters get
 

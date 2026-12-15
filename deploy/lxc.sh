@@ -1,23 +1,23 @@
 #!/usr/bin/env bash
-# TubeHaus server in an LXC container (Proxmox, Incus/LXD) or any Debian/Ubuntu machine, without Docker.
+# EnhanceYT server in an LXC container (Proxmox, Incus/LXD) or any Debian/Ubuntu machine, without Docker.
 # Run as root inside a Debian 12/13 or Ubuntu 22.04+ container:
-#   curl -fsSL https://raw.githubusercontent.com/biolend83/tubehaus/main/deploy/lxc.sh | bash
-# then open http://<the container's address>:8080, or connect the TubeHaus apps to it.
+#   curl -fsSL https://raw.githubusercontent.com/biolend83/enhanceyt/main/deploy/lxc.sh | bash
+# then open http://<the container's address>:8080, or connect the EnhanceYT apps to it.
 # Run it again to update. On a Proxmox host, deploy/proxmox.sh makes the container and runs this in it.
 #
 # Settings (environment variables, before "bash"):
-#   TUBEHAUS_PORT=8080     the port the web app and the apps use
-#   TUBEHAUS_WARP=1        send YouTube's traffic through Cloudflare WARP (proxy mode), as the Docker image does.
+#   ENHANCEYT_PORT=8080     the port the web app and the apps use
+#   ENHANCEYT_WARP=1        send YouTube's traffic through Cloudflare WARP (proxy mode), as the Docker image does.
 #                          Off by default: from a home connection YouTube needs no detour. In an unprivileged
 #                          Proxmox container WARP needs /dev/net/tun passed in (deploy/proxmox.sh does it)
-# Logs: journalctl -u tubehaus -u caddy. Settings later: /etc/tubehaus.env, then: systemctl restart tubehaus
+# Logs: journalctl -u enhanceyt -u caddy. Settings later: /etc/enhanceyt.env, then: systemctl restart enhanceyt
 set -euo pipefail
 
-DIR=/opt/tubehaus
-STATE=/var/lib/tubehaus
-VENV=/opt/tubehaus-venv
-PORT="${TUBEHAUS_PORT:-8080}"
-WARP="${TUBEHAUS_WARP:-0}"
+DIR=/opt/enhanceyt
+STATE=/var/lib/enhanceyt
+VENV=/opt/enhanceyt-venv
+PORT="${ENHANCEYT_PORT:-8080}"
+WARP="${ENHANCEYT_WARP:-0}"
 export DEBIAN_FRONTEND=noninteractive
 
 [ "$(id -u)" = 0 ] || { echo "Run this as root (inside the container: pct enter <id>)"; exit 1; }
@@ -48,8 +48,8 @@ echo "== yt-dlp (live streams)"
 [ -x "$VENV/bin/pip" ] || python3 -m venv "$VENV"
 "$VENV/bin/pip" install -q --upgrade "yt-dlp[default]"
 
-echo "== TubeHaus"
-if [ -d "$DIR/.git" ]; then git -C "$DIR" pull -q --ff-only; else git clone -q --depth 1 https://github.com/biolend83/tubehaus "$DIR"; fi
+echo "== EnhanceYT"
+if [ -d "$DIR/.git" ]; then git -C "$DIR" pull -q --ff-only; else git clone -q --depth 1 https://github.com/biolend83/enhanceyt "$DIR"; fi
 mkdir -p "$STATE"
 
 PROXY=""
@@ -80,7 +80,7 @@ if [ "$WARP" = "1" ]; then
 fi
 
 # the server's settings: kept when the script runs again, except the ones this script decides
-ENVF=/etc/tubehaus.env
+ENVF=/etc/enhanceyt.env
 touch "$ENVF"
 setenv() { grep -q "^$1=" "$ENVF" && sed -i "s#^$1=.*#$1=$2#" "$ENVF" || echo "$1=$2" >> "$ENVF"; }
 setenv HT_BIND 127.0.0.1
@@ -94,44 +94,44 @@ setenv HT_JS /usr/local/bin/deno
 setenv HT_DOWNLOAD_DIR "$STATE/dl"
 setenv DENO_DIR "$STATE/deno"
 
-cat > /etc/systemd/system/tubehaus.service <<UNIT
+cat > /etc/systemd/system/enhanceyt.service <<UNIT
 [Unit]
-Description=TubeHaus server
+Description=EnhanceYT server
 After=network-online.target warp-svc.service
 Wants=network-online.target
 
 [Service]
 EnvironmentFile=$ENVF
 WorkingDirectory=$DIR
-ExecStart=/usr/bin/python3 $DIR/server/tubehaus_server.py
+ExecStart=/usr/bin/python3 $DIR/server/enhanceyt_server.py
 Restart=always
 RestartSec=3
-User=tubehaus
-Group=tubehaus
+User=enhanceyt
+Group=enhanceyt
 
 [Install]
 WantedBy=multi-user.target
 UNIT
-id tubehaus >/dev/null 2>&1 || useradd --system --home-dir "$STATE" --shell /usr/sbin/nologin tubehaus
-chown -R tubehaus:tubehaus "$STATE"
+id enhanceyt >/dev/null 2>&1 || useradd --system --home-dir "$STATE" --shell /usr/sbin/nologin enhanceyt
+chown -R enhanceyt:enhanceyt "$STATE"
 
 # the Docker image's Caddyfile, pointed at this checkout's web app and the server on this machine
 sed -e "s#/srv/web#$DIR/web#g" "$DIR/deploy/Caddyfile.docker" > /etc/caddy/Caddyfile
 mkdir -p /etc/systemd/system/caddy.service.d
-cat > /etc/systemd/system/caddy.service.d/tubehaus.conf <<DROP
+cat > /etc/systemd/system/caddy.service.d/enhanceyt.conf <<DROP
 [Service]
-Environment=TUBEHAUS_SERVER=127.0.0.1:3010
-Environment=TUBEHAUS_SITE=:$PORT
+Environment=ENHANCEYT_SERVER=127.0.0.1:3010
+Environment=ENHANCEYT_SITE=:$PORT
 DROP
 
 systemctl daemon-reload
-systemctl enable tubehaus caddy >/dev/null 2>&1
-systemctl restart tubehaus caddy
+systemctl enable enhanceyt caddy >/dev/null 2>&1
+systemctl restart enhanceyt caddy
 
 for i in $(seq 1 20); do curl -fs -o /dev/null "http://127.0.0.1:$PORT/api/p/health" && break; sleep 1; done
 IP=$(hostname -I 2>/dev/null | awk '{print $1}')
 echo
-echo "TubeHaus is running: http://${IP:-CONTAINER-ADDRESS}:$PORT"
-echo "Open it on any device at home, or enter that address in the apps under Settings → TubeHaus server."
+echo "EnhanceYT is running: http://${IP:-CONTAINER-ADDRESS}:$PORT"
+echo "Open it on any device at home, or enter that address in the apps under Settings → EnhanceYT server."
 echo "Before you open it to the internet, set up sign-in on its Settings page (accounts)."
-echo "Update: run the same command again. Logs: journalctl -u tubehaus -f"
+echo "Update: run the same command again. Logs: journalctl -u enhanceyt -f"

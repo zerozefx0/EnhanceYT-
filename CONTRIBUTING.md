@@ -1,4 +1,4 @@
-# Contributing to TubeHaus
+# Contributing to EnhanceYT
 
 Thanks for helping out! This page is about how issues and pull requests move along. How to build, run and
 check the code is in the README's [Contributing](README.md#contributing) section.

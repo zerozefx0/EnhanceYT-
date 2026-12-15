@@ -43,7 +43,7 @@
 - **Send to TV** opens screens to every account and can be driven from a phone (#273)
 - **Italian** interface (#269); Google Takeout from an Italian account (#271)
 - **Run the server on a spare Android phone** with Termux (see the README)
-- `HT_MAX_IMPORT_CHARS` for large history imports (#301); `TUBEHAUS_MOUNT_LABEL` for SELinux bind mounts (#266); `docker-compose.override.yml` for your own changes
+- `HT_MAX_IMPORT_CHARS` for large history imports (#301); `ENHANCEYT_MOUNT_LABEL` for SELinux bind mounts (#266); `docker-compose.override.yml` for your own changes
 - **Ko-fi:** the web page asks once for support (again after 2 days with *Later*, a month after *Support*; *Don't show again* ends it)
 - The web sidebar's version links to its release notes (#272); `HT_LOGO` is the tab's icon too (#277); the app's own confirmation dialog instead of the browser's (#276)
 
@@ -111,8 +111,8 @@
 ## v2.1.0 — 2026-11-27
 
 ### Added
-- **Set up and change the server in the browser, not in `.env`:** a new server asks how it will be used (just me, family, anyone, no sign-in) and makes your account, after a setup code from its log. Afterwards **Settings → Server settings** changes accounts, guests, the name, menu links, quality and load limits and single sign-on, at once. `.env` needs only `TUBEHAUS_SITE`; a value written there still works and wins over the page. Existing servers aren't asked anything
-- **Keep a video on the server** (#126): "Keep on the server" when saving a video offline (web) or "Keep on the server instead" (app, with a server connected). Every device then plays that file; the videos are listed under You → Kept on the server, where they can be deleted. Room for them: `TUBEHAUS_SAVED_MAX_GB` / the settings page (50 GB)
+- **Set up and change the server in the browser, not in `.env`:** a new server asks how it will be used (just me, family, anyone, no sign-in) and makes your account, after a setup code from its log. Afterwards **Settings → Server settings** changes accounts, guests, the name, menu links, quality and load limits and single sign-on, at once. `.env` needs only `ENHANCEYT_SITE`; a value written there still works and wins over the page. Existing servers aren't asked anything
+- **Keep a video on the server** (#126): "Keep on the server" when saving a video offline (web) or "Keep on the server instead" (app, with a server connected). Every device then plays that file; the videos are listed under You → Kept on the server, where they can be deleted. Room for them: `ENHANCEYT_SAVED_MAX_GB` / the settings page (50 GB)
 - **Watching without an account** on a server with accounts (#132): "Let people look around without an account"; their subscriptions and history stay in their browser, and signing in gives them their library on the server
 - **Home key** goes back to the top of the page in the desktop app (#128)
 - **Video lengths** on subscription-feed thumbnails in the app (#131)
@@ -197,11 +197,11 @@
 ## v1.6.5 — 2026-11-19
 
 ### Added
-- **Apps sign in through the browser** (single sign-on with Authentik and others, or just to type no password on a TV): the app shows a code and opens `/api/p/auth/app`; whoever is signed in there presses Allow and the app gets a session of its own (sent as `Authorization: Bearer`), which "Sign out everywhere" ends like any other. Needs `TUBEHAUS_AUTH=accounts`; the health answer says `app_sign_in` ([#95](https://github.com/biolend83/tubehaus/discussions/95))
-- Video lengths on the subscription feed's thumbnails, also for channels whose RSS feed is down ([#95](https://github.com/biolend83/tubehaus/discussions/95))
+- **Apps sign in through the browser** (single sign-on with Authentik and others, or just to type no password on a TV): the app shows a code and opens `/api/p/auth/app`; whoever is signed in there presses Allow and the app gets a session of its own (sent as `Authorization: Bearer`), which "Sign out everywhere" ends like any other. Needs `ENHANCEYT_AUTH=accounts`; the health answer says `app_sign_in` ([#95](https://github.com/biolend83/enhanceyt/discussions/95))
+- Video lengths on the subscription feed's thumbnails, also for channels whose RSS feed is down ([#95](https://github.com/biolend83/enhanceyt/discussions/95))
 
 ### Fixed
-- Calm mode leaves no empty column next to a video that has no playlist or related videos ([#95](https://github.com/biolend83/tubehaus/discussions/95))
+- Calm mode leaves no empty column next to a video that has no playlist or related videos ([#95](https://github.com/biolend83/enhanceyt/discussions/95))
 
 ### Security
 - The sign-in cookie header is built from fixed parts only (code scanning)
@@ -209,7 +209,7 @@
 ## v1.6.4 — 2026-11-18
 
 ### Fixed
-- The Android, Windows and iPad apps can sign in to a server with accounts (`TUBEHAUS_AUTH=accounts`, the app stores' default): the server now takes the account's name and password from the app, with the same wrong-password limit as the sign-in page ([#92](https://github.com/biolend83/tubehaus/issues/92))
+- The Android, Windows and iPad apps can sign in to a server with accounts (`ENHANCEYT_AUTH=accounts`, the app stores' default): the server now takes the account's name and password from the app, with the same wrong-password limit as the sign-in page ([#92](https://github.com/biolend83/enhanceyt/issues/92))
 - Signing in on a server opened over plain http (`http://<server>:8080`, as the app stores set it up) no longer just reloads the page: the sign-in cookie is marked Secure only over https
 
 ### Added
@@ -232,13 +232,13 @@
 - The engine check uses the workflow's token, so it no longer runs into GitHub's limit (#89)
 
 ### Security
-- The shared password login (`TUBEHAUS_AUTH=basic` behind Caddy) allows 10 wrong passwords in 10 minutes, then answers 429
+- The shared password login (`ENHANCEYT_AUTH=basic` behind Caddy) allows 10 wrong passwords in 10 minutes, then answers 429
 - Redirects from YouTube are followed only to Google's own servers
 
 ## v1.6.2 — 2026-11-16
 
 ### Added
-- **Single sign-on with OpenID Connect** (#81): with `TUBEHAUS_AUTH=accounts`, set `TUBEHAUS_OIDC_ISSUER`, `TUBEHAUS_OIDC_CLIENT_ID` and `TUBEHAUS_OIDC_CLIENT_SECRET` and the sign-in page gets a "Continue with …" button for your provider (Authentik, Authelia, Keycloak, Pocket ID, ...). The redirect URI is `<TUBEHAUS_URL>/api/p/auth/oidc/callback`. A first sign-in makes that person's account, tied to the provider's `sub` and never to a password account of the same name. `TUBEHAUS_OIDC_ONLY=1` turns passwords off; `TUBEHAUS_OIDC_NAME` names the button
+- **Single sign-on with OpenID Connect** (#81): with `ENHANCEYT_AUTH=accounts`, set `ENHANCEYT_OIDC_ISSUER`, `ENHANCEYT_OIDC_CLIENT_ID` and `ENHANCEYT_OIDC_CLIENT_SECRET` and the sign-in page gets a "Continue with …" button for your provider (Authentik, Authelia, Keycloak, Pocket ID, ...). The redirect URI is `<ENHANCEYT_URL>/api/p/auth/oidc/callback`. A first sign-in makes that person's account, tied to the provider's `sub` and never to a password account of the same name. `ENHANCEYT_OIDC_ONLY=1` turns passwords off; `ENHANCEYT_OIDC_NAME` names the button
 - **Light and dark theme when following the system** (#78): Settings → Theme → "When it's light" / "When it's dark" pick the light or light glass theme, and the dark or glass theme
 
 ### Security
@@ -256,13 +256,13 @@
 
 ## v1.6.0 — 2026-11-14
 
-TubeHaus' server now talks to YouTube itself. Invidious, invidious-companion and PostgreSQL are no longer part of it: three fewer containers to run and keep up to date, and an install that is just the TubeHaus server, Caddy and (for live streams) the PO token provider.
+EnhanceYT' server now talks to YouTube itself. Invidious, invidious-companion and PostgreSQL are no longer part of it: three fewer containers to run and keep up to date, and an install that is just the EnhanceYT server, Caddy and (for live streams) the PO token provider.
 
 It is also quicker. Side by side with Invidious on the same server, through the same WARP address (first visits, medians): opening a video 0.60 s (Invidious 1.29 s), a channel 0.27 s (0.66 s), its videos tab 0.21 s (0.61 s), comments 0.19 s (0.16 s), a search 0.63 s (0.56 s), and video streams about 10% faster.
 
 ### Changed
-- **A built-in YouTube engine** in the server, in place of Invidious and its companion. It asks YouTube the way the TubeHaus apps do (lists from the web client, streams from the visionOS client, the exact upload time from the web player) and answers in Invidious' API format, so the web app, the apps' server mode and other tools that speak that API keep working. Video streams, captions and pictures come through the server as before
-- **Updating:** after `git pull`, `docker compose up -d --remove-orphans` stops the old Invidious, companion and PostgreSQL containers; their volumes and the `COMPANION_KEY`, `INVIDIOUS_HMAC_KEY`, `POSTGRES_PASSWORD`, `TUBEHAUS_DOMAIN`, `TUBEHAUS_HTTPS` and `TUBEHAUS_EXTERNAL_PORT` settings can go (see [Updating](README.md#updating-and-backups)). The store packages (Umbrel, CasaOS, Unraid) are two containers now
+- **A built-in YouTube engine** in the server, in place of Invidious and its companion. It asks YouTube the way the EnhanceYT apps do (lists from the web client, streams from the visionOS client, the exact upload time from the web player) and answers in Invidious' API format, so the web app, the apps' server mode and other tools that speak that API keep working. Video streams, captions and pictures come through the server as before
+- **Updating:** after `git pull`, `docker compose up -d --remove-orphans` stops the old Invidious, companion and PostgreSQL containers; their volumes and the `COMPANION_KEY`, `INVIDIOUS_HMAC_KEY`, `POSTGRES_PASSWORD`, `ENHANCEYT_DOMAIN`, `ENHANCEYT_HTTPS` and `ENHANCEYT_EXTERNAL_PORT` settings can go (see [Updating](README.md#updating-and-backups)). The store packages (Umbrel, CasaOS, Unraid) are two containers now
 - New settings: `HT_REGION` (the default region of searches and trending) and `HT_HL` (YouTube's language for its texts)
 - `--doctor` checks a search, a video lookup and a few bytes of its stream instead of Invidious
 - Requests to YouTube reuse open connections and come gzip'd (about a tenth of the bytes); the first page of comments is one request instead of two
@@ -286,13 +286,13 @@ It is also quicker. Side by side with Invidious on the same server, through the 
 
 ## v1.5.0 — 2026-11-12
 
-TubeHaus 1.5: a new look, watch together, and the gist of a video before you watch it. Captions keep working when the caption service is rate-limited, and TubeHaus is ready for the self-hosting app stores. The apps go to 1.5.0 too (the same look, a new Music home, nearby devices, kids mode; see their own release).
+EnhanceYT 1.5: a new look, watch together, and the gist of a video before you watch it. Captions keep working when the caption service is rate-limited, and EnhanceYT is ready for the self-hosting app stores. The apps go to 1.5.0 too (the same look, a new Music home, nearby devices, kids mode; see their own release).
 
 ### Added
-- **The TubeHaus 1.5 design** (Settings → Design, the new default; Glass themes keep the classic one): calmer colours, and a Home that greets you and puts **Continue watching** (videos you stopped part-way) at the top. "Classic" brings back the old look
+- **The EnhanceYT 1.5 design** (Settings → Design, the new default; Glass themes keep the classic one): calmer colours, and a Home that greets you and puts **Continue watching** (videos you stopped part-way) at the top. "Classic" brings back the old look
 - **Watch together** (the people button on the watch page): start a room and share its link or code. Everyone in the room stays on the same moment (play, pause, seek and the next video follow the room), with a chat and reactions that float over the video. Not on public instances
 - **Video at a glance** (Settings → "Video at a glance", on by default): under a video, the words it keeps coming back to, its key moments and a search for anything said in it, made in your browser from the captions. Videos without chapters get chapters on the seek bar
-- **Store images:** `ghcr.io/biolend83/tubehaus-web` (the web app with its router) next to `ghcr.io/biolend83/tubehaus`, both for amd64 and arm64, and [`deploy/docker-compose.home.yml`](deploy/docker-compose.home.yml), a stack for a home server with one port and no extra permissions. `HT_WARP=0` runs the server without Cloudflare WARP (`HT_PROXY` for your own proxy). Packages for Umbrel, CasaOS and Unraid are in [`packaging/`](packaging/)
+- **Store images:** `ghcr.io/biolend83/enhanceyt-web` (the web app with its router) next to `ghcr.io/biolend83/enhanceyt`, both for amd64 and arm64, and [`deploy/docker-compose.home.yml`](deploy/docker-compose.home.yml), a stack for a home server with one port and no extra permissions. `HT_WARP=0` runs the server without Cloudflare WARP (`HT_PROXY` for your own proxy). Packages for Umbrel, CasaOS and Unraid are in [`packaging/`](packaging/)
 
 ### Fixed
 - **Captions when YouTube rate-limits the caption service** ("429"): the server fetches the caption file itself (directly, then through WARP with a fresh address) and keeps it for a week, for the player, the transcript and translated captions
@@ -305,18 +305,18 @@ Titles in your language, switches to hide the Music tab and the logo, and room f
 - **Titles in your language** (Settings → Look → Translate titles, off by default): video titles written in another script are shown in the interface language, on cards, the watch page and the mini player; the original stays in the tooltip. The titles go from your server to the translator the captions already use (Google) and the answers are kept on the server, so each title is asked once. Not on public instances. For a language in Latin letters, titles in other scripts (Korean, Japanese, Russian, ...) are translated; a title in another Latin-script language can't be told apart and stays as it is
 - **Hide the Music tab** and **Hide the logo** in Settings → Look, for people who want less on the screen
 - Live captions from more than one engine: `HT_LIVECC_ALT="name=/path/to/cli"` adds engines that take whisper-cli's arguments and print its lines, and the player lists one live-caption track per engine (`live_caption_engines` in `/api/p/health`, `?engine=` on `cc.json`)
-- A server's own web add-on: if `web/y/local.js` exists, the web app loads it (it is in .gitignore, so updates leave it alone). It can add caption tracks to the player (`window.tubehaus.captionSources`), for example captions the server makes itself for videos without any
+- A server's own web add-on: if `web/y/local.js` exists, the web app loads it (it is in .gitignore, so updates leave it alone). It can add caption tracks to the player (`window.enhanceyt.captionSources`), for example captions the server makes itself for videos without any
 
 ## v1.0.5 — 2026-11-11
 
 Captions through the server are clean and complete again, and the installed web app gets back and forward buttons. The apps go to 1.0.5 today too (a video queue and new switches; see their own release).
 
 ### Fixed
-- **Captions through the server** ([#53](https://github.com/biolend83/tubehaus/pull/53), by [Neatly9509](https://github.com/Neatly9509)): in the iPhone/iPad app playing through a server, automatic captions showed YouTube's word timings as text (`Now<00:03:09.217><c> is</c>`). Caption files now go through the server, which takes the timings out and shows each rolling line once; the web player gets the same clean captions
+- **Captions through the server** ([#53](https://github.com/biolend83/enhanceyt/pull/53), by [Neatly9509](https://github.com/Neatly9509)): in the iPhone/iPad app playing through a server, automatic captions showed YouTube's word timings as text (`Now<00:03:09.217><c> is</c>`). Caption files now go through the server, which takes the timings out and shows each rolling line once; the web player gets the same clean captions
 - **Lines after a pause were lost or a second late** in automatic captions (274 of 1091 lines on a one-hour video), and in translated captions too: a line holding only a space no longer ends the cue
 
 ### Added
-- **Back and forward** at the top of the side menu when TubeHaus is installed as an app (where there is no browser bar); dimmed when there is nowhere to go
+- **Back and forward** at the top of the side menu when EnhanceYT is installed as an app (where there is no browser bar); dimmed when there is nowhere to go
 
 ### Changed
 - **Your own Caddy or nginx:** add the `/companion/api/v1/captions/` block from [`deploy/Caddyfile.example`](deploy/Caddyfile.example) or [`deploy/nginx.conf.example`](deploy/nginx.conf.example) to get the caption fix in the apps. Docker Compose setups get it with the usual `git pull` and `docker compose up -d`
@@ -326,13 +326,13 @@ Captions through the server are clean and complete again, and the installed web 
 
 A library for each person in the household, password change, two glass themes and a prefetch setting, from the forks. The apps stay at 1.0.3 (nothing in them changed).
 
-From Vildor Pierre's fork ([micronlogivdev/tubehaus](https://github.com/micronlogivdev/tubehaus)), written into this code:
+From Vildor Pierre's fork ([micronlogivdev/enhanceyt](https://github.com/micronlogivdev/enhanceyt)), written into this code:
 
 ### Added
-- **A library for each person:** with `TUBEHAUS_AUTH=accounts` (or `HT_ACCOUNTS=1` on a server that isn't public), everyone signs up with a name and password and gets their own subscriptions, history, playlists, resume points and Shorts recommendations, and sees only their own TVs to cast to. The first account keeps the library that was there before. `TUBEHAUS_MAX_ACCOUNTS` closes sign-ups once the household has its accounts. The server itself turns away library calls from anyone not signed in
+- **A library for each person:** with `ENHANCEYT_AUTH=accounts` (or `HT_ACCOUNTS=1` on a server that isn't public), everyone signs up with a name and password and gets their own subscriptions, history, playlists, resume points and Shorts recommendations, and sees only their own TVs to cast to. The first account keeps the library that was there before. `ENHANCEYT_MAX_ACCOUNTS` closes sign-ups once the household has its accounts. The server itself turns away library calls from anyone not signed in
 - **Change password** in Settings (with accounts): every other device is signed out
 - **Glass themes:** "Glass" and "Light glass" in Settings → Theme, frosted panels over a soft blurred backdrop. Not on TVs; lighter for people who asked their system for less transparency or motion
-- `HT_VID_PREFETCH` (`TUBEHAUS_PREFETCH`): how many of the videos you're likely to click next are looked up ahead (4, as before; 0 sends YouTube only what you ask for)
+- `HT_VID_PREFETCH` (`ENHANCEYT_PREFETCH`): how many of the videos you're likely to click next are looked up ahead (4, as before; 0 sends YouTube only what you ask for)
 
 ### Changed
 - The theme choice in Settings wraps under its title when it doesn't fit on one line
@@ -342,7 +342,7 @@ From Vildor Pierre's fork ([micronlogivdev/tubehaus](https://github.com/micronlo
 
 ## v1.0.3 — 2026-11-09
 
-Security fixes for personal servers, a guide to opening TubeHaus only to your household, and a daily check of the apps' YouTube engine. The apps 1.0.3 work with screen readers.
+Security fixes for personal servers, a guide to opening EnhanceYT only to your household, and a daily check of the apps' YouTube engine. The apps 1.0.3 work with screen readers.
 
 ### Security
 - Other web sites can no longer read or change a personal server's library: requests for the library, downloads, casting and sign-in that a browser marks as coming from another site are refused, and those parts no longer give other sites CORS permission. Streams, captions and thumbnails stay open to every origin
@@ -352,7 +352,7 @@ Security fixes for personal servers, a guide to opening TubeHaus only to your ho
 - Player beacons can't write extra lines into the server log
 
 ### Added
-- [Opening TubeHaus to your household](README.md#opening-tubehaus-to-your-household): home network only, Tailscale or WireGuard, or the internet with a login
+- [Opening EnhanceYT to your household](README.md#opening-enhanceyt-to-your-household): home network only, Tailscale or WireGuard, or the internet with a login
 - [Security](README.md#security) now says what the server protects against and what it doesn't
 - A daily engine check runs every call of the apps' YouTube engine against live YouTube and opens an issue when one breaks
 
@@ -363,7 +363,7 @@ Choose the audio track and captions when you save a video, transcripts in any la
 ### Added
 - Save offline: choose the audio track (original, a dubbed language or audio description) for the video or for the sound alone, and put a caption track into the saved video as a subtitle stream (MP4 or WebM, language tagged). If the captions can't be fetched, the video is saved without them and you're told
 
-From Vildor Pierre's fork ([micronlogivdev/tubehaus](https://github.com/micronlogivdev/tubehaus)), written into this code:
+From Vildor Pierre's fork ([micronlogivdev/enhanceyt](https://github.com/micronlogivdev/enhanceyt)), written into this code:
 
 ### Added
 - Transcript: pick any caption language in the panel, and download the transcript as text, text with timestamps, SRT or WebVTT. Automatic captions no longer repeat each line
@@ -381,7 +381,7 @@ Every quality up to 8K in the web player, audio tracks with the original first, 
 - `GET /api/p/dash/<id>.mpd`: the server's own DASH list of qualities for the web player, with VP9 (WebM) as well as H.264 and AV1, and 8K (YouTube often has it only in HDR, which is kept where there is no SDR copy)
 - Settings → Preferred quality: 8K (4320p)
 - Settings → Buffer ahead: a slider from Auto to 5 minutes. The player buffers that far ahead, still within the browser's memory limit at high quality
-- `HT_NAME` and `HT_LINKS` (`TUBEHAUS_NAME`, `TUBEHAUS_LINKS` in `.env`): your instance's own name in the page title and menu, and extra side-menu links (a home page, an app to download). Any of the names can be one per language, `{"ko": "홈튜브", "en": "HomeTube"}`, and visitors see theirs (else English)
+- `HT_NAME` and `HT_LINKS` (`ENHANCEYT_NAME`, `ENHANCEYT_LINKS` in `.env`): your instance's own name in the page title and menu, and extra side-menu links (a home page, an app to download). Any of the names can be one per language, `{"ko": "홈튜브", "en": "HomeTube"}`, and visitors see theirs (else English)
 - `GET /api/p/hls/<id>.m3u8?h=1080`: only the best quality up to that height
 - Audio tracks (dubs and audio description) in the web player's menu, named in your language with the original marked; the language you pick is remembered for the next videos that have it. iPhone and iPad's own player lists them too
 
@@ -403,7 +403,7 @@ The biggest update so far: a Music tab, a new look with motion throughout, and a
 - **Music** (`/feed/music`): a YouTube Music–style home (quick picks, listen again, liked songs, recently opened albums and artists, YouTube's music shelves), search with a top result, songs, albums and artists, album and artist pages, a player bar at the bottom and a full player with the queue, shuffle, repeat, radio ("similar songs" keep playing) and **synced lyrics** from [LRCLIB](https://lrclib.net) (tap a line to jump there). Songs play as audio only, keep playing while you browse, and show on the lock screen (Media Session). Liked songs and history stay in the browser
 - `GET /api/p/yt/music/{search,album,artist,mix,lyrics,song,img}` on the server: YouTube Music's own answers through `YT_PROXY`, kept 6 hours; lyrics from LRCLIB (at most 3 lookups a song); `img` passes pictures only from YouTube's own picture hosts. Stateless, so open on public instances too
 - **Motion**: pages rise in, cards arrive one after another, pictures fade in once loaded, menus and dialogs grow from where they open, buttons give under the finger, like and subscribe pop, loading placeholders shimmer. TVs get none of it, and neither does a device set to reduce motion
-- Home: a "TubeHaus 1.0" card that says what's new, until it's closed
+- Home: a "EnhanceYT 1.0" card that says what's new, until it's closed
 - Lyrics in time from the first second: a music video played in Music plays as the song's own recording (its album track on YouTube Music, the one the lyrics are timed for), as YouTube Music itself does. Live stages, covers, remixes and other versions stay as chosen. `GET /api/p/yt/music/song?v=…&title=…&artist=…&len=…` finds it (one album search, at most three albums opened); the browser remembers the answer
 - Lyrics timing: nudge the lyrics half a second earlier or later, or tap the line being sung to line them up; kept per song in the browser. A music video longer than the song says so above the lyrics
 
@@ -440,7 +440,7 @@ The biggest update so far: a Music tab, a new look with motion throughout, and a
 ## v0.7.18 — 2026-11-02
 
 ### Added
-- The server stack can also run with [Flisk](https://flisk.sh) (`flisk up`), as an option: the same six containers as `docker-compose.yml`, one `service.json` each under `services/tubehaus/`, reading the same `.env` (#40, #42, thanks @odykyi). docker compose stays the main way; see [Running with Flisk](README.md#running-tubehaus-with-flisk-optional)
+- The server stack can also run with [Flisk](https://flisk.sh) (`flisk up`), as an option: the same six containers as `docker-compose.yml`, one `service.json` each under `services/enhanceyt/`, reading the same `.env` (#40, #42, thanks @odykyi). docker compose stays the main way; see [Running with Flisk](README.md#running-enhanceyt-with-flisk-optional)
 
 ### Changed
 - README: the Flisk setup in *Quick start*, app download links to 0.5.13, a project page and launch badges
@@ -478,7 +478,7 @@ The biggest update so far: a Music tab, a new look with motion throughout, and a
 ## v0.7.13 — 2026-10-27
 
 ### Added
-- Settings: a Disclaimer section at the bottom, in all 13 languages. TubeHaus is independent and not affiliated with YouTube or Google, hosts no videos and comes with no warranty; downloaded videos are for your own viewing, and sharing or re-uploading them is your own responsibility
+- Settings: a Disclaimer section at the bottom, in all 13 languages. EnhanceYT is independent and not affiliated with YouTube or Google, hosts no videos and comes with no warranty; downloaded videos are for your own viewing, and sharing or re-uploading them is your own responsibility
 
 ### Changed
 - README: the disclaimer is at the top. The maintainer's public instance is closed and no longer listed
@@ -497,10 +497,10 @@ The biggest update so far: a Music tab, a new look with motion throughout, and a
 - Spanish: clearer wording for Calm mode, rate limits, account privacy and user names (#31, thanks @Aaqibhafeezkhan)
 
 ### Fixed
-- docker compose always published Caddy on ports 80 and 443, so `TUBEHAUS_SITE=:8080` didn't work and running behind your own nginx clashed with it. The host ports now come from `TUBEHAUS_HTTP_BIND` / `TUBEHAUS_HTTPS_BIND` in `.env` (default 80/443), and the README shows the LAN and own-proxy setups
+- docker compose always published Caddy on ports 80 and 443, so `ENHANCEYT_SITE=:8080` didn't work and running behind your own nginx clashed with it. The host ports now come from `ENHANCEYT_HTTP_BIND` / `ENHANCEYT_HTTPS_BIND` in `.env` (default 80/443), and the README shows the LAN and own-proxy setups
 
 ### Added
-- A usage page for public instances, `/y/admin.html`: people watching now, accounts, today's totals, visitors and plays per hour for the last 48 hours, sign-ups per day and a daily table. It refreshes every 5 seconds while open. It needs a key, `TUBEHAUS_ADMIN_TOKEN` in `.env`; without one the page is off. After 10 wrong keys in 10 minutes nothing is checked
+- A usage page for public instances, `/y/admin.html`: people watching now, accounts, today's totals, visitors and plays per hour for the last 48 hours, sign-ups per day and a daily table. It refreshes every 5 seconds while open. It needs a key, `ENHANCEYT_ADMIN_TOKEN` in `.env`; without one the page is off. After 10 wrong keys in 10 minutes nothing is checked
 
 ## v0.7.10 — 2026-10-24
 
@@ -520,7 +520,7 @@ The biggest update so far: a Music tab, a new look with motion throughout, and a
 ## v0.7.7 — 2026-10-24
 
 ### Changed
-- TubeHaus has its own icon: a house with a play button, replacing the YouTube-like red play button, as the favicon, the app icon and the header logo (#30, thanks @Aaqibhafeezkhan)
+- EnhanceYT has its own icon: a house with a play button, replacing the YouTube-like red play button, as the favicon, the app icon and the header logo (#30, thanks @Aaqibhafeezkhan)
 
 ## v0.7.6 — 2026-10-24
 
@@ -575,18 +575,18 @@ The biggest update so far: a Music tab, a new look with motion throughout, and a
 ## v0.6.1 — 2026-10-23
 
 ### Fixed
-- docker compose: the TubeHaus container gets `NET_ADMIN` (inside its own network namespace only); without it WARP
+- docker compose: the EnhanceYT container gets `NET_ADMIN` (inside its own network namespace only); without it WARP
   never finishes connecting and every YouTube request fails
 - docker compose: invidious-companion gets `NETWORKING_FETCH_RETRY_INITIAL_DEBOUNCE` and
   `NETWORKING_FETCH_RETRY_DEBOUNCE_MULTIPLIER`; without them its PO-token job never succeeds
 
 ### Added
-- A public instance to try TubeHaus without installing it: https://try.168-107-27-85.sslip.io
+- A public instance to try EnhanceYT without installing it: https://try.168-107-27-85.sslip.io
 
 ## v0.6.0 — 2026-10-23
 
 ### Added
-- **Public instance mode** (`TUBEHAUS_PUBLIC=1` / `HT_PUBLIC_MODE=1`): each visitor's library lives in their own
+- **Public instance mode** (`ENHANCEYT_PUBLIC=1` / `HT_PUBLIC_MODE=1`): each visitor's library lives in their own
   browser, the server stores nothing about visitors and only fetches feeds, parses imports and converts exports;
   send to TV and server downloads are off. A note in Settings reminds visitors to export backups
 - **Load limits**: max viewers at once (`HT_MAX_VIEWERS`), max quality (`HT_MAX_HEIGHT`), requests per visitor per
@@ -610,10 +610,10 @@ The biggest update so far: a Music tab, a new look with motion throughout, and a
 
 ### Added
 - **Import from file** (Settings → My data, and the subscriptions page): Google Takeout subscriptions CSV and
-  `watch-history.json`, Invidious export, NewPipe, FreeTube, OPML, and TubeHaus backups. Channel names and pictures,
+  `watch-history.json`, Invidious export, NewPipe, FreeTube, OPML, and EnhanceYT backups. Channel names and pictures,
   and the titles of videos that come as bare IDs, are filled in afterwards. Importing the same file twice adds nothing (#15)
-- **Export**: a full TubeHaus backup (re-importable), Invidious format, Takeout-style CSV, or OPML (#14)
-- `GET /api/p/yt/export?format=tubehaus|invidious|csv|opml`, `POST /api/p/yt/import`
+- **Export**: a full EnhanceYT backup (re-importable), Invidious format, Takeout-style CSV, or OPML (#14)
+- `GET /api/p/yt/export?format=enhanceyt|invidious|csv|opml`, `POST /api/p/yt/import`
 
 ## v0.3.0 — 2026-10-22
 
@@ -637,13 +637,13 @@ The biggest update so far: a Music tab, a new look with motion throughout, and a
 ## v0.2.0 — 2026-10-22
 
 ### Added
-- `--doctor` self-check: `docker compose exec tubehaus python3 /app/server/tubehaus_server.py --doctor` tests WARP,
+- `--doctor` self-check: `docker compose exec enhanceyt python3 /app/server/enhanceyt_server.py --doctor` tests WARP,
   YouTube, Invidious, a real video lookup and the optional tools
-- `GET /api/p/health` and a Docker healthcheck for the TubeHaus container
-- Optional built-in login for the docker compose setup (`TUBEHAUS_AUTH=basic`)
+- `GET /api/p/health` and a Docker healthcheck for the EnhanceYT container
+- Optional built-in login for the docker compose setup (`ENHANCEYT_AUTH=basic`)
 - [Troubleshooting](README.md#troubleshooting) and [Updating and backups](README.md#updating-and-backups) guides
 - Server unit tests and a translation completeness check, both run in CI
-- **Prebuilt images** for amd64 and arm64 (`ghcr.io/biolend83/tubehaus`): `docker compose pull` instead of compiling whisper.cpp on your server
+- **Prebuilt images** for amd64 and arm64 (`ghcr.io/biolend83/enhanceyt`): `docker compose pull` instead of compiling whisper.cpp on your server
 - CodeQL code scanning
 
 ### Changed

@@ -1,7 +1,7 @@
 name: Image
 
-# Builds the TubeHaus container (server + WARP + yt-dlp + whisper.cpp) for amd64 and arm64
-# on native runners and publishes it as ghcr.io/<owner>/tubehaus.
+# Builds the EnhanceYT container (server + WARP + yt-dlp + whisper.cpp) for amd64 and arm64
+# on native runners and publishes it as ghcr.io/<owner>/enhanceyt.
 on:
   release:
     types: [published]
@@ -12,7 +12,7 @@ permissions:
   packages: write
 
 env:
-  IMAGE: ghcr.io/${{ github.repository_owner }}/tubehaus
+  IMAGE: ghcr.io/${{ github.repository_owner }}/enhanceyt
 
 jobs:
   build:
@@ -53,7 +53,7 @@ jobs:
           platforms: ${{ matrix.platform }}
           labels: |
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
-            org.opencontainers.image.description=The TubeHaus server (library, captions, offline saves). No web pages of its own: pair it with the tubehaus-web image (or Caddy and the web folder of the repository)
+            org.opencontainers.image.description=The EnhanceYT server (library, captions, offline saves). No web pages of its own: pair it with the enhanceyt-web image (or Caddy and the web folder of the repository)
             org.opencontainers.image.licenses=AGPL-3.0
           outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true
           sbom: true
@@ -104,7 +104,7 @@ jobs:
         working-directory: /tmp/digests
         run: |
           docker buildx imagetools create ${{ steps.tags.outputs.args }} \
-            --annotation "index:org.opencontainers.image.description=The TubeHaus server (library, captions, offline saves). No web pages of its own: pair it with the tubehaus-web image (or Caddy and the web folder of the repository)" \
+            --annotation "index:org.opencontainers.image.description=The EnhanceYT server (library, captions, offline saves). No web pages of its own: pair it with the enhanceyt-web image (or Caddy and the web folder of the repository)" \
             --annotation "index:org.opencontainers.image.source=https://github.com/${{ github.repository }}" \
             $(printf "$IMAGE@sha256:%s " *)
           docker buildx imagetools inspect "$IMAGE:latest"
@@ -117,4 +117,4 @@ jobs:
             /opt/venv/bin/yt-dlp --version
             ffmpeg -version | head -1
             warp-cli --version
-            python3 -m py_compile /app/server/tubehaus_server.py /app/server/parts/*.py && echo "server ok"'
+            python3 -m py_compile /app/server/enhanceyt_server.py /app/server/parts/*.py && echo "server ok"'

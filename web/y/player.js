@@ -20,7 +20,7 @@ export { SB_CATS };
 // Caption tracks from a local add-on (web/y/local.js, see main.js), e.g. captions a server makes itself.
 // Each source: { list(info) -> [{ label, lang, url (unique), poll() -> Promise<{ cues: [[start, end, text]], done }> }] }.
 // poll() is asked again every few seconds until done, so the cues can grow while they are being made.
-export const captionSources = ((window.tubehaus ||= {}).captionSources ||= []);
+export const captionSources = ((window.enhanceyt ||= {}).captionSources ||= []);
 const HIGHLIGHT = "poi_highlight", HIGHLIGHT_COLOR = "#ff1684";
 
 // ---------------------------------------------------------------- captions (WebVTT)
@@ -123,7 +123,7 @@ export function loadShaka() {
 }
 // prefetch it in idle time after the home page is up (so a click starts at once)
 // (weak devices like TVs do not prefetch right away: the page freezes while it loads)
-export const TV_DEVICE = /TubeHausTV|HomeTubeTV|Android TV|GoogleTV|Google TV|AFT[A-Z]|BRAVIA|SMART-TV|SmartTV|HbbTV|Tizen|Web0S|webOS|TV Bro|Puffin.*TV|CrKey|AndroidTV/i.test(navigator.userAgent);
+export const TV_DEVICE = /EnhanceYTTV|HomeTubeTV|Android TV|GoogleTV|Google TV|AFT[A-Z]|BRAVIA|SMART-TV|SmartTV|HbbTV|Tizen|Web0S|webOS|TV Bro|Puffin.*TV|CrKey|AndroidTV/i.test(navigator.userAgent);
 // (TVs wait 6 s after the home page, so the first click does not wait either)
 setTimeout(() => (window.requestIdleCallback || ((f) => f()))(() => loadShaka().catch(() => { }), { timeout: 8000 }), TV_DEVICE ? 6000 : 0);
 
@@ -163,7 +163,7 @@ export class Player {
 
   build() {
     // made in the page's own document, not in el()'s <template>: a <video> born in a template can play sound
-    // with a black picture on Apple WebKit (found in Vildor Pierre's fork, micronlogivdev/tubehaus)
+    // with a black picture on Apple WebKit (found in Vildor Pierre's fork, micronlogivdev/enhanceyt)
     const r = (this.root = document.createElement("div"));
     r.className = "ytp paused ctl";
     r.tabIndex = -1;

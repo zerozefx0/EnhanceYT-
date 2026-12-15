@@ -1,6 +1,6 @@
-# TubeHaus server, part "library": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "library": loaded by enhanceyt_server.py into its one namespace, in order
 # ---------- library: subscriptions / history / resume points / playlists ----------
-# Without accounts every device shares this one file (put TubeHaus behind a login). With
+# Without accounts every device shares this one file (put EnhanceYT behind a login). With
 # accounts on a household server (HT_ACCOUNTS=1, not public), everyone who signs in has a library
 # of their own in STATE/users/<name>/: subscriptions, history, playlists, Shorts and the TVs
 # they can cast to. The subscription feed is gathered from YouTube RSS every 15 min.

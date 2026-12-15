@@ -192,7 +192,7 @@ const GOLDEN = [
     "82969e4a40",
     "fe19e608d8",
   ] },
-  { text: "https://tubehaus.example.net/signup#invite=ABCD-EFGH-JKLM-NPQR&xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", ecc: "M", mask: 1, rows: [
+  { text: "https://enhanceyt.example.net/signup#invite=ABCD-EFGH-JKLM-NPQR&xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", ecc: "M", mask: 1, rows: [
     "febdad3acbf8",
     "82372e6e1208",
     "ba8962de52e8",

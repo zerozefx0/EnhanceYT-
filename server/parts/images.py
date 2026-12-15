@@ -1,4 +1,4 @@
-# TubeHaus server, part "images": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "images": loaded by enhanceyt_server.py into its one namespace, in order
 _IMG_CACHE = {}        # url -> (ts, ctype, bytes); insertion order = LRU
 _IMG_CACHE_BYTES = 0
 _IMG_CACHE_MAX = 512

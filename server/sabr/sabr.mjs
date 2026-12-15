@@ -1,4 +1,4 @@
-// SABR for the TubeHaus server (run by deno; started and restarted by tubehaus_server.py).
+// SABR for the EnhanceYT server (run by deno; started and restarted by enhanceyt_server.py).
 //
 // YouTube's web player gets its video as SABR: no plain stream address, but a POST conversation in
 // which the player says where it is and the server sends the next pieces. A web proof-of-origin token
@@ -25,7 +25,7 @@ import { makeJsdomMinter } from "./botguard.mjs";
 import vm from "node:vm";
 
 const PORT = +(Deno.env.get("HT_SABR_PORT") || 3033);
-const DIR = (Deno.env.get("HT_SABR_DIR") || "/tmp/tubehaus-sabr").replace(/\/+$/, "");
+const DIR = (Deno.env.get("HT_SABR_DIR") || "/tmp/enhanceyt-sabr").replace(/\/+$/, "");
 const EJS = new URL("../ejs/", import.meta.url);
 const DISK_MAX = +(Deno.env.get("HT_SABR_DISK_MB") || 3000) * 1e6;
 const AHEAD = 24e6;                 // read at most this far past what a player has asked for (it may never want the rest)

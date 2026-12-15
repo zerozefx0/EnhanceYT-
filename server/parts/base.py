@@ -1,4 +1,4 @@
-# TubeHaus server, part "base": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "base": loaded by enhanceyt_server.py into its one namespace, in order
 import base64, json, os, re, ssl, subprocess, threading, time, urllib.request, urllib.parse, urllib.error
 import collections, datetime, secrets
 import xml.etree.ElementTree as ET
@@ -37,7 +37,7 @@ def env(key, default=""):
 
 def env_fixed(key):
     """set in the environment, so the settings page can't change it"""
-    if key == "HT_ACCOUNTS" and (os.environ.get("TUBEHAUS_AUTH") or "").strip():
+    if key == "HT_ACCOUNTS" and (os.environ.get("ENHANCEYT_AUTH") or "").strip():
         return True
     return bool((os.environ.get(key) or "").strip())
 
@@ -61,7 +61,7 @@ _CFG = _cfg_read()
 
 
 def _public_url():
-    """where browsers open TubeHaus: HT_PUBLIC_URL, else made from the site address Caddy serves (TUBEHAUS_SITE)"""
+    """where browsers open EnhanceYT: HT_PUBLIC_URL, else made from the site address Caddy serves (ENHANCEYT_SITE)"""
     u = env("HT_PUBLIC_URL", "").strip()
     if u:
         return u.rstrip("/")
@@ -88,7 +88,7 @@ WHISPER_MODEL = env("HT_WHISPER_MODEL", "")              # e.g. ggml-base-q5_1.b
 # more live-caption engines to choose from in the player, as "name=/path/to/cli,...": each takes whisper-cli's
 # arguments (-m -f -l ...) and prints its "[00:00:01.000 --> 00:00:03.000]  text" lines
 LIVECC_ALT = env("HT_LIVECC_ALT", "")
-YTDL_DIR = env("HT_DOWNLOAD_DIR", "/var/tmp/tubehaus-dl")
+YTDL_DIR = env("HT_DOWNLOAD_DIR", "/var/tmp/enhanceyt-dl")
 # Load limits, so a crowd can't take the server (or your YouTube access) down. 0 = no limit.
 def env_int(key, default):
     """An empty or unset variable means the default (docker compose passes unset ones as "")."""
@@ -187,8 +187,8 @@ def _read_settings():
     # Sign-in required: username + password only, no e-mail. The reverse proxy asks GET /api/p/auth/check
     # before letting anyone in (deploy/Caddyfile.docker does for every request).
     # On a public instance libraries stay in each visitor's browser; on a household server every
-    # account has a library of its own on the server. TUBEHAUS_AUTH=none or basic in .env keeps them off.
-    auth = (os.environ.get("TUBEHAUS_AUTH") or "").strip()
+    # account has a library of its own on the server. ENHANCEYT_AUTH=none or basic in .env keeps them off.
+    auth = (os.environ.get("ENHANCEYT_AUTH") or "").strip()
     ACCOUNTS = auth == "accounts" or (auth not in ("none", "basic") and env("HT_ACCOUNTS", "0") == "1")
     MAX_ACCOUNTS = env_int("HT_MAX_ACCOUNTS", 1000)
     # HT_GUESTS=1 (with accounts, not public): anyone may watch without an account, as on a public instance
@@ -197,7 +197,7 @@ def _read_settings():
     # HT_INVITE_ONLY=1 (with accounts): a new account needs an invite from the owner (Settings -> Server settings),
     # by password or single sign-on; the first account, the owner's, never does
     INVITE_ONLY = ACCOUNTS and env("HT_INVITE_ONLY", "0") == "1"
-    # The instance's own name in the page title and menu (empty = TubeHaus, in the visitor's language)
+    # The instance's own name in the page title and menu (empty = EnhanceYT, in the visitor's language)
     NAME = _name(env("HT_NAME", ""))
     # the instance's own logo in the header instead of the house: an image address (https://... or /path)
     LOGO = _logo(env("HT_LOGO", ""))

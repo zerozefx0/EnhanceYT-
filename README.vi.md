@@ -2,20 +2,20 @@
 
 ## 💖 Thank you, supporters
 
-TubeHaus is free for everyone, with nothing locked. Supporters keep it going, and get **new versions to try first**, **a monthly note on what's coming** and **their name right here**.
+EnhanceYT is free for everyone, with nothing locked. Supporters keep it going, and get **new versions to try first**, **a monthly note on what's coming** and **their name right here**.
 
 **Supporters:** **Sebastian Horst** · **Slakesnake** · **Shivank** · **IndieSupporter8274** · **ClouddancerCH** · **Clint Olson** · **Buzzd** · **ciccio** · **Chris Borowski** · **Frieder** · **RedScho** · **Jhvn T** · **SkyfaR** · **billi379b** · **füsi** · **Juju-956701** · **Tacco** · and everyone who gave anonymously &nbsp;·&nbsp; [full list](SUPPORTERS.md)
 
-[![Support TubeHaus on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/tubehaus_official)
+[![Support EnhanceYT on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/enhanceyt_official)
 
 </div>
 
 > [!CAUTION]
-> # ⚠️ Cẩn thận với các bản tải TubeHaus giả mạo
-> ## TubeHaus chính thức duy nhất là **[github.com/biolend83/tubehaus](https://github.com/biolend83/tubehaus)**
-> Các bản sao như **`github.com/tubehaus/tubehaus`** **không phải của tôi**. Chúng sao chép trang này nhưng thay các bản tải xuống bằng **`TubeHaus-x64.7z`** và **`TubeHaus-Linux-x64.run`** của riêng chúng, những file này có thể là phần mềm độc hại.
+> # ⚠️ Cẩn thận với các bản tải EnhanceYT giả mạo
+> ## EnhanceYT chính thức duy nhất là **[github.com/biolend83/enhanceyt](https://github.com/biolend83/enhanceyt)**
+> Các bản sao như **`github.com/enhanceyt/enhanceyt`** **không phải của tôi**. Chúng sao chép trang này nhưng thay các bản tải xuống bằng **`EnhanceYT-x64.7z`** và **`EnhanceYT-Linux-x64.run`** của riêng chúng, những file này có thể là phần mềm độc hại.
 >
-> - TubeHaus **chưa bao giờ** phát hành file `.7z` hay `.run`. Chỉ tải xuống từ **[Releases của kho này](https://github.com/biolend83/tubehaus/releases)** (hoặc các cửa hàng liệt kê bên dưới).
+> - EnhanceYT **chưa bao giờ** phát hành file `.7z` hay `.run`. Chỉ tải xuống từ **[Releases của kho này](https://github.com/biolend83/enhanceyt/releases)** (hoặc các cửa hàng liệt kê bên dưới).
 > - **Nếu bạn đã chạy một trong những file đó:** hãy xóa nó, quét phần mềm độc hại toàn bộ, và đổi các mật khẩu bạn đã dùng trên máy tính đó.
 > - Thấy một bản sao khác? Hãy cho chúng tôi biết trên [Discord](https://discord.gg/GX88xUZMgm) hoặc trong một issue.
 
@@ -23,25 +23,25 @@ TubeHaus is free for everyone, with nothing locked. Supporters keep it going, an
 
 <img src="docs/icon.svg" width="96" height="96" alt="">
 
-# TubeHaus
+# EnhanceYT
 
 ### YouTube như bạn vẫn biết, chỉ thiếu Google rình mò sau lưng.
 
 Trên TV, điện thoại, PC và iPad. Chạy nó trên máy chủ của riêng bạn, hoặc chỉ cần cài ứng dụng.
 
-[![Release](https://img.shields.io/github/v/release/biolend83/tubehaus)](https://github.com/biolend83/tubehaus/releases)
+[![Release](https://img.shields.io/github/v/release/biolend83/enhanceyt)](https://github.com/biolend83/enhanceyt/releases)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
-[![Check](https://github.com/biolend83/tubehaus/actions/workflows/check.yml/badge.svg)](https://github.com/biolend83/tubehaus/actions/workflows/check.yml)
+[![Check](https://github.com/biolend83/enhanceyt/actions/workflows/check.yml/badge.svg)](https://github.com/biolend83/enhanceyt/actions/workflows/check.yml)
 ![Docker: amd64 | arm64](https://img.shields.io/badge/docker-amd64%20%7C%20arm64-2496ED?logo=docker&logoColor=white)
 [![Featured in selfh.st Weekly](https://img.shields.io/badge/featured%20in-selfh.st%20weekly-2ea44f)](https://selfh.st/weekly/2026-10-23/)
 [![Discord](https://img.shields.io/badge/discord-join%20the%20chat-5865F2?logo=discord&logoColor=white)](https://discord.gg/GX88xUZMgm)
-[![Ko-fi](https://img.shields.io/badge/ko--fi-support-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/tubehaus_official)
+[![Ko-fi](https://img.shields.io/badge/ko--fi-support-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/enhanceyt_official)
 
 **[⬇ Tải ứng dụng](#tải-ứng-dụng)** &nbsp;·&nbsp; **[🖥️ Chạy máy chủ](#bắt-đầu-nhanh-docker)** &nbsp;·&nbsp; **[📖 Cách hoạt động](#cách-hoạt-động)** &nbsp;·&nbsp; **[❓ Câu hỏi thường gặp](#câu-hỏi-thường-gặp)** &nbsp;·&nbsp; **[💬 Discord](https://discord.gg/GX88xUZMgm)** &nbsp;·&nbsp; [English](README.md) · [한국어](README.ko.md) · **Tiếng Việt**
 
-<img src="docs/devices.jpg" alt="TubeHaus trên Android TV, iPad và điện thoại Android" width="860">
+<img src="docs/devices.jpg" alt="EnhanceYT trên Android TV, iPad và điện thoại Android" width="860">
 
-<a href="https://www.producthunt.com/products/tubehaus?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-tubehaus" target="_blank" rel="noopener noreferrer"><img alt="TubeHaus - Open-source YouTube client for TV, phone, desktop and iPad | Product Hunt" width="200" height="43" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1300085&amp;theme=light&amp;t=1793523425652"></a>
+<a href="https://www.producthunt.com/products/enhanceyt?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-enhanceyt" target="_blank" rel="noopener noreferrer"><img alt="EnhanceYT - Open-source YouTube client for TV, phone, desktop and iPad | Product Hunt" width="200" height="43" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1300085&amp;theme=light&amp;t=1793523425652"></a>
 <a href="https://fazier.com" target="_blank"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched" width="110" alt="Fazier badge"></a>
 
 <sub>Phần mềm mã nguồn mở độc lập, không liên kết với YouTube hay Google. Vui lòng đọc [tuyên bố miễn trừ trách nhiệm](#tuyên-bố-miễn-trừ-trách-nhiệm).</sub>
@@ -75,13 +75,13 @@ Tạm dừng trên TV, xem tiếp trên điện thoại. Mọi thiết bị và 
 <td colspan="3" valign="top">
 
 ### 🛡️ Vẫn phát tiếp khi YouTube phản đòn
-Khi một cửa phụ đóng lại, TubeHaus chuyển sang **SABR**, giao thức mà chính youtube.com dùng để phát, với token BotGuard riêng và không cần tài khoản. Trên máy chủ, một địa chỉ bị gắn cờ sẽ tự được thay bằng địa chỉ mới. [Cách hoạt động](#cách-hoạt-động)
+Khi một cửa phụ đóng lại, EnhanceYT chuyển sang **SABR**, giao thức mà chính youtube.com dùng để phát, với token BotGuard riêng và không cần tài khoản. Trên máy chủ, một địa chỉ bị gắn cờ sẽ tự được thay bằng địa chỉ mới. [Cách hoạt động](#cách-hoạt-động)
 
 </td>
 </tr>
 </table>
 
-## Chọn TubeHaus của bạn
+## Chọn EnhanceYT của bạn
 
 Có hai cách chạy nó. Cùng tên, cùng giao diện; chúng khác nhau ở *nơi* công việc diễn ra.
 
@@ -91,28 +91,28 @@ Có hai cách chạy nó. Cùng tên, cùng giao diện; chúng khác nhau ở *
 | **Chạy trên** | Android, Android TV / Google TV, Windows, macOS, Linux, iPad/iPhone | Bất kỳ máy chủ Docker nào: VPS, PC ở nhà, Raspberry Pi. Bạn xem trong bất kỳ trình duyệt nào |
 | **Nói chuyện với YouTube** | Chính thiết bị, với engine riêng của ứng dụng | Máy chủ của bạn, với engine riêng của nó, qua Cloudflare WARP. Các thiết bị chỉ nói chuyện với máy chủ của bạn |
 | **YouTube nhìn thấy** | Địa chỉ của thiết bị của bạn, như mọi ứng dụng YouTube khác | Một địa chỉ Cloudflare WARP, không phải nhà bạn |
-| **Thư viện** | Trên thiết bị, hoặc dùng chung qua máy chủ TubeHaus của bạn | Trên máy chủ, cho mọi thiết bị và mọi người |
+| **Thư viện** | Trên thiết bị, hoặc dùng chung qua máy chủ EnhanceYT của bạn | Trên máy chủ, cho mọi thiết bị và mọi người |
 | **Chỉ có ở đây** | Tải xuống ngoại tuyến, phát nền và picture-in-picture, trình phát mpv trên desktop, đề xuất trên thiết bị | Phụ đề trực tiếp (whisper.cpp), gửi lên TV, tải xuống chất lượng đầy đủ, chế độ TV trong mọi trình duyệt TV |
 | **Tải tại** | **[Tải xuống](#tải-ứng-dụng)** | **[docker compose up](#bắt-đầu-nhanh-docker)** |
 
-**Cả hai?** Ứng dụng có thể kết nối tới máy chủ của bạn (Settings → *TubeHaus server*): một thư viện ở khắp nơi, trong khi mỗi ứng dụng vẫn tự phát video.
+**Cả hai?** Ứng dụng có thể kết nối tới máy chủ của bạn (Settings → *EnhanceYT server*): một thư viện ở khắp nơi, trong khi mỗi ứng dụng vẫn tự phát video.
 
 ### Tải ứng dụng
 
 | Nền tảng | Tải xuống | Ghi chú |
 |---|---|---|
-| 🤖 **Android & TV** | [APK](https://github.com/biolend83/tubehaus/releases/download/app-v2.5.0/TubeHaus-2.5.0.apk) | Android 8+. Trên Android TV, mã Downloader **3155410**. Cập nhật bằng [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%20%22io.github.biolend83.tubehaus%22%2C%20%22url%22%3A%20%22https%3A%2F%2Fgithub.com%2Fbiolend83%2Ftubehaus%22%2C%20%22author%22%3A%20%22biolend83%22%2C%20%22name%22%3A%20%22TubeHaus%22%2C%20%22additionalSettings%22%3A%20%22%7B%5C%22filterReleaseTitlesByRegEx%5C%22%3A%20%5C%22%5ETubeHaus%20%5C%22%2C%20%5C%22fallbackToOlderReleases%5C%22%3A%20true%2C%20%5C%22includePrereleases%5C%22%3A%20false%2C%20%5C%22apkFilterRegEx%5C%22%3A%20%5C%22TubeHaus-%5C%5C%5C%5Cd%5C%22%7D%22%7D) |
-| 🪟 **Windows** | [MSI](https://github.com/biolend83/tubehaus/releases/download/app-v2.5.0/TubeHaus-2.5.0.msi) | Hoặc `scoop bucket add tubehaus https://github.com/biolend83/tubehaus` rồi `scoop install tubehaus` |
-| 🍏 **macOS** | [Apple Silicon](https://github.com/biolend83/tubehaus/releases/download/app-v2.5.0/TubeHaus-2.5.0-mac-arm64.dmg) · [Intel](https://github.com/biolend83/tubehaus/releases/download/app-v2.5.0/TubeHaus-2.5.0-mac-x64.dmg) | Hoặc `brew tap biolend83/tubehaus https://github.com/biolend83/tubehaus && brew trust biolend83/tubehaus && brew install --cask tubehaus` (mpv nằm trong ứng dụng) |
-| 🐧 **Linux** | [.deb](https://github.com/biolend83/tubehaus/releases/download/app-v2.5.0/TubeHaus-2.5.0-linux-amd64.deb) · [.rpm](https://github.com/biolend83/tubehaus/releases/download/app-v2.5.0/TubeHaus-2.5.0-linux-x86_64.rpm) | ARM64 và tar.gz trong [mọi file](https://github.com/biolend83/tubehaus/releases/latest); Arch: [`packaging/aur`](packaging/aur) |
-| 📱 **iPad / iPhone** | [.ipa](https://github.com/biolend83/tubehaus/releases/download/app-v2.5.0/TubeHaus-2.5.0-ipad.ipa) (beta) | iOS 16+, cài bằng [Sideloadly](https://sideloadly.io/) và Apple ID của bạn (ký lại mỗi 7 ngày với tài khoản miễn phí). Trình phát của Apple lên tới 4K, phát nền, picture-in-picture, tải xuống ngoại tuyến. Không muốn sideload? Dùng máy chủ trong Safari |
+| 🤖 **Android & TV** | [APK](https://github.com/biolend83/enhanceyt/releases/download/app-v2.5.0/EnhanceYT-2.5.0.apk) | Android 8+. Trên Android TV, mã Downloader **3155410**. Cập nhật bằng [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%20%22io.github.biolend83.enhanceyt%22%2C%20%22url%22%3A%20%22https%3A%2F%2Fgithub.com%2Fbiolend83%2Fenhanceyt%22%2C%20%22author%22%3A%20%22biolend83%22%2C%20%22name%22%3A%20%22EnhanceYT%22%2C%20%22additionalSettings%22%3A%20%22%7B%5C%22filterReleaseTitlesByRegEx%5C%22%3A%20%5C%22%5EEnhanceYT%20%5C%22%2C%20%5C%22fallbackToOlderReleases%5C%22%3A%20true%2C%20%5C%22includePrereleases%5C%22%3A%20false%2C%20%5C%22apkFilterRegEx%5C%22%3A%20%5C%22EnhanceYT-%5C%5C%5C%5Cd%5C%22%7D%22%7D) |
+| 🪟 **Windows** | [MSI](https://github.com/biolend83/enhanceyt/releases/download/app-v2.5.0/EnhanceYT-2.5.0.msi) | Hoặc `scoop bucket add enhanceyt https://github.com/biolend83/enhanceyt` rồi `scoop install enhanceyt` |
+| 🍏 **macOS** | [Apple Silicon](https://github.com/biolend83/enhanceyt/releases/download/app-v2.5.0/EnhanceYT-2.5.0-mac-arm64.dmg) · [Intel](https://github.com/biolend83/enhanceyt/releases/download/app-v2.5.0/EnhanceYT-2.5.0-mac-x64.dmg) | Hoặc `brew tap biolend83/enhanceyt https://github.com/biolend83/enhanceyt && brew trust biolend83/enhanceyt && brew install --cask enhanceyt` (mpv nằm trong ứng dụng) |
+| 🐧 **Linux** | [.deb](https://github.com/biolend83/enhanceyt/releases/download/app-v2.5.0/EnhanceYT-2.5.0-linux-amd64.deb) · [.rpm](https://github.com/biolend83/enhanceyt/releases/download/app-v2.5.0/EnhanceYT-2.5.0-linux-x86_64.rpm) | ARM64 và tar.gz trong [mọi file](https://github.com/biolend83/enhanceyt/releases/latest); Arch: [`packaging/aur`](packaging/aur) |
+| 📱 **iPad / iPhone** | [.ipa](https://github.com/biolend83/enhanceyt/releases/download/app-v2.5.0/EnhanceYT-2.5.0-ipad.ipa) (beta) | iOS 16+, cài bằng [Sideloadly](https://sideloadly.io/) và Apple ID của bạn (ký lại mỗi 7 ngày với tài khoản miễn phí). Trình phát của Apple lên tới 4K, phát nền, picture-in-picture, tải xuống ngoại tuyến. Không muốn sideload? Dùng máy chủ trong Safari |
 
-Mọi file, bản Windows portable và các bản ARM: **[bản phát hành mới nhất](https://github.com/biolend83/tubehaus/releases/latest)**. Ghi chú cài đặt và mã nguồn theo nền tảng: [`android-app`](https://github.com/biolend83/tubehaus/tree/android-app) · [`windows-app`](https://github.com/biolend83/tubehaus/tree/windows-app) · [`mac-app`](https://github.com/biolend83/tubehaus/tree/mac-app) · [`linux-app`](https://github.com/biolend83/tubehaus/tree/linux-app) · [`ios-app`](https://github.com/biolend83/tubehaus/tree/ios-app). Phần còn lại của README này nói về máy chủ.
+Mọi file, bản Windows portable và các bản ARM: **[bản phát hành mới nhất](https://github.com/biolend83/enhanceyt/releases/latest)**. Ghi chú cài đặt và mã nguồn theo nền tảng: [`android-app`](https://github.com/biolend83/enhanceyt/tree/android-app) · [`windows-app`](https://github.com/biolend83/enhanceyt/tree/windows-app) · [`mac-app`](https://github.com/biolend83/enhanceyt/tree/mac-app) · [`linux-app`](https://github.com/biolend83/enhanceyt/tree/linux-app) · [`ios-app`](https://github.com/biolend83/enhanceyt/tree/ios-app). Phần còn lại của README này nói về máy chủ.
 ## Nhanh, với engine YouTube riêng
 
 Từ bản 1.6, máy chủ không còn ngồi trên Invidious nữa. Nó tự nói chuyện với YouTube, nên hệ thống **nhẹ hơn ba container** (không Invidious, không companion, không PostgreSQL). Nó cũng nhanh: một video bắt đầu chỉ với các luồng phát và tiêu đề, mô tả cùng video liên quan điền vào sau đó một lát, các câu trả lời được giữ lại và làm mới ở nền, các kết nối luồng tới YouTube luôn mở, và bình luận của video được lấy ngay khi nó mở ra.
 
-| | TubeHaus 1.6.3 | Invidious |
+| | EnhanceYT 1.6.3 | Invidious |
 |---|---|---|
 | **Một video bắt đầu phát** | **0.16 s** `▇▇` | 1.29 s `▇▇▇▇▇▇▇▇▇▇▇▇▇` |
 | Toàn bộ trang video (tiêu đề, mô tả, liên quan) | **0.59 s** `▇▇▇▇▇▇` | 1.29 s `▇▇▇▇▇▇▇▇▇▇▇▇▇` |
@@ -123,15 +123,15 @@ Từ bản 1.6, máy chủ không còn ngồi trên Invidious nữa. Nó tự n�
 | **Bất cứ thứ gì mở lại** | **0.002 s** `▏` | – |
 | Mỗi phần của luồng phát | **0.07 s** `▇` | – |
 
-Trung vị của 10–12 lượt truy cập đầu tiên mỗi loại, trên một máy chủ qua cùng một địa chỉ WARP (TubeHaus đo ngày 2026-11-17; Invidious trong phép so sánh 1.6.0, trước khi nó rời khỏi máy chủ). Một tìm kiếm hay một kênh phần lớn là thời gian của chính YouTube, nên không thể thấp hơn nhiều; điều TubeHaus thêm vào là video phát trước khi trang hoàn chỉnh, các lần nhấp tiếp theo được lấy trong lúc bạn nhìn, và không có gì bị lấy hai lần. Các phần của luồng tái sử dụng kết nối đang mở (một kết nối mới mất 0.17 s).
+Trung vị của 10–12 lượt truy cập đầu tiên mỗi loại, trên một máy chủ qua cùng một địa chỉ WARP (EnhanceYT đo ngày 2026-11-17; Invidious trong phép so sánh 1.6.0, trước khi nó rời khỏi máy chủ). Một tìm kiếm hay một kênh phần lớn là thời gian của chính YouTube, nên không thể thấp hơn nhiều; điều EnhanceYT thêm vào là video phát trước khi trang hoàn chỉnh, các lần nhấp tiếp theo được lấy trong lúc bạn nhìn, và không có gì bị lấy hai lần. Các phần của luồng tái sử dụng kết nối đang mở (một kết nối mới mất 0.17 s).
 
-Di chuột lên một video hoặc hiển thị kết quả tìm kiếm đã lấy sẵn vài video đầu tiên, nên một lần nhấp thường rơi vào một trang đã sẵn sàng. Nó vẫn trả lời theo định dạng API của [Invidious](https://invidious.io), nên ứng dụng web, chế độ máy chủ của các ứng dụng và các công cụ khác nói được API đó vẫn hoạt động. Cho tới bản 1.5, TubeHaus được xây trên Invidious và [invidious-companion](https://github.com/iv-org/invidious-companion), và phần lớn những gì nó biết về YouTube là học từ họ: cảm ơn đội Invidious. Cập nhật từ 1.5? Xem [bên dưới](#bắt-đầu-nhanh-docker).
+Di chuột lên một video hoặc hiển thị kết quả tìm kiếm đã lấy sẵn vài video đầu tiên, nên một lần nhấp thường rơi vào một trang đã sẵn sàng. Nó vẫn trả lời theo định dạng API của [Invidious](https://invidious.io), nên ứng dụng web, chế độ máy chủ của các ứng dụng và các công cụ khác nói được API đó vẫn hoạt động. Cho tới bản 1.5, EnhanceYT được xây trên Invidious và [invidious-companion](https://github.com/iv-org/invidious-companion), và phần lớn những gì nó biết về YouTube là học từ họ: cảm ơn đội Invidious. Cập nhật từ 1.5? Xem [bên dưới](#bắt-đầu-nhanh-docker).
 
 <div align="center">
-<img src="docs/tour.gif" alt="TubeHaus: Home, a search, a video and its &quot;at a glance&quot; panel" width="860">
+<img src="docs/tour.gif" alt="EnhanceYT: Home, a search, a video and its &quot;at a glance&quot; panel" width="860">
 </div>
 
-## Vì sao chọn TubeHaus
+## Vì sao chọn EnhanceYT
 
 <table>
 <tr>
@@ -152,7 +152,7 @@ Video, hình thu nhỏ và các trang đều đi qua máy chủ của bạn: kh�
 <td valign="top">
 
 **🎙️ Phụ đề cho luồng trực tiếp**<br>
-YouTube không có. TubeHaus viết chúng ngay lập tức bằng [whisper.cpp](https://github.com/ggml-org/whisper.cpp), trước thời điểm phát vài giây, trên một lõi CPU. Bản thân các luồng trực tiếp không bị khựng: các đoạn được lấy trước với thời gian chính xác.
+YouTube không có. EnhanceYT viết chúng ngay lập tức bằng [whisper.cpp](https://github.com/ggml-org/whisper.cpp), trước thời điểm phát vài giây, trên một lõi CPU. Bản thân các luồng trực tiếp không bị khựng: các đoạn được lấy trước với thời gian chính xác.
 
 </td>
 <td valign="top">
@@ -194,7 +194,7 @@ Tiêu đề và hình thu nhỏ của [DeArrow](https://dearrow.ajay.app) do con
 <td valign="top">
 
 **☁️ Vui vẻ trên một VM đám mây rẻ tiền**<br>
-Địa chỉ đám mây thường nhận "Sign in to confirm you're not a bot". TubeHaus đi ra ngoài qua **Cloudflare WARP ở chế độ proxy**, lấy một danh tính khách mới, rồi một địa chỉ WARP mới khi YouTube chặn nó.
+Địa chỉ đám mây thường nhận "Sign in to confirm you're not a bot". EnhanceYT đi ra ngoài qua **Cloudflare WARP ở chế độ proxy**, lấy một danh tính khách mới, rồi một địa chỉ WARP mới khi YouTube chặn nó.
 
 </td>
 <td valign="top">
@@ -213,7 +213,7 @@ Tiêu đề và hình thu nhỏ của [DeArrow](https://dearrow.ajay.app) do con
 - Một trình phát trên [Shaka Player](https://github.com/shaka-project/shaka-player) (DASH/HLS): chương, xem trước khi tua bằng storyboard, sóng **"Most replayed"** trên thanh tiến trình, tốc độ, hẹn giờ tắt, thống kê, trình phát mini, chế độ rạp hát và ambient, Media Session (màn hình khóa và phím Bluetooth)
 - Một thư viện cho mọi thiết bị: đăng ký kênh với nguồn cấp dựa trên RSS, lịch sử xem, vị trí xem tiếp, Watch Later, lượt thích, danh sách phát
 - Bình luận, bản ghi lời thoại, thời gian đăng tải chính xác khi di chuột
-- Nhập từ Google Takeout, Invidious, NewPipe, FreeTube, OPML hoặc một bản sao lưu TubeHaus; xuất ra tất cả chúng. Một file `.txt` có mỗi dòng một liên kết video được nhập thành danh sách phát
+- Nhập từ Google Takeout, Invidious, NewPipe, FreeTube, OPML hoặc một bản sao lưu EnhanceYT; xuất ra tất cả chúng. Một file `.txt` có mỗi dòng một liên kết video được nhập thành danh sách phát
 
 Các tra cứu tùy chọn mà trình duyệt tự thực hiện: SponsorBlock và DeArrow (cả hai theo tiền tố băm, không phải ID video) và Return YouTube Dislike. Hình thu nhỏ của DeArrow đi qua máy chủ, nên DeArrow nhìn thấy máy chủ thay vì từng người xem.
 
@@ -223,20 +223,20 @@ Các tra cứu tùy chọn mà trình duyệt tự thực hiện: SponsorBlock v
 
 ## So sánh với các dự án khác
 
-FreeTube và NewPipe là những dự án tuyệt vời, trưởng thành, và TubeHaus nợ chúng rất nhiều. Khác biệt chủ yếu nằm ở nơi nó chạy và giao diện của nó:
+FreeTube và NewPipe là những dự án tuyệt vời, trưởng thành, và EnhanceYT nợ chúng rất nhiều. Khác biệt chủ yếu nằm ở nơi nó chạy và giao diện của nó:
 
-| | **TubeHaus** | **FreeTube** | **NewPipe** |
+| | **EnhanceYT** | **FreeTube** | **NewPipe** |
 |---|---|---|---|
 | **Chạy trên** | Điện thoại Android và Android TV / Google TV, Windows, macOS, Linux, iPad/iPhone (sideload), và bất kỳ trình duyệt nào qua máy chủ | Windows, macOS, Linux | Điện thoại và máy tính bảng Android |
 | **Trông giống** | Chính YouTube: cùng bố cục, cùng phím tắt | Thiết kế riêng của nó | Thiết kế riêng của nó |
 | **Tài khoản Google** | Không cần | Không cần | Không cần |
 | **Màn hình chính** | Đề xuất được học trên thiết bị từ những gì bạn xem, thích, bỏ qua và ẩn; không có gì rời khỏi thiết bị | Đăng ký kênh, thịnh hành và phổ biến | Nguồn cấp đăng ký kênh và thịnh hành |
-| **Một thư viện trên nhiều thiết bị** | Tùy chọn: kết nối các ứng dụng tới máy chủ TubeHaus của riêng bạn | Xuất và nhập một file | Xuất và nhập một file |
+| **Một thư viện trên nhiều thiết bị** | Tùy chọn: kết nối các ứng dụng tới máy chủ EnhanceYT của riêng bạn | Xuất và nhập một file | Xuất và nhập một file |
 | **SponsorBlock và DeArrow** | Cả hai tích hợp sẵn | Cả hai tích hợp sẵn | Không có trong ứng dụng chính thức (bản fork Tubular có SponsorBlock) |
 | **Trên TV** | Được làm cho điều khiển từ xa: bố cục TV với điều hướng bằng phím mũi tên | Không có phiên bản TV | Hoạt động, nhưng được làm cho điện thoại |
 | **Thành tích** | Trẻ (2026), beta, một người duy trì | Từ 2018, cộng đồng lớn | Từ 2015, cộng đồng lớn, có trên F-Droid |
 
-**Khi nào nên chọn cái khác:** cho một ứng dụng desktop với thành tích lâu nhất, FreeTube rất xuất sắc. Chỉ cho điện thoại Android, với lịch sử lâu dài và F-Droid, NewPipe rất xuất sắc. TubeHaus dành cho một ứng dụng giống YouTube trên TV, điện thoại, PC và iPad, tùy chọn dùng chung một thư viện.
+**Khi nào nên chọn cái khác:** cho một ứng dụng desktop với thành tích lâu nhất, FreeTube rất xuất sắc. Chỉ cho điện thoại Android, với lịch sử lâu dài và F-Droid, NewPipe rất xuất sắc. EnhanceYT dành cho một ứng dụng giống YouTube trên TV, điện thoại, PC và iPad, tùy chọn dùng chung một thư viện.
 
 ## Bắt đầu nhanh (Docker)
 
@@ -248,24 +248,24 @@ FreeTube và NewPipe là những dự án tuyệt vời, trưởng thành, và T
 | **Một địa chỉ** | một tên miền hoặc một tên wildcard miễn phí như sslip.io cho HTTPS, hoặc HTTP thuần trên mạng LAN |
 
 ```sh
-git clone https://github.com/biolend83/tubehaus && cd tubehaus
+git clone https://github.com/biolend83/enhanceyt && cd enhanceyt
 cp .env.example .env        # set your domain
 docker compose pull         # prebuilt images, amd64 and arm64
 docker compose up -d
 ```
 
-Chỉ vậy thôi: Caddy, máy chủ TubeHaus với engine YouTube của nó và Cloudflare WARP, nhà cung cấp PO-token cho luồng trực tiếp và whisper.cpp cho phụ đề trực tiếp cùng khởi động. WARP tự đăng ký ở lần khởi động đầu tiên và giữ đăng ký của nó trong một volume.
+Chỉ vậy thôi: Caddy, máy chủ EnhanceYT với engine YouTube của nó và Cloudflare WARP, nhà cung cấp PO-token cho luồng trực tiếp và whisper.cpp cho phụ đề trực tiếp cùng khởi động. WARP tự đăng ký ở lần khởi động đầu tiên và giữ đăng ký của nó trong một volume.
 
-Mở tên miền của bạn. Một máy chủ mới sẽ hỏi nó sẽ được dùng thế nào — **just me**, **family** (mỗi người một tài khoản), **anyone** (một máy chủ công khai) hoặc **no sign-in** (chỉ mạng nhà / VPN) — và tạo tài khoản của bạn. Nó hỏi một mã cài đặt 6 chữ số trước, để người lạ tìm thấy địa chỉ không thể chiếm lấy nó: `docker compose logs tubehaus` sẽ hiện mã đó. Mọi thứ khác (tài khoản, khách, tên, liên kết menu, giới hạn chất lượng và tải, đăng nhập một lần) nằm trong **Settings → Server settings** và có hiệu lực ngay lập tức. Một cài đặt viết trong `.env` vẫn hoạt động và thắng trang cài đặt.
+Mở tên miền của bạn. Một máy chủ mới sẽ hỏi nó sẽ được dùng thế nào — **just me**, **family** (mỗi người một tài khoản), **anyone** (một máy chủ công khai) hoặc **no sign-in** (chỉ mạng nhà / VPN) — và tạo tài khoản của bạn. Nó hỏi một mã cài đặt 6 chữ số trước, để người lạ tìm thấy địa chỉ không thể chiếm lấy nó: `docker compose logs enhanceyt` sẽ hiện mã đó. Mọi thứ khác (tài khoản, khách, tên, liên kết menu, giới hạn chất lượng và tải, đăng nhập một lần) nằm trong **Settings → Server settings** và có hiệu lực ngay lập tức. Một cài đặt viết trong `.env` vẫn hoạt động và thắng trang cài đặt.
 
 > [!NOTE]
-> **Trên TrueNAS?** TubeHaus có trong catalog ứng dụng TrueNAS: **Apps → Discover Apps**, tìm **TubeHaus** (community train). Không cần clone gì cả.
+> **Trên TrueNAS?** EnhanceYT có trong catalog ứng dụng TrueNAS: **Apps → Discover Apps**, tìm **EnhanceYT** (community train). Không cần clone gì cả.
 
 > [!IMPORTANT]
 > **Sẽ mở trên tên miền công khai? Chọn "just me" hoặc "family" ở lần khởi động đầu tiên** (hoặc bật tài khoản trong Settings → Server settings). Với "no sign-in", mọi người mở địa chỉ đều dùng chung một thư viện. Thêm cách khác: [Thêm đăng nhập trước khi mở ra ngoài](#thêm-đăng-nhập-trước-khi-mở-ra-ngoài).
 
 > [!TIP]
-> **Cập nhật từ 1.5 trở xuống?** Invidious, companion của nó và PostgreSQL không còn cần nữa. Sau `git pull`, chạy `docker compose pull && docker compose up -d --remove-orphans` để dừng chúng; các bí mật của chúng trong `.env` có thể bỏ. Thư viện của bạn nằm trong volume `tubehaus-data` và giữ nguyên. Chi tiết: [Cập nhật và sao lưu](#cập-nhật-và-sao-lưu).
+> **Cập nhật từ 1.5 trở xuống?** Invidious, companion của nó và PostgreSQL không còn cần nữa. Sau `git pull`, chạy `docker compose pull && docker compose up -d --remove-orphans` để dừng chúng; các bí mật của chúng trong `.env` có thể bỏ. Thư viện của bạn nằm trong volume `enhanceyt-data` và giữ nguyên. Chi tiết: [Cập nhật và sao lưu](#cập-nhật-và-sao-lưu).
 
 <details>
 <summary><b>Không có tên miền, hoặc đứng sau reverse proxy của riêng bạn</b></summary>
@@ -274,20 +274,20 @@ Caddy có thể phục vụ HTTP thuần trên bất kỳ cổng nào. Trong `.e
 
 ```sh
 # plain HTTP on a LAN, at http://192.168.1.10:8080
-TUBEHAUS_SITE=:80
-TUBEHAUS_HTTP_BIND=8080
-TUBEHAUS_URL=http://192.168.1.10:8080
+ENHANCEYT_SITE=:80
+ENHANCEYT_HTTP_BIND=8080
+ENHANCEYT_URL=http://192.168.1.10:8080
 
 # behind your own nginx, Traefik or Caddy, which handles HTTPS for tube.example.com
-TUBEHAUS_SITE=:80
-TUBEHAUS_HTTP_BIND=127.0.0.1:8080       # only your proxy reaches it
-TUBEHAUS_HTTPS_BIND=127.0.0.1:8443      # unused, kept off the public 443
-TUBEHAUS_URL=https://tube.example.com
+ENHANCEYT_SITE=:80
+ENHANCEYT_HTTP_BIND=127.0.0.1:8080       # only your proxy reaches it
+ENHANCEYT_HTTPS_BIND=127.0.0.1:8443      # unused, kept off the public 443
+ENHANCEYT_URL=https://tube.example.com
 ```
 
 Sau đó trỏ proxy của bạn tới `http://127.0.0.1:8080` cho mọi thứ, không đệm (video và luồng trực tiếp), ví dụ trong nginx:
 `proxy_pass http://127.0.0.1:8080; proxy_buffering off; proxy_read_timeout 1h; proxy_set_header Host $host;`
-Ví dụ nginx và Traefik đầy đủ nằm trong [Chạy TubeHaus sau reverse proxy của riêng bạn](#chạy-tubehaus-sau-reverse-proxy-của-riêng-bạn).
+Ví dụ nginx và Traefik đầy đủ nằm trong [Chạy EnhanceYT sau reverse proxy của riêng bạn](#chạy-enhanceyt-sau-reverse-proxy-của-riêng-bạn).
 
 </details>
 
@@ -298,19 +298,19 @@ Ba container tương tự cũng được mô tả cho [Flisk](https://flisk.sh) 
 
 ```sh
 npm install -g @flisk-sh/flisk   # Flisk 1.4.26 or later
-git clone https://github.com/biolend83/tubehaus && cd tubehaus
+git clone https://github.com/biolend83/enhanceyt && cd enhanceyt
 cp .env.example .env
-flisk up                          # flisk status / flisk logs --service tubehaus / flisk down
+flisk up                          # flisk status / flisk logs --service enhanceyt / flisk down
 ```
 
-Chọn một trong hai cho một máy chủ, không dùng cả hai. Cổng, volume, cập nhật và chuyển một bản cài hiện có nằm trong [Chạy TubeHaus bằng Flisk](#chạy-tubehaus-bằng-flisk-tùy-chọn). Cảm ơn @odykyi vì phần cài đặt Flisk (#40, #42).
+Chọn một trong hai cho một máy chủ, không dùng cả hai. Cổng, volume, cập nhật và chuyển một bản cài hiện có nằm trong [Chạy EnhanceYT bằng Flisk](#chạy-enhanceyt-bằng-flisk-tùy-chọn). Cảm ơn @odykyi vì phần cài đặt Flisk (#40, #42).
 
 </details>
 
 <details>
 <summary><b>Tự build image</b></summary>
 
-`docker compose up -d --build` build image TubeHaus từ bản clone của bạn (ví dụ sau khi thay đổi code). Lần build đầu tiên mất vài phút vì whisper.cpp.
+`docker compose up -d --build` build image EnhanceYT từ bản clone của bạn (ví dụ sau khi thay đổi code). Lần build đầu tiên mất vài phút vì whisper.cpp.
 
 </details>
 
@@ -319,34 +319,34 @@ Chọn một trong hai cho một máy chủ, không dùng cả hai. Cổng, volu
 Không có đăng nhập, mọi người mở địa chỉ đều dùng chung một thư viện.
 
 - **Tài khoản (cách dễ):** chọn "just me" hoặc "family" ở lần khởi động đầu tiên, hoặc bật "Sign in with accounts" trong Settings → Server settings. Đăng nhập một lần nằm trên cùng trang đó
-- **Mật khẩu tích hợp:** `TUBEHAUS_AUTH=basic`, `TUBEHAUS_USER` và `TUBEHAUS_PASSWORD_HASH` trong `.env` (băm từ `docker compose run --rm caddy caddy hash-password`; mỗi `$` thành `$$`)
-- **Một tài khoản cho mỗi người:** `TUBEHAUS_AUTH=accounts` cho một trang đăng nhập và một thư viện cho mỗi người
-- **Đăng nhập một lần:** với tài khoản đã bật, `TUBEHAUS_OIDC_ISSUER`, `TUBEHAUS_OIDC_CLIENT_ID` và `TUBEHAUS_OIDC_CLIENT_SECRET` thêm một nút "Continue with …" cho nhà cung cấp OpenID Connect của bạn (Authentik, Authelia, Keycloak, Pocket ID, …; redirect URI `<TUBEHAUS_URL>/api/p/auth/oidc/callback`). `TUBEHAUS_OIDC_ONLY=1` tắt mật khẩu
+- **Mật khẩu tích hợp:** `ENHANCEYT_AUTH=basic`, `ENHANCEYT_USER` và `ENHANCEYT_PASSWORD_HASH` trong `.env` (băm từ `docker compose run --rm caddy caddy hash-password`; mỗi `$` thành `$$`)
+- **Một tài khoản cho mỗi người:** `ENHANCEYT_AUTH=accounts` cho một trang đăng nhập và một thư viện cho mỗi người
+- **Đăng nhập một lần:** với tài khoản đã bật, `ENHANCEYT_OIDC_ISSUER`, `ENHANCEYT_OIDC_CLIENT_ID` và `ENHANCEYT_OIDC_CLIENT_SECRET` thêm một nút "Continue with …" cho nhà cung cấp OpenID Connect của bạn (Authentik, Authelia, Keycloak, Pocket ID, …; redirect URI `<ENHANCEYT_URL>/api/p/auth/oidc/callback`). `ENHANCEYT_OIDC_ONLY=1` tắt mật khẩu
 - **Cổng riêng của bạn:** Authelia, Authentik hoặc một cổng passkey ở phía trước với `forward_auth`
 - **Không mở ra ngoài chút nào:** giữ nó trên mạng nhà của bạn, hoặc truy cập từ bất cứ đâu qua Tailscale hoặc WireGuard
 
-Tất cả chúng, từng bước một: [Mở TubeHaus cho gia đình bạn](#mở-tubehaus-cho-gia-đình-bạn).
+Tất cả chúng, từng bước một: [Mở EnhanceYT cho gia đình bạn](#mở-enhanceyt-cho-gia-đình-bạn).
 
 ### Kiểm tra mọi thứ hoạt động
 
 ```sh
-docker compose exec tubehaus python3 /app/server/tubehaus_server.py --doctor
+docker compose exec enhanceyt python3 /app/server/enhanceyt_server.py --doctor
 ```
 
 Mỗi thứ một dòng cho WARP, YouTube, một tìm kiếm, một tra cứu video thật với vài byte của luồng của nó, và các công cụ tùy chọn. Nếu có gì lỗi, xem [Khắc phục sự cố](#khắc-phục-sự-cố).
 
-### Hai image: tubehaus và tubehaus-web
+### Hai image: enhanceyt và enhanceyt-web
 
 Chúng không phải hai phiên bản để chọn: một cái là máy chủ, cái kia là ứng dụng web, và một hệ thống hoạt động luôn có máy chủ cộng một cách phục vụ ứng dụng web.
 
 | Image | Nó là gì | Cổng |
 |---|---|---|
-| `ghcr.io/biolend83/tubehaus` | **Máy chủ.** Nói chuyện với YouTube, giữ thư viện, phụ đề trực tiếp, lưu ngoại tuyến, phòng xem cùng nhau. Không có trang riêng | 3010 (bên trong) |
-| `ghcr.io/biolend83/tubehaus-web` | **Ứng dụng web và cửa trước của nó.** Các trang, cộng Caddy gửi mọi yêu cầu khác tới máy chủ. Cổng duy nhất bạn mở | 8080 |
+| `ghcr.io/biolend83/enhanceyt` | **Máy chủ.** Nói chuyện với YouTube, giữ thư viện, phụ đề trực tiếp, lưu ngoại tuyến, phòng xem cùng nhau. Không có trang riêng | 3010 (bên trong) |
+| `ghcr.io/biolend83/enhanceyt-web` | **Ứng dụng web và cửa trước của nó.** Các trang, cộng Caddy gửi mọi yêu cầu khác tới máy chủ. Cổng duy nhất bạn mở | 8080 |
 
-- **`docker compose up` từ kho này** chỉ dùng `tubehaus`: ứng dụng web đến từ thư mục `web/` trong bản clone của bạn, được phục vụ bởi image `caddy` thuần
+- **`docker compose up` từ kho này** chỉ dùng `enhanceyt`: ứng dụng web đến từ thư mục `web/` trong bản clone của bạn, được phục vụ bởi image `caddy` thuần
 - **Các cửa hàng ứng dụng** (Umbrel, CasaOS, TrueNAS) dùng cả hai: bạn cài một ứng dụng, chỉ cổng 8796 mở
-- **Unraid** hiện hai template, **TubeHaus** và **TubeHaus-Web**; hoặc cả bộ với plugin Docker Compose Manager và [`deploy/docker-compose.home.yml`](deploy/docker-compose.home.yml)
+- **Unraid** hiện hai template, **EnhanceYT** và **EnhanceYT-Web**; hoặc cả bộ với plugin Docker Compose Manager và [`deploy/docker-compose.home.yml`](deploy/docker-compose.home.yml)
 - **Một máy chủ tại nhà không có bản clone:** [`deploy/docker-compose.home.yml`](deploy/docker-compose.home.yml) là bộ của cửa hàng (một cổng, không WARP, không quyền thêm)
 
 Cả hai được phát hành cùng nhau trong mỗi bản phát hành máy chủ với cùng số phiên bản; giữ chúng ở cùng phiên bản.
@@ -355,7 +355,7 @@ Cả hai được phát hành cùng nhau trong mỗi bản phát hành máy ch�
 
 ```
 browser ──► Caddy ─┬─ /y/*, page navigations ──► web/ (the app)
-                   └─ everything else ─────────► TubeHaus server
+                   └─ everything else ─────────► EnhanceYT server
                                                    │  library, live streams, captions, downloads,
                                                    │  and its own YouTube engine (/api/v1/*,
                                                    │  video streams, captions, pictures)
@@ -365,7 +365,7 @@ browser ──► Caddy ─┬─ /y/*, page navigations ──► web/ (the app
                                                 YouTube
 ```
 
-Engine hỏi YouTube theo cách các ứng dụng của chính YouTube làm: danh sách (tìm kiếm, kênh, danh sách phát, bình luận) từ web client, các luồng video từ visionOS client (địa chỉ thuần, không PO token) hoặc qua SABR khi cái đó bị từ chối, và thời gian đăng tải cùng danh mục chính xác từ web player, qua các kết nối nén luôn mở. Nó trả lời theo hình dạng API của Invidious (`/api/v1/videos`, `/api/v1/search`, ...; gồm cả `?local=true`), nên các công cụ nói được API đó cũng dùng được nó. Luồng, phụ đề và hình ảnh đi qua máy chủ, nên trình duyệt của người xem chỉ bao giờ nói chuyện với nó. Thêm nữa trong [TubeHaus được xây dựng như thế nào](#tubehaus-được-xây-dựng-như-thế-nào).
+Engine hỏi YouTube theo cách các ứng dụng của chính YouTube làm: danh sách (tìm kiếm, kênh, danh sách phát, bình luận) từ web client, các luồng video từ visionOS client (địa chỉ thuần, không PO token) hoặc qua SABR khi cái đó bị từ chối, và thời gian đăng tải cùng danh mục chính xác từ web player, qua các kết nối nén luôn mở. Nó trả lời theo hình dạng API của Invidious (`/api/v1/videos`, `/api/v1/search`, ...; gồm cả `?local=true`), nên các công cụ nói được API đó cũng dùng được nó. Luồng, phụ đề và hình ảnh đi qua máy chủ, nên trình duyệt của người xem chỉ bao giờ nói chuyện với nó. Thêm nữa trong [EnhanceYT được xây dựng như thế nào](#enhanceyt-được-xây-dựng-như-thế-nào).
 
 ## Cài đặt thủ công
 
@@ -385,12 +385,12 @@ curl -x http://127.0.0.1:40000 https://www.cloudflare.com/cdn-cgi/trace   # warp
 
 (Các WARP client không chính thức như `wgcf` bị Cloudflare giới hạn tốc độ; hãy dùng bản chính thức.)
 
-**2. Máy chủ TubeHaus.**
+**2. Máy chủ EnhanceYT.**
 
 ```sh
-git clone https://github.com/biolend83/tubehaus /opt/tubehaus
-cd /opt/tubehaus && cp .env.example .env    # edit it
-sudo cp deploy/tubehaus.service /etc/systemd/system/ && sudo systemctl enable --now tubehaus
+git clone https://github.com/biolend83/enhanceyt /opt/enhanceyt
+cd /opt/enhanceyt && cp .env.example .env    # edit it
+sudo cp deploy/enhanceyt.service /etc/systemd/system/ && sudo systemctl enable --now enhanceyt
 ```
 
 Phần bổ sung tùy chọn:
@@ -398,15 +398,15 @@ Phần bổ sung tùy chọn:
 - **Phụ đề trực tiếp:** build whisper.cpp và tải `ggml-base-q5_1.bin`; đặt `HT_WHISPER_BIN` / `HT_WHISPER_MODEL`
 - **Lưu ngoại tuyến:** `ffmpeg`
 
-**3. Caddy hoặc nginx.** Sao chép `web/` tới `/srv/tubehaus/web` và điều chỉnh [`deploy/Caddyfile.example`](deploy/Caddyfile.example). Với nginx, bắt đầu từ [`deploy/nginx.conf.example`](deploy/nginx.conf.example) và thay hostname, đường dẫn chứng chỉ và địa chỉ upstream; nó giữ các luồng video, long poll và tải xuống không đệm với timeout kéo dài.
+**3. Caddy hoặc nginx.** Sao chép `web/` tới `/srv/enhanceyt/web` và điều chỉnh [`deploy/Caddyfile.example`](deploy/Caddyfile.example). Với nginx, bắt đầu từ [`deploy/nginx.conf.example`](deploy/nginx.conf.example) và thay hostname, đường dẫn chứng chỉ và địa chỉ upstream; nó giữ các luồng video, long poll và tải xuống không đệm với timeout kéo dài.
 
-Không có `HT_ACCOUNTS=1`, bất kỳ ai mở được nó đều dùng chung một thư viện: đặt đăng nhập của riêng bạn ở phía trước (Caddy `basic_auth`, hoặc `forward_auth` tới Authelia / Authentik / một cổng passkey) trước khi mở ra ngoài. Đặt `window.TUBEHAUS_LOGIN_URL` trong `index.html` nếu các phiên hết hạn nên được gửi tới trang đăng nhập của bạn.
+Không có `HT_ACCOUNTS=1`, bất kỳ ai mở được nó đều dùng chung một thư viện: đặt đăng nhập của riêng bạn ở phía trước (Caddy `basic_auth`, hoặc `forward_auth` tới Authelia / Authentik / một cổng passkey) trước khi mở ra ngoài. Đặt `window.ENHANCEYT_LOGIN_URL` trong `index.html` nếu các phiên hết hạn nên được gửi tới trang đăng nhập của bạn.
 
 </details>
 
-## Mở TubeHaus cho gia đình bạn
+## Mở EnhanceYT cho gia đình bạn
 
-Một TubeHaus cá nhân có một thư viện dùng chung và không hỏi bạn là ai, nên câu hỏi thật khi
+Một EnhanceYT cá nhân có một thư viện dùng chung và không hỏi bạn là ai, nên câu hỏi thật khi
 bạn cài nó là **ai có thể chạm tới địa chỉ**. Chọn một trong ba cách này; hai cách đầu không cần
 mật khẩu nào cả, vì không ai ở ngoài có thể chạm tới máy chủ.
 
@@ -416,16 +416,16 @@ mật khẩu nào cả, vì không ai ở ngoài có thể chạm tới máy ch�
 | [Qua VPN](#2-qua-vpn-tailscale-hoặc-wireguard) | điện thoại và laptop của riêng bạn, ở bất cứ đâu | Tailscale hoặc WireGuard trên mỗi thiết bị |
 | [Trên internet kèm đăng nhập](#3-trên-internet-kèm-đăng-nhập) | bất kỳ ai có mật khẩu | một tên miền (hoặc sslip.io) và một đăng nhập |
 
-Cài TubeHaus trước bằng [Bắt đầu nhanh](#bắt-đầu-nhanh-docker), rồi quay lại đây.
+Cài EnhanceYT trước bằng [Bắt đầu nhanh](#bắt-đầu-nhanh-docker), rồi quay lại đây.
 
 ### 1. Chỉ trong mạng nhà
 
 Cho một máy chủ ở nhà (một mini PC, một Raspberry Pi 4/5, một NAS chạy Docker). Trong `.env`:
 
 ```sh
-TUBEHAUS_SITE=:80
-TUBEHAUS_HTTP_BIND=8080
-TUBEHAUS_URL=http://192.168.1.10:8080      # the server's address on your network
+ENHANCEYT_SITE=:80
+ENHANCEYT_HTTP_BIND=8080
+ENHANCEYT_URL=http://192.168.1.10:8080      # the server's address on your network
 ```
 
 `docker compose up -d`, rồi mở `http://192.168.1.10:8080` trên bất kỳ thiết bị nào ở nhà. Đừng chuyển tiếp
@@ -442,15 +442,15 @@ từ bất cứ đâu. Đây là cách an toàn nhất để dùng một máy ch
 #### Tailscale (dễ nhất)
 
 1. Cài Tailscale trên máy chủ (`curl -fsSL https://tailscale.com/install.sh | sh`, rồi
-   `sudo tailscale up`) và trên mọi điện thoại và laptop sẽ mở TubeHaus, đăng nhập vào
+   `sudo tailscale up`) và trên mọi điện thoại và laptop sẽ mở EnhanceYT, đăng nhập vào
    cùng một tài khoản.
-2. Để Tailscale cấp cho TubeHaus một địa chỉ HTTPS bên trong tailnet của bạn. Trong `.env`:
+2. Để Tailscale cấp cho EnhanceYT một địa chỉ HTTPS bên trong tailnet của bạn. Trong `.env`:
 
    ```sh
-   TUBEHAUS_SITE=:80
-   TUBEHAUS_HTTP_BIND=127.0.0.1:8080
-   TUBEHAUS_HTTPS_BIND=127.0.0.1:8443
-   TUBEHAUS_URL=https://myserver.your-tailnet.ts.net   # shown by "tailscale serve status"
+   ENHANCEYT_SITE=:80
+   ENHANCEYT_HTTP_BIND=127.0.0.1:8080
+   ENHANCEYT_HTTPS_BIND=127.0.0.1:8443
+   ENHANCEYT_URL=https://myserver.your-tailnet.ts.net   # shown by "tailscale serve status"
    ```
 
    ```sh
@@ -472,8 +472,8 @@ Nếu bạn không muốn phụ thuộc vào máy chủ điều phối của Tai
    như `10.8.0.1/24` và một `[Peer]` cho mỗi thiết bị, và `sudo systemctl enable --now wg-quick@wg0`.
 2. Mở **UDP 51820** trong tường lửa đám mây (Oracle Cloud: security list của subnet *và*
    `iptables` của instance). Đó là cổng duy nhất cần mở.
-3. Đặt TubeHaus chỉ nghe trên địa chỉ WireGuard: `TUBEHAUS_HTTP_BIND=10.8.0.1:8080`,
-   `TUBEHAUS_URL=http://10.8.0.1:8080`, và các dòng còn lại như trong *Chỉ trong mạng nhà*.
+3. Đặt EnhanceYT chỉ nghe trên địa chỉ WireGuard: `ENHANCEYT_HTTP_BIND=10.8.0.1:8080`,
+   `ENHANCEYT_URL=http://10.8.0.1:8080`, và các dòng còn lại như trong *Chỉ trong mạng nhà*.
 4. Nhập cấu hình của từng thiết bị vào ứng dụng WireGuard (một mã QR bằng `qrencode -t ansiutf8 < phone.conf`).
 
 ### 3. Trên internet kèm đăng nhập
@@ -485,16 +485,16 @@ cổng 80 và 443 phải mở.
 
 **Luôn đặt một đăng nhập**, nếu không mọi người tìm thấy địa chỉ đều dùng chung thư viện của bạn:
 
-- **Mật khẩu tích hợp:** `TUBEHAUS_AUTH=basic`, `TUBEHAUS_USER` và `TUBEHAUS_PASSWORD_HASH` trong `.env`
+- **Mật khẩu tích hợp:** `ENHANCEYT_AUTH=basic`, `ENHANCEYT_USER` và `ENHANCEYT_PASSWORD_HASH` trong `.env`
   (băm đến từ `docker compose run --rm caddy caddy hash-password`; viết mỗi `$` thành `$$`).
-- **Một đăng nhập cho mỗi người:** `TUBEHAUS_AUTH=accounts`. Mọi người đăng ký bằng một tên và một
-  mật khẩu trên trang đăng nhập của chính TubeHaus và nhận đăng ký kênh, lịch sử và danh sách phát riêng;
+- **Một đăng nhập cho mỗi người:** `ENHANCEYT_AUTH=accounts`. Mọi người đăng ký bằng một tên và một
+  mật khẩu trên trang đăng nhập của chính EnhanceYT và nhận đăng ký kênh, lịch sử và danh sách phát riêng;
   tài khoản đầu tiên giữ thư viện đã có từ trước. Khi mọi người đã có tài khoản, đặt
-  `TUBEHAUS_MAX_ACCOUNTS` thành số đó để không ai khác đăng ký được nữa. Mật khẩu có thể đổi trong
+  `ENHANCEYT_MAX_ACCOUNTS` thành số đó để không ai khác đăng ký được nữa. Mật khẩu có thể đổi trong
   Settings.
 - **Dịch vụ đăng nhập của riêng bạn:** Authelia, Authentik hoặc một cổng passkey, với `forward_auth` của Caddy.
 
-Đã chạy nginx, Traefik hoặc một Caddy khác? Xem [Chạy TubeHaus sau reverse proxy của riêng bạn](#chạy-tubehaus-sau-reverse-proxy-của-riêng-bạn).
+Đã chạy nginx, Traefik hoặc một Caddy khác? Xem [Chạy EnhanceYT sau reverse proxy của riêng bạn](#chạy-enhanceyt-sau-reverse-proxy-của-riêng-bạn).
 
 ### Điện thoại, máy tính bảng và TV
 
@@ -505,39 +505,39 @@ cổng 80 và 443 phải mở.
   trong một tab trình duyệt. Trên iPhone và iPad, Safari và Chrome vẫn thêm nó như một ứng dụng cả qua
   HTTP thường.
 - **TV:** trình duyệt của TV hoạt động với điều khiển từ xa. Video cũng có thể được gửi từ điện thoại lên một TV
-  đang mở TubeHaus (*Cast* trong trình phát).
-- **Các ứng dụng TubeHaus** (Android, Windows, macOS, Linux, iPad) không cần máy chủ này chút nào: chúng
+  đang mở EnhanceYT (*Cast* trong trình phát).
+- **Các ứng dụng EnhanceYT** (Android, Windows, macOS, Linux, iPad) không cần máy chủ này chút nào: chúng
   nói chuyện trực tiếp với YouTube và giữ mọi thứ trên thiết bị.
 
 ### Sau khi đã chạy
 
-- `docker compose exec tubehaus python3 /app/server/tubehaus_server.py --doctor` kiểm tra mọi bộ phận.
+- `docker compose exec enhanceyt python3 /app/server/enhanceyt_server.py --doctor` kiểm tra mọi bộ phận.
 - [Cập nhật và sao lưu](#cập-nhật-và-sao-lưu): sao chép những gì để một máy chủ mới có cùng thư viện.
 - [Khắc phục sự cố](#khắc-phục-sự-cố) khi video ngừng phát.
 - [Bảo mật](#bảo-mật): máy chủ bảo vệ khỏi những gì, và không bảo vệ khỏi những gì.
 
-## Chạy TubeHaus sau reverse proxy của riêng bạn
+## Chạy EnhanceYT sau reverse proxy của riêng bạn
 
 Nếu nginx, Traefik hoặc một proxy khác đã sở hữu cổng 80 và 443 trên máy chủ của bạn, hãy để nó xử lý HTTPS
-và chuyển mọi thứ tới Caddy của TubeHaus trên một cổng nội bộ. Trang này dành cho bản cài Docker từ
+và chuyển mọi thứ tới Caddy của EnhanceYT trên một cổng nội bộ. Trang này dành cho bản cài Docker từ
 [Bắt đầu nhanh](#bắt-đầu-nhanh-docker). Cho một bản cài không có Docker, xem
 [`deploy/nginx.conf.example`](deploy/nginx.conf.example) thay thế.
 
-### 1. Chuyển Caddy của TubeHaus sang cổng nội bộ
+### 1. Chuyển Caddy của EnhanceYT sang cổng nội bộ
 
 Trong `.env` (thay `tube.example.com` bằng hostname của bạn):
 
 ```sh
-TUBEHAUS_SITE=:80
-TUBEHAUS_HTTP_BIND=127.0.0.1:8080       # only your proxy reaches it
-TUBEHAUS_HTTPS_BIND=127.0.0.1:8443      # unused, kept off the public 443
-TUBEHAUS_URL=https://tube.example.com
+ENHANCEYT_SITE=:80
+ENHANCEYT_HTTP_BIND=127.0.0.1:8080       # only your proxy reaches it
+ENHANCEYT_HTTPS_BIND=127.0.0.1:8443      # unused, kept off the public 443
+ENHANCEYT_URL=https://tube.example.com
 ```
 
 Sau đó `docker compose up -d`. `curl -I http://127.0.0.1:8080/` trên máy chủ phải trả lời.
 
-**Thêm đăng nhập trước khi proxy mở nó ra công khai:** `TUBEHAUS_AUTH=basic`, `TUBEHAUS_USER` và
-`TUBEHAUS_PASSWORD_HASH` trong `.env` (xem [Thêm đăng nhập](#thêm-đăng-nhập-trước-khi-mở-ra-ngoài)).
+**Thêm đăng nhập trước khi proxy mở nó ra công khai:** `ENHANCEYT_AUTH=basic`, `ENHANCEYT_USER` và
+`ENHANCEYT_PASSWORD_HASH` trong `.env` (xem [Thêm đăng nhập](#thêm-đăng-nhập-trước-khi-mở-ra-ngoài)).
 Hoặc dùng đăng nhập riêng của proxy của bạn (nginx `auth_request`, một middleware Traefik `forwardAuth` với
 Authelia hoặc Authentik) cho toàn bộ trang.
 
@@ -556,7 +556,7 @@ Nhập thư viện là các lượt tải lên tới khoảng 25 MB, nên cho ph
 
 ### nginx
 
-Một khối server đầy đủ, ví dụ `/etc/nginx/sites-available/tubehaus` (rồi liên kết nó vào
+Một khối server đầy đủ, ví dụ `/etc/nginx/sites-available/enhanceyt` (rồi liên kết nó vào
 `sites-enabled` và `nginx -t && systemctl reload nginx`). Đường dẫn chứng chỉ là của certbot:
 
 ```nginx
@@ -597,7 +597,7 @@ server {
 
 ### Traefik (Docker labels)
 
-Nếu Traefik chạy trong Docker, nó có thể chạm tới Caddy của TubeHaus qua một mạng Docker dùng chung, và không cần cổng host
+Nếu Traefik chạy trong Docker, nó có thể chạm tới Caddy của EnhanceYT qua một mạng Docker dùng chung, và không cần cổng host
 nào cả. Phần này giả định một Traefik v2 hoặc v3 đã có:
 
 - một mạng Docker bên ngoài, ở đây gọi là `traefik` (`docker network create traefik`),
@@ -615,18 +615,18 @@ services:
     labels:
       - traefik.enable=true
       - traefik.docker.network=traefik
-      - traefik.http.routers.tubehaus.rule=Host(`tube.example.com`)
-      - traefik.http.routers.tubehaus.entrypoints=websecure
-      - traefik.http.routers.tubehaus.tls.certresolver=letsencrypt
-      - traefik.http.services.tubehaus.loadbalancer.server.port=80
-      - traefik.http.services.tubehaus.loadbalancer.passhostheader=true
+      - traefik.http.routers.enhanceyt.rule=Host(`tube.example.com`)
+      - traefik.http.routers.enhanceyt.entrypoints=websecure
+      - traefik.http.routers.enhanceyt.tls.certresolver=letsencrypt
+      - traefik.http.services.enhanceyt.loadbalancer.server.port=80
+      - traefik.http.services.enhanceyt.loadbalancer.passhostheader=true
 
 networks:
   traefik:
     external: true
 ```
 
-Giữ `.env` từ bước 1 (`TUBEHAUS_SITE=:80` quan trọng: Caddy khi đó phục vụ HTTP thuần trên cổng 80
+Giữ `.env` từ bước 1 (`ENHANCEYT_SITE=:80` quan trọng: Caddy khi đó phục vụ HTTP thuần trên cổng 80
 bên trong container của nó). Nếu docker compose của bạn cũ hơn 2.24 và không biết `!reset`, hãy bỏ
 dòng `ports:`; cổng host khi đó ở lại `127.0.0.1:8080` và không gây hại gì.
 
@@ -642,7 +642,7 @@ Sau đó `docker compose up -d` và mở `https://tube.example.com`.
 ### Kiểm tra
 
 ```sh
-docker compose exec tubehaus python3 /app/server/tubehaus_server.py --doctor
+docker compose exec enhanceyt python3 /app/server/enhanceyt_server.py --doctor
 ```
 
 Sau đó mở một video và tua quanh trong đó, và mở một luồng trực tiếp nếu bạn dùng chúng. Nếu video dừng sau
@@ -651,10 +651,10 @@ khoảng một phút, timeout đọc hoặc việc đệm là lý do thường g
 Các ví dụ này được viết từ các cài đặt ở trên; nếu một trong số chúng không hoạt động trên hệ thống của bạn, hoặc bạn
 chạy một proxy khác, vui lòng mở một issue hoặc một pull request.
 
-## Chạy TubeHaus bằng Flisk (tùy chọn)
+## Chạy EnhanceYT bằng Flisk (tùy chọn)
 
-**docker compose vẫn là cách chính để chạy TubeHaus** (README, *Bắt đầu nhanh*). Nếu bạn đã dùng
-[Flisk](https://flisk.sh), ba container tương tự (Caddy, TubeHaus, bgutil) cũng được mô tả dưới dạng mỗi cái một `service.json` nhỏ trong [`services/tubehaus/`](services/tubehaus).
+**docker compose vẫn là cách chính để chạy EnhanceYT** (README, *Bắt đầu nhanh*). Nếu bạn đã dùng
+[Flisk](https://flisk.sh), ba container tương tự (Caddy, EnhanceYT, bgutil) cũng được mô tả dưới dạng mỗi cái một `service.json` nhỏ trong [`services/enhanceyt/`](services/enhanceyt).
 Chúng đọc cùng một `.env`. Được đóng góp bởi @odykyi trong #40.
 
 Chọn một trong hai cho một máy chủ, không dùng cả hai: chúng dùng cùng cổng và tên volume khác nhau.
@@ -664,7 +664,7 @@ Chọn một trong hai cho một máy chủ, không dùng cả hai: chúng dùng
 Bạn cần Docker và Flisk 1.4.26 trở lên (`npm install -g @flisk-sh/flisk`; `flisk doctor` kiểm tra phần còn lại).
 
 ```sh
-git clone https://github.com/biolend83/tubehaus && cd tubehaus
+git clone https://github.com/biolend83/enhanceyt && cd enhanceyt
 cp .env.example .env        # set your domain, as for docker compose
 flisk up
 ```
@@ -672,29 +672,29 @@ flisk up
 | docker compose | Flisk |
 |---|---|
 | `docker compose ps` | `flisk status` |
-| `docker compose logs tubehaus` | `flisk logs --service tubehaus` |
-| `docker compose restart tubehaus` | `flisk restart tubehaus` |
-| `docker compose exec tubehaus python3 /app/server/tubehaus_server.py --doctor` | `flisk run tubehaus -- python3 /app/server/tubehaus_server.py --doctor` |
+| `docker compose logs enhanceyt` | `flisk logs --service enhanceyt` |
+| `docker compose restart enhanceyt` | `flisk restart enhanceyt` |
+| `docker compose exec enhanceyt python3 /app/server/enhanceyt_server.py --doctor` | `flisk run enhanceyt -- python3 /app/server/enhanceyt_server.py --doctor` |
 | `docker compose down` | `flisk down` |
 
 Mọi thứ Flisk tạo ra (`.tiltignore`, một `package.json` ở gốc, `shared-platform-engineering/`, `.autogenerated/`) đều bị git bỏ qua.
 
 ### Khác biệt so với docker compose
 
-- **Cổng host của Caddy đến từ `.env`, giống docker compose**: `TUBEHAUS_HTTP_BIND` (mặc định 80) và
-  `TUBEHAUS_HTTPS_BIND` (mặc định 443), được đọc trong `services/tubehaus/caddy/service.json`. Chúng giữ một cổng hoặc `address:port`.
-  - HTTP thuần trên mạng LAN: `TUBEHAUS_SITE=:80`, `TUBEHAUS_URL=http://192.168.1.10`.
-  - Sau nginx/Traefik của riêng bạn: đặt `TUBEHAUS_HTTP_BIND=127.0.0.1:8080` và `TUBEHAUS_HTTPS_BIND=127.0.0.1:8443` trong `.env`
+- **Cổng host của Caddy đến từ `.env`, giống docker compose**: `ENHANCEYT_HTTP_BIND` (mặc định 80) và
+  `ENHANCEYT_HTTPS_BIND` (mặc định 443), được đọc trong `services/enhanceyt/caddy/service.json`. Chúng giữ một cổng hoặc `address:port`.
+  - HTTP thuần trên mạng LAN: `ENHANCEYT_SITE=:80`, `ENHANCEYT_URL=http://192.168.1.10`.
+  - Sau nginx/Traefik của riêng bạn: đặt `ENHANCEYT_HTTP_BIND=127.0.0.1:8080` và `ENHANCEYT_HTTPS_BIND=127.0.0.1:8443` trong `.env`
     trước lần `flisk up` đầu tiên, nếu không Caddy có thể chạm tới được từ mạng và bất kỳ ai cũng có thể bỏ qua proxy của bạn và đăng nhập của nó.
     `flisk doctor` cảnh báo về bất kỳ địa chỉ đã công bố nào không phải `127.x`.
-- **Flisk khởi động router riêng của nó và một PostgreSQL** mà TubeHaus không dùng (PostgreSQL trên 15432). Các cổng của router được
+- **Flisk khởi động router riêng của nó và một PostgreSQL** mà EnhanceYT không dùng (PostgreSQL trên 15432). Các cổng của router được
   chọn lúc khởi động và được in bởi `flisk up`: 8080/8443 với `.env` mặc định (Caddy giữ 80 và 443), nhưng 80/443 khi Caddy
   được chuyển khỏi chúng, như trong cách cài proxy ở trên. Nếu proxy của riêng bạn cần 80 và 443, ghim router ở nơi khác:
   `FLISK_HTTP_PORT=8180 FLISK_HTTPS_PORT=8543 flisk up` (đặt chúng trong shell: Flisk không đọc hai biến này từ `.env`).
-- **Các volume có một tiền tố**: `tubehaus-tubehaus-autogenerated_tubehaus-data` và tương tự (`docker volume ls`).
+- **Các volume có một tiền tố**: `enhanceyt-enhanceyt-autogenerated_enhanceyt-data` và tương tự (`docker volume ls`).
   Dữ liệu của một bản cài docker compose không tự được nhận; xem bên dưới.
-- Để tự build image TubeHaus, thay `"image": "ghcr.io/biolend83/tubehaus:latest"` trong
-  `services/tubehaus/tubehaus/service.json` bằng `"buildContext": "../../.."` và `"dockerfile": "Dockerfile"`.
+- Để tự build image EnhanceYT, thay `"image": "ghcr.io/biolend83/enhanceyt:latest"` trong
+  `services/enhanceyt/enhanceyt/service.json` bằng `"buildContext": "../../.."` và `"dockerfile": "Dockerfile"`.
 - `deploy/docker-compose.public.yml` (một instance công khai với giới hạn log và kiểm tra Anubis) không có phiên bản Flisk.
 
 ### Cập nhật
@@ -702,31 +702,31 @@ Mọi thứ Flisk tạo ra (`.tiltignore`, một `package.json` ở gốc, `shar
 ```sh
 git pull
 flisk down
-for image in ghcr.io/biolend83/tubehaus:latest brainicism/bgutil-ytdlp-pot-provider caddy:2; do
+for image in ghcr.io/biolend83/enhanceyt:latest brainicism/bgutil-ytdlp-pot-provider caddy:2; do
   docker pull "$image"
 done
 flisk up
 ```
 
 Sao lưu: các volume tương tự như trong [Cập nhật và sao lưu](#cập-nhật-và-sao-lưu), với tiền tố ở trên, ví dụ
-`docker cp tubehaus-tubehaus-autogenerated-tubehaus-1:/data ./tubehaus-backup`.
+`docker cp enhanceyt-enhanceyt-autogenerated-enhanceyt-1:/data ./enhanceyt-backup`.
 Settings → Library → Export trong trang web hoạt động giống nhau theo cả hai cách.
 
 ### Chuyển bản cài docker compose sang Flisk
 
 ```sh
-cd tubehaus
+cd enhanceyt
 docker compose down              # never add -v: that deletes the volumes
 ```
 
 Nếu bạn chạy sau proxy của riêng mình, đổi cổng của Caddy trước (ở trên). Sau đó sao chép từng volume sang tên mới của nó. Các tên cũ bắt đầu
-bằng tên project Compose của bạn (tên thư mục, `tubehaus` nếu bạn clone như vậy; `docker volume ls` hiện chúng):
+bằng tên project Compose của bạn (tên thư mục, `enhanceyt` nếu bạn clone như vậy; `docker volume ls` hiện chúng):
 
 ```sh
 (
-old_prefix=tubehaus_
-new_prefix=tubehaus-tubehaus-autogenerated_
-for v in tubehaus-data warp-data caddy-data; do
+old_prefix=enhanceyt_
+new_prefix=enhanceyt-enhanceyt-autogenerated_
+for v in enhanceyt-data warp-data caddy-data; do
   # a wrong prefix would make docker create an empty volume instead of failing, so check the source first
   docker volume inspect "${old_prefix}${v}" > /dev/null || exit 1
   docker volume create "${new_prefix}${v}" > /dev/null || exit 1
@@ -736,47 +736,47 @@ done
 ```
 
 Các volume cũ giữ nguyên, nên quay lại là `flisk down` rồi `docker compose up -d`.
-Xóa chúng bằng `docker volume rm tubehaus_<name>` khi hệ thống Flisk hoạt động.
+Xóa chúng bằng `docker volume rm enhanceyt_<name>` khi hệ thống Flisk hoạt động.
 
 ## Cập nhật và sao lưu
 
 ### Cập nhật
 
 ```sh
-cd tubehaus
+cd enhanceyt
 git pull
-docker compose pull            # newer TubeHaus and Caddy images
-docker compose up -d --remove-orphans   # add --build if you build the TubeHaus image yourself
+docker compose pull            # newer EnhanceYT and Caddy images
+docker compose up -d --remove-orphans   # add --build if you build the EnhanceYT image yourself
 ```
 
 Thư viện của bạn và đăng ký WARP nằm trong các volume Docker, nên chúng sống sót qua các lần cập nhật.
 
 **Từ 1.5 trở xuống lên 1.6:** máy chủ giờ tự hỏi YouTube, nên Invidious, invidious-companion và
 PostgreSQL đã biến mất khỏi `docker-compose.yml`. `--remove-orphans` ở trên dừng các container cũ của chúng. Sau đó, nếu bạn
-muốn, xóa những gì chúng để lại: `docker volume rm tubehaus_postgres-data tubehaus_companion-cache` (các tên bắt đầu
+muốn, xóa những gì chúng để lại: `docker volume rm enhanceyt_postgres-data enhanceyt_companion-cache` (các tên bắt đầu
 bằng tên thư mục của bạn; `docker volume ls` hiện chúng), và các dòng `COMPANION_KEY`, `INVIDIOUS_HMAC_KEY`,
-`POSTGRES_PASSWORD`, `TUBEHAUS_DOMAIN`, `TUBEHAUS_HTTPS` và `TUBEHAUS_EXTERNAL_PORT` trong `.env`.
+`POSTGRES_PASSWORD`, `ENHANCEYT_DOMAIN`, `ENHANCEYT_HTTPS` và `ENHANCEYT_EXTERNAL_PORT` trong `.env`.
 
 YouTube thay đổi mọi thứ thường xuyên. Nếu video đột nhiên ngừng phát, `docker compose pull && docker compose up -d`
 (sau một `git pull`) là điều đầu tiên nên thử. Theo dõi các bản phát hành của kho này
-(Watch → Custom → Releases) để nghe về các bản cập nhật TubeHaus.
+(Watch → Custom → Releases) để nghe về các bản cập nhật EnhanceYT.
 
 ### Cần sao lưu những gì
 
 | Volume | Nội dung | Cần không? |
 |---|---|---|
-| `tubehaus-data` | thư viện của bạn: đăng ký kênh, lịch sử, điểm xem tiếp, danh sách phát (`ytlib.json`, hoặc mỗi tài khoản một tệp trong `users/`), tài khoản và cài đặt máy chủ, bộ nhớ đệm phụ đề | **có** |
+| `enhanceyt-data` | thư viện của bạn: đăng ký kênh, lịch sử, điểm xem tiếp, danh sách phát (`ytlib.json`, hoặc mỗi tài khoản một tệp trong `users/`), tài khoản và cài đặt máy chủ, bộ nhớ đệm phụ đề | **có** |
 | `warp-data` | đăng ký WARP; một cái mới được tạo nếu nó thiếu | không |
 | `caddy-data` | chứng chỉ HTTPS; Caddy lấy cái mới nếu nó thiếu | không |
 
-Bản sao lưu dễ nhất nằm trong ứng dụng: **Settings → My data → Export → TubeHaus backup**. Đó là một file JSON với
+Bản sao lưu dễ nhất nằm trong ứng dụng: **Settings → My data → Export → EnhanceYT backup**. Đó là một file JSON với
 mọi thứ (đăng ký kênh, lịch sử, điểm xem tiếp, danh sách phát, lượt thích, tùy chọn Shorts), và **Import from file**
-khôi phục nó trên bất kỳ TubeHaus nào.
+khôi phục nó trên bất kỳ EnhanceYT nào.
 
 Thay vào đó từ dòng lệnh:
 
 ```sh
-docker compose cp tubehaus:/data ./tubehaus-backup
+docker compose cp enhanceyt:/data ./enhanceyt-backup
 ```
 
 Nó gồm thư viện của mọi tài khoản (`users/`), các tài khoản (`users.json`), cài đặt máy chủ (`config.json`) và khóa đăng nhập (`session.key`). Hãy giữ bản sao này riêng tư.
@@ -784,22 +784,22 @@ Nó gồm thư viện của mọi tài khoản (`users/`), các tài khoản (`u
 Khôi phục nó:
 
 ```sh
-docker compose cp ./tubehaus-backup/. tubehaus:/data/
-docker compose restart tubehaus
+docker compose cp ./enhanceyt-backup/. enhanceyt:/data/
+docker compose restart enhanceyt
 ```
 
 ### Chuyển sang máy chủ khác
 
 1. Sao lưu thư mục dữ liệu như trên
-2. Cài TubeHaus trên máy chủ mới với cùng `.env`
+2. Cài EnhanceYT trên máy chủ mới với cùng `.env`
 3. Khôi phục thư mục dữ liệu, rồi trỏ DNS của bạn tới máy chủ mới
 
 ## Khắc phục sự cố
 
-Bắt đầu bằng việc tự kiểm tra. Nó kiểm tra mọi bộ phận TubeHaus phụ thuộc và in mỗi cái một dòng:
+Bắt đầu bằng việc tự kiểm tra. Nó kiểm tra mọi bộ phận EnhanceYT phụ thuộc và in mỗi cái một dòng:
 
 ```sh
-docker compose exec tubehaus python3 /app/server/tubehaus_server.py --doctor
+docker compose exec enhanceyt python3 /app/server/enhanceyt_server.py --doctor
 ```
 
 ```
@@ -814,28 +814,28 @@ docker compose exec tubehaus python3 /app/server/tubehaus_server.py --doctor
 [ok  ] State directory        /data
 ```
 
-Với một bản cài thủ công, chạy `python3 server/tubehaus_server.py --doctor` với cùng môi trường như dịch vụ.
-Khi bạn mở một issue, vui lòng dán output này cùng với `docker compose logs tubehaus --tail 100`.
+Với một bản cài thủ công, chạy `python3 server/enhanceyt_server.py --doctor` với cùng môi trường như dịch vụ.
+Khi bạn mở một issue, vui lòng dán output này cùng với `docker compose logs enhanceyt --tail 100`.
 
 ### Video không phát / "Sign in to confirm you're not a bot"
 
 - **WARP proxy lỗi:** container không đăng ký hoặc kết nối được WARP. Kiểm tra
-  `docker compose logs tubehaus | grep -i warp`. Khởi động lại container thường sửa một cuộc đua lúc khởi động đầu tiên:
-  `docker compose restart tubehaus`.
-- **WARP đã bật nhưng video vẫn lỗi:** YouTube đôi khi cũng gắn cờ địa chỉ WARP. TubeHaus kết nối lại WARP để lấy
+  `docker compose logs enhanceyt | grep -i warp`. Khởi động lại container thường sửa một cuộc đua lúc khởi động đầu tiên:
+  `docker compose restart enhanceyt`.
+- **WARP đã bật nhưng video vẫn lỗi:** YouTube đôi khi cũng gắn cờ địa chỉ WARP. EnhanceYT kết nối lại WARP để lấy
   một địa chỉ mới một cách tự động (tối đa mỗi 45 s và 6 lần mỗi 30 phút). Tìm `[warp] rotated` trong log.
   Nếu nó cứ xoay mà không thành công, hãy chờ một lúc; giới hạn này bảo vệ bạn khỏi việc dội YouTube.
 - **Tìm kiếm hoạt động nhưng tra cứu video lỗi:** YouTube có thể đã thay đổi client mà engine phát video
-  bằng nó. Tìm các dòng `[engine]` trong `docker compose logs tubehaus --tail 100`, cập nhật lên bản phát hành mới nhất
+  bằng nó. Tìm các dòng `[engine]` trong `docker compose logs enhanceyt --tail 100`, cập nhật lên bản phát hành mới nhất
   (`git pull && docker compose pull && docker compose up -d`), và nếu vẫn không giúp được, mở một issue với
   output của doctor.
 
 ### Trang tải được nhưng không phát gì (trình phát đen, xoay mãi)
 
 - Mở developer console của trình duyệt và tìm các yêu cầu `/companion/videoplayback` hoặc `/api/p/dash/` bị lỗi.
-- Nếu bạn đặt một đăng nhập trước TubeHaus, hãy chắc chắn nó bao phủ toàn bộ trang, không chỉ `/`. Trình phát tải
+- Nếu bạn đặt một đăng nhập trước EnhanceYT, hãy chắc chắn nó bao phủ toàn bộ trang, không chỉ `/`. Trình phát tải
   video qua `/companion/*` trên cùng địa chỉ và cần cùng phiên.
-- `TUBEHAUS_URL` trong `.env` phải chính xác là địa chỉ bạn mở trong trình duyệt, gồm cả `https://`.
+- `ENHANCEYT_URL` trong `.env` phải chính xác là địa chỉ bạn mở trong trình duyệt, gồm cả `https://`.
 
 ### Luồng trực tiếp không bắt đầu
 
@@ -843,7 +843,7 @@ Luồng trực tiếp cần yt-dlp và PO token từ container `bgutil`:
 
 ```sh
 docker compose ps bgutil                 # must be running
-docker compose logs tubehaus | grep live
+docker compose logs enhanceyt | grep live
 ```
 
 Một bản cài hoàn toàn mới có thể mất một phút trước khi PO token đầu tiên sẵn sàng.
@@ -851,18 +851,18 @@ Một bản cài hoàn toàn mới có thể mất một phút trước khi PO t
 ### Phụ đề trực tiếp báo "off"
 
 Image được build mà không có whisper.cpp (`WITH_WHISPER=0`), hoặc việc tải model thất bại trong lúc build.
-Kéo image dựng sẵn (`docker compose pull tubehaus && docker compose up -d`), hoặc build lại bằng `docker compose build --no-cache tubehaus`.
+Kéo image dựng sẵn (`docker compose pull enhanceyt && docker compose up -d`), hoặc build lại bằng `docker compose build --no-cache enhanceyt`.
 
 ### Lỗi chứng chỉ HTTPS
 
-Caddy chỉ tự lấy chứng chỉ nếu `TUBEHAUS_SITE` là một hostname thật trỏ tới máy chủ của bạn và
+Caddy chỉ tự lấy chứng chỉ nếu `ENHANCEYT_SITE` là một hostname thật trỏ tới máy chủ của bạn và
 cổng 80 và 443 chạm tới được từ internet. Trên mạng LAN không có tên miền, hoặc sau reverse proxy của riêng bạn,
-dùng `TUBEHAUS_SITE=:80` với `TUBEHAUS_HTTP_BIND` cho cổng host: xem "No domain, or your own reverse proxy?"
+dùng `ENHANCEYT_SITE=:80` với `ENHANCEYT_HTTP_BIND` cho cổng host: xem "No domain, or your own reverse proxy?"
 trong README.
 
 ### Trạng thái sức khỏe
 
-`docker compose ps` cho thấy mỗi container có khỏe không. TubeHaus cũng trả lời `GET /api/p/health` với một
+`docker compose ps` cho thấy mỗi container có khỏe không. EnhanceYT cũng trả lời `GET /api/p/health` với một
 trạng thái JSON nhỏ (WARP proxy bật/tắt, số lần xoay trong 30 phút qua, phụ đề trực tiếp có sẵn).
 
 ## Câu hỏi thường gặp
@@ -884,7 +884,7 @@ Có ba lớp. Một video bị từ chối sẽ chuyển sang cách vào tiếp 
 <details>
 <summary><b>Tôi có còn cần Invidious không?</b></summary>
 
-Không, từ bản 1.6 thì không: máy chủ tự hỏi YouTube. Nó trả lời theo định dạng API của Invidious, nên các ứng dụng dùng được API của một instance Invidious (Yattee, chế độ API của FreeTube, ...) cũng có thể hoạt động với nó; các phần cần tài khoản Invidious (đăng ký kênh và đăng nhập của riêng nó) thì không có. Một instance Invidious đang chạy không cản đường; TubeHaus chỉ không còn dùng nó nữa.
+Không, từ bản 1.6 thì không: máy chủ tự hỏi YouTube. Nó trả lời theo định dạng API của Invidious, nên các ứng dụng dùng được API của một instance Invidious (Yattee, chế độ API của FreeTube, ...) cũng có thể hoạt động với nó; các phần cần tài khoản Invidious (đăng ký kênh và đăng nhập của riêng nó) thì không có. Một instance Invidious đang chạy không cản đường; EnhanceYT chỉ không còn dùng nó nữa.
 
 </details>
 
@@ -912,7 +912,7 @@ Chúng thường không phát, vì không có tài khoản đã đăng nhập đ
 <details>
 <summary><b>Tôi có thể mang đăng ký kênh của mình vào, và lấy dữ liệu ra không?</b></summary>
 
-Có. Trong Settings → My data (hoặc trang đăng ký kênh), **Import from file** nhận Google Takeout (CSV đăng ký kênh và `watch-history.json`), các bản xuất Invidious, NewPipe và FreeTube, OPML, bản sao lưu TubeHaus, và file `.txt` có mỗi dòng một liên kết video, được nhập thành một danh sách phát mang tên file (hoặc vào lượt thích khi tên file có chữ like, likes hay liked, như `Liked videos.txt`, và vào Watch Later khi tên file có `Watch later`). **Export** cho bạn một bản sao lưu TubeHaus đầy đủ (đăng ký kênh, lịch sử, điểm xem tiếp, danh sách phát, lượt thích), một file định dạng Invidious, một CSV kiểu Takeout, hoặc OPML cho bất kỳ trình đọc nguồn cấp nào. Dữ liệu của bạn không bao giờ bị kẹt ở đây.
+Có. Trong Settings → My data (hoặc trang đăng ký kênh), **Import from file** nhận Google Takeout (CSV đăng ký kênh và `watch-history.json`), các bản xuất Invidious, NewPipe và FreeTube, OPML, bản sao lưu EnhanceYT, và file `.txt` có mỗi dòng một liên kết video, được nhập thành một danh sách phát mang tên file (hoặc vào lượt thích khi tên file có chữ like, likes hay liked, như `Liked videos.txt`, và vào Watch Later khi tên file có `Watch later`). **Export** cho bạn một bản sao lưu EnhanceYT đầy đủ (đăng ký kênh, lịch sử, điểm xem tiếp, danh sách phát, lượt thích), một file định dạng Invidious, một CSV kiểu Takeout, hoặc OPML cho bất kỳ trình đọc nguồn cấp nào. Dữ liệu của bạn không bao giờ bị kẹt ở đây.
 
 </details>
 
@@ -926,7 +926,7 @@ Không. Không có telemetry. Các yêu cầu ra ngoài duy nhất là YouTube (
 <details>
 <summary><b>Điện thoại và TV kết nối thế nào?</b></summary>
 
-Nó là một ứng dụng web: mở địa chỉ của bạn trong trình duyệt, hoặc dùng "Add to Home Screen" để cài nó như một ứng dụng (Chrome trên Android cần HTTPS hoặc `localhost`; với HTTP thường Chrome chỉ tạo một lối tắt, còn iPhone và iPad vẫn thêm nó như một ứng dụng). Trình duyệt TV nhận một chế độ TV với điều hướng bằng điều khiển từ xa. Hoặc dùng [các ứng dụng TubeHaus](#tải-ứng-dụng), độc lập hoặc kết nối tới máy chủ của bạn.
+Nó là một ứng dụng web: mở địa chỉ của bạn trong trình duyệt, hoặc dùng "Add to Home Screen" để cài nó như một ứng dụng (Chrome trên Android cần HTTPS hoặc `localhost`; với HTTP thường Chrome chỉ tạo một lối tắt, còn iPhone và iPad vẫn thêm nó như một ứng dụng). Trình duyệt TV nhận một chế độ TV với điều hướng bằng điều khiển từ xa. Hoặc dùng [các ứng dụng EnhanceYT](#tải-ứng-dụng), độc lập hoặc kết nối tới máy chủ của bạn.
 
 </details>
 
@@ -947,28 +947,28 @@ Cách dễ là một mạng riêng: [Tailscale](https://tailscale.com) hoặc Wi
 <details>
 <summary><b>Một video không phát. Tôi có thể thử gì?</b></summary>
 
-Chờ vài giây trước: khi cách thường bị từ chối, cách tiếp theo được tự thử (SABR mất 2-3 s). Trong các ứng dụng, cài đặt của trình phát → **Playback method** ghim một cách; *SABR* hoặc *TV* phát hầu hết video mà các cách khác không phát được, *YouTube Kids* phát hầu hết video dành cho trẻ em. Trên máy chủ, `--doctor` (ở trên) cho thấy YouTube có đang trả lời hay không. Nếu nó vẫn không phát, [mở một issue](https://github.com/biolend83/tubehaus/issues) với liên kết video.
+Chờ vài giây trước: khi cách thường bị từ chối, cách tiếp theo được tự thử (SABR mất 2-3 s). Trong các ứng dụng, cài đặt của trình phát → **Playback method** ghim một cách; *SABR* hoặc *TV* phát hầu hết video mà các cách khác không phát được, *YouTube Kids* phát hầu hết video dành cho trẻ em. Trên máy chủ, `--doctor` (ở trên) cho thấy YouTube có đang trả lời hay không. Nếu nó vẫn không phát, [mở một issue](https://github.com/biolend83/enhanceyt/issues) với liên kết video.
 
 </details>
 
 ## Chạy một instance công khai
 
 <details>
-<summary><b>Cho mọi người thử mà không cần cài đặt: <code>TUBEHAUS_PUBLIC=1</code></b></summary>
+<summary><b>Cho mọi người thử mà không cần cài đặt: <code>ENHANCEYT_PUBLIC=1</code></b></summary>
 
-Đặt `TUBEHAUS_PUBLIC=1` trong `.env` (hoặc `HT_PUBLIC_MODE=1` cho một bản cài thủ công). Khi đó:
+Đặt `ENHANCEYT_PUBLIC=1` trong `.env` (hoặc `HT_PUBLIC_MODE=1` cho một bản cài thủ công). Khi đó:
 
 - **Thư viện của mỗi khách truy cập sống trong trình duyệt của chính họ.** Máy chủ không lưu gì về khách của nó, và khách không bao giờ thấy dữ liệu của nhau. Một ghi chú trong Settings bảo họ thỉnh thoảng xuất một bản sao lưu
 - **Máy chủ chỉ làm công việc không trạng thái:** lấy nguồn cấp cho các kênh một trình duyệt gửi, phân tích các bản nhập và chuyển đổi các bản xuất, và phát video
 - **Đã tắt:** gửi lên TV và tải xuống phía máy chủ (chúng sẽ bị dùng chung giữa người lạ), và đề xuất Shorts không học
 
-**Xử lý một đám đông.** TubeHaus tự bảo vệ mình, và quyền truy cập YouTube của bạn, khi nhiều người xuất hiện cùng lúc:
+**Xử lý một đám đông.** EnhanceYT tự bảo vệ mình, và quyền truy cập YouTube của bạn, khi nhiều người xuất hiện cùng lúc:
 
 | Cài đặt (`.env`) | Mặc định | Nó làm gì |
 |---|---|---|
-| `TUBEHAUS_MAX_VIEWERS` | `0` (tắt) | số người xem cùng lúc; người mới vượt quá nhận "busy, try again in a few minutes", người đang xem không bao giờ bị cắt |
-| `TUBEHAUS_MAX_HEIGHT` | `0` (tắt) | chất lượng cao nhất được cung cấp, ví dụ `1080`, để giữ băng thông trong tầm kiểm soát |
-| `TUBEHAUS_RATE_PER_MIN` | `120` trên các instance công khai | yêu cầu API mỗi khách mỗi phút; nhiều hơn nhận "slow down" (429) |
+| `ENHANCEYT_MAX_VIEWERS` | `0` (tắt) | số người xem cùng lúc; người mới vượt quá nhận "busy, try again in a few minutes", người đang xem không bao giờ bị cắt |
+| `ENHANCEYT_MAX_HEIGHT` | `0` (tắt) | chất lượng cao nhất được cung cấp, ví dụ `1080`, để giữ băng thông trong tầm kiểm soát |
+| `ENHANCEYT_RATE_PER_MIN` | `120` trên các instance công khai | yêu cầu API mỗi khách mỗi phút; nhiều hơn nhận "slow down" (429) |
 | `HT_MAX_CONNECTIONS` | `256` | yêu cầu được xử lý cùng lúc; vượt quá, máy chủ trả lời "busy" ngay thay vì gục ngã |
 
 Luôn bật: khi nhiều người mở cùng một video (hoặc cùng nguồn cấp kênh) cùng lúc, YouTube được hỏi một lần và câu trả lời được dùng chung; luồng trực tiếp được lấy một lần cho mỗi luồng dù bao nhiêu người xem; các kết nối nhàn rỗi bị bỏ sau 30 giây; và các instance công khai không tải trước video được đề xuất.
@@ -987,8 +987,8 @@ Cũng hãy đặt tường lửa cho máy để các container chỉ chạm tớ
 
 - **Băng thông:** video được phát trực tuyến qua máy chủ của bạn. Theo dõi giới hạn lưu lượng của nhà cung cấp của bạn
 - **YouTube chặn:** nhiều người xem trên một địa chỉ khiến nó bị gắn cờ sớm hơn; xoay WARP giúp nhưng có giới hạn
-- **Tin cậy:** yêu cầu của khách đi qua máy chủ của bạn. Hãy rõ ràng về những gì bạn ghi log (TubeHaus không ghi lịch sử xem), và đừng đặt mật khẩu tích hợp lên nó
-- Để `TUBEHAUS_AUTH=none`, và cân nhắc giới hạn tốc độ trong Caddy
+- **Tin cậy:** yêu cầu của khách đi qua máy chủ của bạn. Hãy rõ ràng về những gì bạn ghi log (EnhanceYT không ghi lịch sử xem), và đừng đặt mật khẩu tích hợp lên nó
+- Để `ENHANCEYT_AUTH=none`, và cân nhắc giới hạn tốc độ trong Caddy
 
 **Các instance công khai**
 
@@ -996,7 +996,7 @@ Cũng hãy đặt tường lửa cho máy để các container chỉ chạm tớ
 |---|---|---|---|
 | *chưa có cái nào được liệt kê* | | | |
 
-Đang chạy một cái? [Thêm nó vào đây](https://github.com/biolend83/tubehaus/issues/new?template=public_instance.yml) (hoặc trong [thảo luận](https://github.com/biolend83/tubehaus/discussions/18)) để người khác tìm thấy nó.
+Đang chạy một cái? [Thêm nó vào đây](https://github.com/biolend83/enhanceyt/issues/new?template=public_instance.yml) (hoặc trong [thảo luận](https://github.com/biolend83/enhanceyt/discussions/18)) để người khác tìm thấy nó.
 
 </details>
 
@@ -1019,35 +1019,35 @@ Cũng hãy đặt tường lửa cho máy để các container chỉ chạm tớ
 | `HT_YTDLP` | `yt-dlp` | cho luồng trực tiếp |
 | `HT_WHISPER_BIN`, `HT_WHISPER_MODEL`, `HT_WHISPER_LANG` | trống, trống, `auto` | phụ đề trực tiếp |
 | `HT_SUB_LANG`, `HT_LIBRETRANSLATE` | `en`, trống | đích dịch phụ đề mặc định (ứng dụng hỏi ngôn ngữ của riêng nó), dự phòng tùy chọn |
-| `HT_DOWNLOAD_DIR` | `/var/tmp/tubehaus-dl` | không gian làm việc lưu ngoại tuyến |
+| `HT_DOWNLOAD_DIR` | `/var/tmp/enhanceyt-dl` | không gian làm việc lưu ngoại tuyến |
 | `HT_PUBLIC_MODE` | `0` | instance công khai: thư viện ở lại trong trình duyệt của khách (xem ở trên) |
 | `HT_ACCOUNTS`, `HT_MAX_ACCOUNTS` | `0`, `1000` | yêu cầu đăng ký (tên người dùng + mật khẩu) trước mọi thứ khác |
 | `HT_MAX_VIEWERS`, `HT_MAX_HEIGHT`, `HT_RATE_PER_MIN`, `HT_MAX_CONNECTIONS` | `0`, `0`, `120` công khai / `0`, `256` | giới hạn tải (xem *Handling a crowd*) |
-| `HT_VID_PREFETCH` (`TUBEHAUS_PREFETCH`) | `4` | các video bạn có khả năng nhấp tiếp theo, được tra cứu trước để chúng bắt đầu ngay (0 = chỉ những gì bạn yêu cầu) |
-| `TUBEHAUS_AUTH=accounts` | | Docker: một trang đăng nhập và một thư viện cho mỗi người (`HT_ACCOUNTS=1` trong bản cài thủ công); `TUBEHAUS_MAX_ACCOUNTS` đóng đăng ký |
-| `HT_OIDC_ISSUER`, `HT_OIDC_CLIENT_ID`, `HT_OIDC_CLIENT_SECRET` (`TUBEHAUS_OIDC_*`) | trống | với tài khoản: đăng nhập qua nhà cung cấp OpenID Connect của bạn; redirect URI `<HT_PUBLIC_URL>/api/p/auth/oidc/callback`. Lần đăng nhập đầu tiên tạo tài khoản, đặt tên theo claim `preferred_username` (`HT_OIDC_USER_CLAIM`) |
+| `HT_VID_PREFETCH` (`ENHANCEYT_PREFETCH`) | `4` | các video bạn có khả năng nhấp tiếp theo, được tra cứu trước để chúng bắt đầu ngay (0 = chỉ những gì bạn yêu cầu) |
+| `ENHANCEYT_AUTH=accounts` | | Docker: một trang đăng nhập và một thư viện cho mỗi người (`HT_ACCOUNTS=1` trong bản cài thủ công); `ENHANCEYT_MAX_ACCOUNTS` đóng đăng ký |
+| `HT_OIDC_ISSUER`, `HT_OIDC_CLIENT_ID`, `HT_OIDC_CLIENT_SECRET` (`ENHANCEYT_OIDC_*`) | trống | với tài khoản: đăng nhập qua nhà cung cấp OpenID Connect của bạn; redirect URI `<HT_PUBLIC_URL>/api/p/auth/oidc/callback`. Lần đăng nhập đầu tiên tạo tài khoản, đặt tên theo claim `preferred_username` (`HT_OIDC_USER_CLAIM`) |
 | `HT_OIDC_NAME`, `HT_OIDC_ONLY`, `HT_OIDC_SCOPES` | `SSO`, `0`, `openid profile email` | tên của nút ("Continue with …"), `1` = không mật khẩu chút nào, các scope được yêu cầu |
 | `HT_PUBLIC_PROXIES` | `0` | các proxy có địa chỉ công khai ở trước của riêng bạn (chúng không phân biệt được với khách); xem [Bảo mật](#bảo-mật) |
 | `HT_MAX_BODY_MB` | `64` | body yêu cầu lớn nhất (nhập lịch sử YouTube) |
-| `HT_NAME`, `HT_LINKS` (`TUBEHAUS_NAME`, `TUBEHAUS_LINKS`) | trống | tên riêng của instance của bạn, và các liên kết menu bên thêm dưới dạng JSON `[{"name": "…", "url": "https://…"}]` (hoặc `/path`; một liên kết `.apk` sẽ tải xuống). Bất kỳ tên nào cũng có thể là một tên cho mỗi ngôn ngữ, `{"ko": "홈튜브", "en": "HomeTube"}`: khách thấy tên của họ, nếu không thì tiếng Anh |
+| `HT_NAME`, `HT_LINKS` (`ENHANCEYT_NAME`, `ENHANCEYT_LINKS`) | trống | tên riêng của instance của bạn, và các liên kết menu bên thêm dưới dạng JSON `[{"name": "…", "url": "https://…"}]` (hoặc `/path`; một liên kết `.apk` sẽ tải xuống). Bất kỳ tên nào cũng có thể là một tên cho mỗi ngôn ngữ, `{"ko": "홈튜브", "en": "HomeTube"}`: khách thấy tên của họ, nếu không thì tiếng Anh |
 
 </details>
 
-## TubeHaus được xây dựng như thế nào
+## EnhanceYT được xây dựng như thế nào
 
 
-Một bản đồ để tìm đường quanh code. TubeHaus là hai mảnh nhỏ không có bước build và không có
+Một bản đồ để tìm đường quanh code. EnhanceYT là hai mảnh nhỏ không có bước build và không có
 phụ thuộc riêng: một ứng dụng web (ES module thuần) và một máy chủ (chỉ thư viện chuẩn Python).
 
 ```
 browser ──► Caddy ─┬─ /y/*, page navigations ──► web/            (the app, static files)
-                   └─ everything else ─────────► TubeHaus server (server/tubehaus_server.py)
+                   └─ everything else ─────────► EnhanceYT server (server/enhanceyt_server.py)
                                                           │
                                           Cloudflare WARP (proxy mode) ──► YouTube
 ```
 
-- **Máy chủ TubeHaus** nói chuyện với YouTube bằng engine riêng của nó (mục "the built-in YouTube engine"
-  trong `tubehaus_server.py`) và trả lời dữ liệu YouTube theo hình dạng API của Invidious: `/api/v1/videos`, `search`,
+- **Máy chủ EnhanceYT** nói chuyện với YouTube bằng engine riêng của nó (mục "the built-in YouTube engine"
+  trong `enhanceyt_server.py`) và trả lời dữ liệu YouTube theo hình dạng API của Invidious: `/api/v1/videos`, `search`,
   `channels`, `playlists`, `comments`, ... Nó cũng chuyển qua các luồng video (`/companion/videoplayback`,
   đường dẫn mà companion của Invidious đã dùng, nên các ứng dụng cũ tìm thấy nó), phụ đề và hình ảnh (`/vi/`, `/ggpht/`,
   `/sb/`), và thêm phần còn lại: luồng trực tiếp, phụ đề, thư viện dùng chung, ...
@@ -1055,9 +1055,9 @@ browser ──► Caddy ─┬─ /y/*, page navigations ──► web/         
     không PO token) với Android VR làm dự phòng, và thời gian đăng tải cùng danh mục chính xác từ web player.
   - Mỗi yêu cầu mang một danh tính khách (giữ một tuần trong `STATE/visitor.json`). Khi mọi client đều bị
     chặn ("Sign in to confirm you're not a bot") nó nhận một danh tính mới một lần, rồi một địa chỉ WARP mới.
-  - Engine tương tự tồn tại trong các ứng dụng (`common/src/app/tubehaus/engine` trên nhánh `android-app`);
+  - Engine tương tự tồn tại trong các ứng dụng (`common/src/app/enhanceyt/engine` trên nhánh `android-app`);
     khi YouTube thay đổi một client, các phiên bản trong `ENG_PLAYERS` là thứ đầu tiên cần cập nhật.
-- **Ứng dụng web** gọi `/api/v1/...` cho dữ liệu YouTube và TubeHaus API (`/api/p/...`) cho mọi thứ khác.
+- **Ứng dụng web** gọi `/api/v1/...` cho dữ liệu YouTube và EnhanceYT API (`/api/p/...`) cho mọi thứ khác.
 
 ### Ứng dụng web: `web/`
 
@@ -1090,7 +1090,7 @@ Tốt để biết:
 - **Cài đặt** là các thuộc tính thuần: `settings.theme`, `settings.theme = "dark"` (`util.js` lưu chúng và phát một
   sự kiện `settings`). Mặc định nằm trong `DEFAULTS` trong `util.js`; trang cài đặt nằm trong `pages.js`
 
-### Máy chủ: `server/tubehaus_server.py`
+### Máy chủ: `server/enhanceyt_server.py`
 
 Một file, chia thành các mục mà mỗi mục bắt đầu bằng một bình luận `# ---------- ... ----------`.
 Tìm bình luận để nhảy tới đó:
@@ -1127,9 +1127,9 @@ Yêu cầu được xử lý ở cuối file trong `class H` (`do_GET`, `do_POST
 
 ## Cách hoạt động
 
-Đây là phiên bản dài: YouTube làm gì với các trình phát không phải của nó, và TubeHaus làm gì về điều đó, từ yêu cầu đầu tiên tới byte cuối cùng trên màn hình. Nó được viết cho người tò mò. Bạn không cần bất cứ phần nào trong này để dùng TubeHaus, nhưng nếu bạn từng thắc mắc vì sao các ứng dụng YouTube bên thứ ba hỏng vài tháng một lần, và vì sao cái này vẫn tiếp tục, đây là câu trả lời.
+Đây là phiên bản dài: YouTube làm gì với các trình phát không phải của nó, và EnhanceYT làm gì về điều đó, từ yêu cầu đầu tiên tới byte cuối cùng trên màn hình. Nó được viết cho người tò mò. Bạn không cần bất cứ phần nào trong này để dùng EnhanceYT, nhưng nếu bạn từng thắc mắc vì sao các ứng dụng YouTube bên thứ ba hỏng vài tháng một lần, và vì sao cái này vẫn tiếp tục, đây là câu trả lời.
 
-**Phiên bản ngắn:** TubeHaus hỏi YouTube theo cách các ứng dụng của chính YouTube làm. Khi một cách bị từ chối, nó di chuyển xuống một chuỗi các cách khác, và ở cuối chuỗi nó nói **SABR**, giao thức mà chính youtube.com dùng để phát, dùng một token BotGuard nó tự tạo, không cần tài khoản. Trên máy chủ, một địa chỉ bị YouTube gắn cờ được tự thay bằng một địa chỉ mới, và mỗi ngày một kiểm tra tự động chạy toàn bộ engine với YouTube thật.
+**Phiên bản ngắn:** EnhanceYT hỏi YouTube theo cách các ứng dụng của chính YouTube làm. Khi một cách bị từ chối, nó di chuyển xuống một chuỗi các cách khác, và ở cuối chuỗi nó nói **SABR**, giao thức mà chính youtube.com dùng để phát, dùng một token BotGuard nó tự tạo, không cần tài khoản. Trên máy chủ, một địa chỉ bị YouTube gắn cờ được tự thay bằng một địa chỉ mới, và mỗi ngày một kiểm tra tự động chạy toàn bộ engine với YouTube thật.
 
 <details open>
 <summary><b>Nội dung</b></summary>
@@ -1178,7 +1178,7 @@ Một player response có một số phần quan trọng:
 
 Mọi ứng dụng YouTube chính thức (ứng dụng Android, ứng dụng iOS, ứng dụng smart-TV, YouTube Kids, các ứng dụng VR) hỏi **cùng** một API để lấy cùng tài liệu, và mỗi cái nói nó là ai. YouTube trả lời mỗi cái khác nhau: định dạng khác nhau, hạn chế khác nhau, bảo vệ khác nhau. Đó là toàn bộ trò chơi. Một trình phát bên thứ ba chỉ tốt bằng các câu trả lời nó lấy được, và YouTube thay đổi client nào nhận câu trả lời nào, không báo trước, vài tuần một lần.
 
-TubeHaus không bao giờ cào địa chỉ video từ HTML, không bao giờ dùng tài khoản Google và không bao giờ chạy trình phát của YouTube. Nó hỏi API theo cách các ứng dụng chính thức làm, và nó có vài cách để hỏi.
+EnhanceYT không bao giờ cào địa chỉ video từ HTML, không bao giờ dùng tài khoản Google và không bao giờ chạy trình phát của YouTube. Nó hỏi API theo cách các ứng dụng chính thức làm, và nó có vài cách để hỏi.
 
 ### 2. InnerTube, và vì sao client quan trọng
 
@@ -1218,7 +1218,7 @@ Header hậu thuẫn nó: `X-YouTube-Client-Name` (một số cho mỗi client),
 | `TVHTML5` (một smart TV Samsung) | – | ✅ hầu như mọi thứ | địa chỉ bị khóa (mục 6) và một lần chờ quảng cáo (mục 7) |
 | `ANDROID`, `IOS`, `MWEB`, … | – | ❌ hoặc ⚠️ | muốn một PO token, hoặc dừng sau một phút |
 
-Vậy TubeHaus dùng `WEB` cho mọi thứ không phải luồng (tìm kiếm, kênh, danh sách phát, bình luận, các kệ của nguồn cấp trang chủ, thịnh hành), và **VISIONOS** làm lựa chọn đầu tiên cho luồng. VISIONOS là cách nhanh nhất từ một ID video tới một địa chỉ phát được: một yêu cầu, khoảng 0.2 s, không token, không câu đố.
+Vậy EnhanceYT dùng `WEB` cho mọi thứ không phải luồng (tìm kiếm, kênh, danh sách phát, bình luận, các kệ của nguồn cấp trang chủ, thịnh hành), và **VISIONOS** làm lựa chọn đầu tiên cho luồng. VISIONOS là cách nhanh nhất từ một ID video tới một địa chỉ phát được: một yêu cầu, khoảng 0.2 s, không token, không câu đố.
 
 Các phiên bản chính xác, tên thiết bị và user agent sống trong một bảng (`clients.json` trong các ứng dụng, các hằng số `ENG_*` trong máy chủ), vì khi YouTube di chuyển, thường là một số phiên bản phải di chuyển theo nó.
 
@@ -1228,10 +1228,10 @@ Mỗi yêu cầu mang một **ID khách** (`visitorData`), phiên bản cookie t
 
 Khi YouTube không thích những gì nó thấy, câu trả lời là `LOGIN_REQUIRED` với *"Sign in to confirm you're not a bot"*. Đó là một **bức tường**, và nó có thể nằm trên một trong hai thứ:
 
-- **ID khách.** Nó nhận quá nhiều yêu cầu, hoặc nó sinh ra ở một nơi đáng ngờ. Một cái mới thường qua được. TubeHaus lấy một ID khách mới (`eng_reroll` trên máy chủ, `InnerTube.reroll()` trong các ứng dụng) và hỏi lại.
+- **ID khách.** Nó nhận quá nhiều yêu cầu, hoặc nó sinh ra ở một nơi đáng ngờ. Một cái mới thường qua được. EnhanceYT lấy một ID khách mới (`eng_reroll` trên máy chủ, `InnerTube.reroll()` trong các ứng dụng) và hỏi lại.
 - **địa chỉ.** Mọi ID khách từ IP đó đều nhận bức tường. Chỉ một địa chỉ mới giúp được. Trên máy chủ đó là việc của WARP (mục 13). Trên điện thoại nó thường không phải vấn đề, vì địa chỉ nhà và di động hiếm khi bị chặn.
 
-TubeHaus phân biệt hai thứ bằng cách thử cách sửa rẻ trước: nếu một ID khách mới vẫn nhận bức tường, địa chỉ đã bị chặn.
+EnhanceYT phân biệt hai thứ bằng cách thử cách sửa rẻ trước: nếu một ID khách mới vẫn nhận bức tường, địa chỉ đã bị chặn.
 
 ### 4. Chuỗi dự phòng
 
@@ -1271,7 +1271,7 @@ Thứ tự là một đánh đổi giữa tốc độ và tầm với. VISIONOS 
 
 Từ 2020, các video được đánh dấu *made for kids* (bài hát thiếu nhi, BabyBus, CoComelon, rất nhiều kênh đồ chơi) được đối xử khác. Bình luận tắt, quảng cáo cá nhân hóa tắt, và với nhiều client video đơn giản là *"not available"*. YouTube muốn chúng được xem trong YouTube Kids.
 
-Nên TubeHaus hỏi với tư cách YouTube Kids: `ANDROID_KIDS`, với phiên bản và user agent của ứng dụng Kids. Với hầu hết video trẻ em, chỉ vậy là đủ, khoảng một giây sau lời từ chối đầu tiên.
+Nên EnhanceYT hỏi với tư cách YouTube Kids: `ANDROID_KIDS`, với phiên bản và user agent của ứng dụng Kids. Với hầu hết video trẻ em, chỉ vậy là đủ, khoảng một giây sau lời từ chối đầu tiên.
 
 Một số vẫn quay lại bị từ chối, thường là nội dung trẻ em của nhãn nhạc. Với chúng, chuỗi đi tiếp tới SABR rồi TV client, cái phát gần như mọi thứ. Ứng dụng desktop thậm chí khởi động trình duyệt SABR của nó (mục 12) *trong lúc* YouTube Kids đang được hỏi, để nó ấm sẵn nếu Kids nói không. Điều đó cắt một video trẻ em từ 12.8 s xuống 5.8 s ở lần thử đầu tiên và 1.6 s ở lần tiếp theo.
 
@@ -1285,7 +1285,7 @@ s=AOq0QJ8wRgIhAP...&sp=sig&url=https://rr3---sn-....googlevideo.com/videoplaybac
 
 Giá trị `s` là một **chữ ký bị xáo trộn**. Trình phát của YouTube gỡ xáo trộn nó bằng một hàm ẩn trong `base.js` (vài lần đảo ngược, hoán đổi và cắt lát, khác nhau trong mỗi phiên bản trình phát) và nối kết quả dưới dạng `sig=`. Riêng biệt, mọi địa chỉ googlevideo mang một tham số `n`, cái này phải được đưa qua *một hàm ẩn khác*, một hàm lớn hơn nhiều. Nếu bạn bỏ qua `n`, YouTube không từ chối bạn ngay. Nó bóp tốc độ tải xuống chậm như rùa, nên một video 1080p không theo kịp việc phát.
 
-Trong nhiều năm, các trình phát bên thứ ba tìm các hàm này bằng biểu thức chính quy trên `base.js`. Cách đó không còn hoạt động: các trình phát hiện nay build các hàm theo cách không regex nào theo được. TubeHaus dùng **bộ giải EJS từ yt-dlp** (Unlicense) thay thế. Nó phân tích script trình phát thành một cây cú pháp, tìm cả hai hàm theo cấu trúc thay vì theo tên, và chạy chúng trong một engine JavaScript:
+Trong nhiều năm, các trình phát bên thứ ba tìm các hàm này bằng biểu thức chính quy trên `base.js`. Cách đó không còn hoạt động: các trình phát hiện nay build các hàm theo cách không regex nào theo được. EnhanceYT dùng **bộ giải EJS từ yt-dlp** (Unlicense) thay thế. Nó phân tích script trình phát thành một cây cú pháp, tìm cả hai hàm theo cấu trúc thay vì theo tên, và chạy chúng trong một engine JavaScript:
 
 | Nơi | Bộ giải chạy thế nào |
 |---|---|
@@ -1300,7 +1300,7 @@ Một chi tiết nữa: yêu cầu TV phải nói nó sẽ gỡ xáo trộn bằ
 
 Các liên kết TV đã gỡ xáo trộn vẫn chưa phát lúc đầu. Player response của TV client gồm `adPlacements`, thường là một quảng cáo mở đầu với một `skipOffsetMilliseconds`. Cho tới khi khoảng **80% của offset đó** đã trôi qua kể từ câu trả lời, googlevideo trả **403 Forbidden** cho các liên kết của video. Một TV thật sẽ đang hiện quảng cáo trong lúc đó. YouTube đơn giản không phục vụ video cho tới khi quảng cáo hẳn đã được xem.
 
-TubeHaus không phát quảng cáo, và phiên bản đầu tiên đơn giản chờ hết offset, lên tới 8 s, trước khi trao các liên kết cho trình phát. Rồi tôi nhận ra các liên kết thường mở sớm hơn thế nhiều. Nên giờ:
+EnhanceYT không phát quảng cáo, và phiên bản đầu tiên đơn giản chờ hết offset, lên tới 8 s, trước khi trao các liên kết cho trình phát. Rồi tôi nhận ra các liên kết thường mở sớm hơn thế nhiều. Nên giờ:
 
 ```
 answer arrives (t = 0)
@@ -1311,7 +1311,7 @@ every 0.5 s: GET <video link>&range=0-0   and   GET <audio link>&range=0-0
 
 Đó là khoảng **3.9 s trung bình** thay vì lên tới 8. Cả hình và tiếng đều được thăm dò, vì một cái mở không phải lúc nào cũng nghĩa là cái kia đã mở.
 
-Và nếu trình phát vẫn nhận 403 sau đó, chẳng hạn một điện thoại chuyển từ Wi-Fi sang dữ liệu di động và các liên kết của nó bị gắn với địa chỉ cũ, ứng dụng Android xin các liên kết mới **một lần cho mỗi video vài phút một lần**, rồi hiện lỗi. Trong 1.7.0 nó hỏi mỗi lần, trông như một video kẹt nhấp nháy giữa phát và dừng ([#101](https://github.com/biolend83/tubehaus/issues/101)).
+Và nếu trình phát vẫn nhận 403 sau đó, chẳng hạn một điện thoại chuyển từ Wi-Fi sang dữ liệu di động và các liên kết của nó bị gắn với địa chỉ cũ, ứng dụng Android xin các liên kết mới **một lần cho mỗi video vài phút một lần**, rồi hiện lỗi. Trong 1.7.0 nó hỏi mỗi lần, trông như một video kẹt nhấp nháy giữa phát và dừng ([#101](https://github.com/biolend83/enhanceyt/issues/101)).
 
 ### 8. SABR: giao thức streaming riêng của youtube.com
 
@@ -1337,7 +1337,7 @@ streamer_context {
 
 Máy chủ trả lời bằng bất cứ thứ gì nó quyết định trình phát cần tiếp theo: các mảnh media ở các định dạng đã chọn, có thể một máy chủ khác để tiếp tục, có thể một chỉ thị chờ. Nói cách khác, **quyết định chất lượng chuyển sang phía YouTube**, và YouTube thấy chính xác trình phát đang ở đâu, đó là điều khiến SABR khó giả mạo: một "trình phát" tải toàn bộ video trong ba giây mà không bao giờ tiến đồng hồ của nó trông không giống một người đang xem chút nào.
 
-TubeHaus triển khai nửa trình phát của cuộc hội thoại đó. Nó giữ trạng thái một trình phát thật sẽ giữ (thời gian phát tiến lên khi nó phát, các khoảng đã đệm cho mỗi định dạng, các định dạng đã chọn, `playbackCookie` YouTube gửi lại mỗi lần), đi theo chuyển hướng, tôn trọng các yêu cầu lùi lại, và chỉ hỏi thêm khi bộ đệm xuống thấp. Các thông điệp protobuf và bộ đọc UMP đến từ [googlevideo](https://github.com/LuanRT/googlevideo) (MIT), dự án đã dịch ngược chúng; các phần biến cuộc hội thoại thành một file tua được (mục 11) là của riêng TubeHaus.
+EnhanceYT triển khai nửa trình phát của cuộc hội thoại đó. Nó giữ trạng thái một trình phát thật sẽ giữ (thời gian phát tiến lên khi nó phát, các khoảng đã đệm cho mỗi định dạng, các định dạng đã chọn, `playbackCookie` YouTube gửi lại mỗi lần), đi theo chuyển hướng, tôn trọng các yêu cầu lùi lại, và chỉ hỏi thêm khi bộ đệm xuống thấp. Các thông điệp protobuf và bộ đọc UMP đến từ [googlevideo](https://github.com/LuanRT/googlevideo) (MIT), dự án đã dịch ngược chúng; các phần biến cuộc hội thoại thành một file tua được (mục 11) là của riêng EnhanceYT.
 
 Player response cho SABR đến từ **trang xem** (`ytInitialPlayerResponse` trong `https://www.youtube.com/watch?v=…`), không phải từ một lệnh gọi `player` của InnerTube, vì câu trả lời của WEB client chỉ hoạt động khi nó khớp chính xác phiên bản web player hiện tại. Một phiên bản cũ cho "the page needs to be reloaded" sau một phút. `serverAbrStreamingUrl` cũng có một tham số `n`, được gỡ xáo trộn bằng cùng bộ giải EJS như các liên kết TV.
 
@@ -1357,7 +1357,7 @@ Câu trả lời cho mỗi yêu cầu SABR không phải JSON hay protobuf. Nó 
 
 Các varint là của riêng UMP (các bit cao của byte đầu tiên nói có bao nhiêu byte theo sau), không phải của protobuf. Các phần quan trọng:
 
-| Phần | TubeHaus làm gì với nó |
+| Phần | EnhanceYT làm gì với nó |
 |---|---|
 | `FORMAT_INITIALIZATION_METADATA` | tổng độ dài và thời lượng của định dạng, và chỉ mục của nó ở đâu: định kích thước file (mục 11) |
 | `MEDIA_HEADER` | mảnh này đi đâu trong file (khoảng byte) và trong thời gian (ms) |
@@ -1373,14 +1373,14 @@ SABR chỉ tiếp tục phát cho một trình phát chứng minh được nó l
 
 PO token đến từ **BotGuard**, hệ thống chống bot của Google: một máy ảo bị làm rối được phát hành dưới dạng JavaScript, nó kiểm tra môi trường nó chạy trong (DOM, canvas, thời gian, hàng chục API trình duyệt) và tạo ra một blob mờ đục mà máy chủ của Google có thể kiểm tra. Tạo một token diễn ra như sau:
 
-1. **Lấy thử thách.** Trang chủ youtube.com tự khởi động BotGuard: bên trong nó là một lệnh gọi tới `ytAtN({...})` mang một `bgChallenge` với URL của script thông dịch và chương trình để chạy. TubeHaus đọc nó từ đó, từ cùng trang một trình duyệt sẽ đọc.
+1. **Lấy thử thách.** Trang chủ youtube.com tự khởi động BotGuard: bên trong nó là một lệnh gọi tới `ytAtN({...})` mang một `bgChallenge` với URL của script thông dịch và chương trình để chạy. EnhanceYT đọc nó từ đó, từ cùng trang một trình duyệt sẽ đọc.
 2. **Chạy nó.** Tải bộ thông dịch, chạy chương trình, và chụp một **ảnh chụp nhanh**. BotGuard nhìn quanh và trả lại blob của nó (`webPoSignalOutput` đi cùng nó, một tập hợp các hàm cho sau này).
 3. **Lấy một integrity token.** Gửi blob tới endpoint **GenerateIT** của Google, cùng cách youtube.com làm, qua `www.youtube.com/api/jnn/v1/GenerateIT`. Trở lại là một *integrity token*, có hiệu lực vài giờ.
 4. **Đúc.** Với integrity token và các hàm từ bước 2, đúc một PO token **gắn với một định danh**. Việc đúc là cục bộ và mất mili giây.
 
-Định danh của bước 4 là nơi một tuần đã trôi qua. Các token gắn với ID khách, hoặc ID đồng bộ dữ liệu của phiên, được chấp nhận lúc đầu rồi bị từ chối sau khoảng một phút: YouTube phát vui vẻ, rồi báo trạng thái 3 (*attestation failed*) và dừng. Các token gắn với **ID video**, cách trình phát của chính YouTube làm cho loại phiên này, phát tới cuối. Nên TubeHaus đúc một token mới cho mỗi video.
+Định danh của bước 4 là nơi một tuần đã trôi qua. Các token gắn với ID khách, hoặc ID đồng bộ dữ liệu của phiên, được chấp nhận lúc đầu rồi bị từ chối sau khoảng một phút: YouTube phát vui vẻ, rồi báo trạng thái 3 (*attestation failed*) và dừng. Các token gắn với **ID video**, cách trình phát của chính YouTube làm cho loại phiên này, phát tới cuối. Nên EnhanceYT đúc một token mới cho mỗi video.
 
-YouTube báo phán quyết của nó trong chính luồng, dưới dạng `STREAM_PROTECTION_STATUS`, và TubeHaus lắng nghe:
+YouTube báo phán quyết của nó trong chính luồng, dưới dạng `STREAM_PROTECTION_STATUS`, và EnhanceYT lắng nghe:
 
 | Nơi | Môi trường | Một token xấu bị phát hiện thế nào |
 |---|---|---|
@@ -1393,7 +1393,7 @@ Không cookie, không tài khoản Google, và trên máy chủ không trình du
 
 ### 11. Biến SABR trở lại thành file
 
-Các trình phát (ExoPlayer, mpv, AVPlayer, Media Source Extensions của trình duyệt) muốn thứ gì đó chúng đọc được theo **khoảng byte**: "cho tôi byte 8.400.000 tới 9.650.000 của file 1080p". SABR phát ra **các mảnh theo thứ tự thời gian, khi nó quyết định**. Bắt cầu hai thứ là trái tim của hỗ trợ SABR trong TubeHaus:
+Các trình phát (ExoPlayer, mpv, AVPlayer, Media Source Extensions của trình duyệt) muốn thứ gì đó chúng đọc được theo **khoảng byte**: "cho tôi byte 8.400.000 tới 9.650.000 của file 1080p". SABR phát ra **các mảnh theo thứ tự thời gian, khi nó quyết định**. Bắt cầu hai thứ là trái tim của hỗ trợ SABR trong EnhanceYT:
 
 ```
  SABR pieces ──► written at their byte offset ──► sparse file per format ──► 127.0.0.1 server ──► player
@@ -1402,9 +1402,9 @@ Các trình phát (ExoPlayer, mpv, AVPlayer, Media Source Extensions của trìn
 ```
 
 - Mỗi `MEDIA_HEADER` nói chính xác byte của nó nằm ở đâu trong file gốc của YouTube. Chúng được viết **tại offset đó** vào một **file thưa**: hệ điều hành chỉ cấp phát các phần thực sự được viết, nên một định dạng 4K dài 2 giờ "tồn tại" ở kích thước đầy đủ ngay từ đầu nhưng không tốn gì cho tới khi nó được xem.
-- Cho mỗi định dạng, TubeHaus giữ một danh sách đã sắp xếp, đã hợp nhất của các khoảng byte trên đĩa, và mọi cặp `(byte offset, time in ms)` các header đã tiết lộ.
+- Cho mỗi định dạng, EnhanceYT giữ một danh sách đã sắp xếp, đã hợp nhất của các khoảng byte trên đĩa, và mọi cặp `(byte offset, time in ms)` các header đã tiết lộ.
 - Một máy chủ HTTP nhỏ trên `127.0.0.1` trả lời các yêu cầu `Range:` của trình phát. Nếu khoảng đã có trên đĩa, nó được phục vụ ngay. Nếu không, máy chủ **chờ** nó, giữ kết nối của trình phát mở, và đảm bảo SABR đang lấy nó.
-- **Tua.** Khi trình phát hỏi một byte chưa có và SABR không sắp chạm tới nó, TubeHaus ước lượng *thời gian* của byte đó từ các điểm đã biết gần nhất, và bắt đầu một **cuộc hội thoại SABR mới tại thời gian đó**. Một cú nhảy tới 70% lấy từ 70% thay vì tải mọi thứ trước nó: 0.77 s trong kiểm thử. Nếu mảnh đầu tiên rơi muộn hơn byte muốn, nó khởi động lại sớm hơn một chút.
+- **Tua.** Khi trình phát hỏi một byte chưa có và SABR không sắp chạm tới nó, EnhanceYT ước lượng *thời gian* của byte đó từ các điểm đã biết gần nhất, và bắt đầu một **cuộc hội thoại SABR mới tại thời gian đó**. Một cú nhảy tới 70% lấy từ 70% thay vì tải mọi thứ trước nó: 0.77 s trong kiểm thử. Nếu mảnh đầu tiên rơi muộn hơn byte muốn, nó khởi động lại sớm hơn một chút.
 - **Không quá xa về phía trước.** Nó đọc tối đa 24 MB vượt quá những gì trình phát đã hỏi, rồi tạm dừng cuộc hội thoại. Băng thông không bị lãng phí cho một video bạn đóng sau một phút.
 - **Dọn dẹp.** Một định dạng không được đụng tới trong 20 phút bị đóng và file của nó bị xóa. Mọi định dạng cộng lại bị trần ở 2 GB.
 
@@ -1418,11 +1418,11 @@ Các ứng dụng không chạy được deno và jsdom. Nhưng mọi nền tả
 
 | | Trang ẩn | Máy chủ file (mục 11) |
 |---|---|---|
-| **Android** | một WebView, `loadDataWithBaseURL("https://www.youtube.com/tubehaus-sabr", page)`, với user agent Chrome desktop | Kotlin, `common/jvm/Sabr.kt` |
+| **Android** | một WebView, `loadDataWithBaseURL("https://www.youtube.com/enhanceyt-sabr", page)`, với user agent Chrome desktop | Kotlin, `common/jvm/Sabr.kt` |
 | **Windows, macOS, Linux** | Edge hoặc Chrome, headless với profile riêng, điều khiển qua **giao thức DevTools**; trang được trả lời tại một địa chỉ youtube.com bằng `Fetch.fulfillRequest` | cùng Kotlin đó |
 | **iPad, iPhone** | một WKWebView 1×1 điểm trong cửa sổ, `loadHTMLString(page, baseURL: youtube.com)` | Kotlin/Native qua socket POSIX, phục vụ **HLS** (AVPlayer chỉ phát HLS), dựng từ chỉ mục `sidx` của mỗi định dạng |
 
-Trang là `sabr-page.js`, khoảng 180 KB, được đóng gói bằng esbuild từ googlevideo, BgUtils và keo dán của riêng TubeHaus. Nó làm công việc BotGuard và SABR và đăng mỗi mảnh (định dạng, offset, byte) sang phía gốc qua một cầu thông điệp, và phía gốc giữ file thưa và phục vụ trình phát.
+Trang là `sabr-page.js`, khoảng 180 KB, được đóng gói bằng esbuild từ googlevideo, BgUtils và keo dán của riêng EnhanceYT. Nó làm công việc BotGuard và SABR và đăng mỗi mảnh (định dạng, offset, byte) sang phía gốc qua một cầu thông điệp, và phía gốc giữ file thưa và phục vụ trình phát.
 
 Những điều mà mỗi cái tốn một ngày để tìm ra:
 
@@ -1464,9 +1464,9 @@ Các yêu cầu đến trong lúc xoay **chờ** trên khóa của lần xoay r�
 
 ### 14. Làm cho nó nhanh
 
-Khi TubeHaus chạy trên Invidious, một trang video mất 1.3 s. Giờ video bắt đầu trong **0.16 s**. Không một mánh nào làm được điều đó; nó là một chồng các mánh nhỏ:
+Khi EnhanceYT chạy trên Invidious, một trang video mất 1.3 s. Giờ video bắt đầu trong **0.16 s**. Không một mánh nào làm được điều đó; nó là một chồng các mánh nhỏ:
 
-- **Các luồng trước.** Một player response có các luồng; tiêu đề, mô tả, chương và video liên quan đến từ một lệnh gọi `next` riêng. TubeHaus trả lời trình phát chỉ bằng các luồng, và phần còn lại điền vào sau đó một lát. Video đã đang phát.
+- **Các luồng trước.** Một player response có các luồng; tiêu đề, mô tả, chương và video liên quan đến từ một lệnh gọi `next` riêng. EnhanceYT trả lời trình phát chỉ bằng các luồng, và phần còn lại điền vào sau đó một lát. Video đã đang phát.
 - **Một yêu cầu tới YouTube, dù bao nhiêu người hỏi.** Nếu mười người (hoặc prefetch của một người và lần nhấp của họ) hỏi cùng một thứ cùng lúc, một lệnh gọi đi tới YouTube và phần còn lại chờ nó (`Cache.get_or_fetch`). Điều tương tự với phụ đề đã dịch.
 - **Cũ trong lúc làm mới.** Câu trả lời được giữ trong một khoảng thời gian phù hợp từng loại: tìm kiếm 15 phút, kênh 10 phút, danh sách phát 15 phút, thịnh hành 30 phút, gợi ý tìm kiếm 1 giờ. Sau đó chúng vẫn được phục vụ tức thì, lên tới 6 giờ, trong khi một lần làm mới ở nền lấy phiên bản mới. Một trang bạn đã xem mở trong 2 ms.
 - **Prefetch.** Di chuột lên một video một lúc, hoặc kết quả tìm kiếm xuất hiện, sẽ lấy các câu trả lời trình phát cho vài cái đầu tiên. Hầu hết các lần nhấp rơi vào thứ đã được lấy. Với `HT_SABR=only` nó chỉ prefetch video tiếp theo, vì mỗi lần prefetch SABR tốn một trang xem.
@@ -1475,7 +1475,7 @@ Khi TubeHaus chạy trên Invidious, một trang video mất 1.3 s. Giờ video 
 
 Đo trên một máy chủ qua cùng địa chỉ WARP, trung vị của 10-12 lượt truy cập đầu tiên:
 
-| | TubeHaus | Invidious |
+| | EnhanceYT | Invidious |
 |---|---|---|
 | Một video bắt đầu phát | **0.16 s** | 1.29 s |
 | Toàn bộ trang video | **0.59 s** | 1.29 s |
@@ -1483,7 +1483,7 @@ Khi TubeHaus chạy trên Invidious, một trang video mất 1.3 s. Giờ video 
 | Một tìm kiếm | 0.56 s | 0.56 s |
 | Bất cứ thứ gì mở lại | **0.002 s** | – |
 
-Một tìm kiếm phần lớn là thời gian của chính YouTube, nên nó không thể nhanh hơn nhiều. Điều TubeHaus thêm vào là video phát trước khi trang hoàn chỉnh, lần nhấp tiếp theo được lấy trong lúc bạn nhìn, và không có gì bị lấy hai lần.
+Một tìm kiếm phần lớn là thời gian của chính YouTube, nên nó không thể nhanh hơn nhiều. Điều EnhanceYT thêm vào là video phát trước khi trang hoàn chỉnh, lần nhấp tiếp theo được lấy trong lúc bạn nhìn, và không có gì bị lấy hai lần.
 
 ### 15. Phụ đề: dịch trong vài giây, viết trực tiếp
 
@@ -1528,7 +1528,7 @@ Bản thân các mẫu được sao chép byte theo byte. Không có gì đượ
 
 ### 19. Truyền phát mà không cần SDK của Google
 
-Truyền phát thường nghĩa là Cast SDK của Google (chỉ Android, mã nguồn đóng, gắn với Play Services) và các framework AirPlay của Apple (chỉ Apple). TubeHaus tự nói các giao thức, từ code Kotlin dùng chung, nên nó hoạt động giống nhau từ một PC Windows, một laptop Linux hay một điện thoại đã gỡ Google:
+Truyền phát thường nghĩa là Cast SDK của Google (chỉ Android, mã nguồn đóng, gắn với Play Services) và các framework AirPlay của Apple (chỉ Apple). EnhanceYT tự nói các giao thức, từ code Kotlin dùng chung, nên nó hoạt động giống nhau từ một PC Windows, một laptop Linux hay một điện thoại đã gỡ Google:
 
 - **Google Cast:** tìm thiết bị bằng **mDNS** (`_googlecast._tcp`), mở một kết nối TLS tới cổng 8009, và nói **Cast v2**: các khung `CastMessage` protobuf có tiền tố độ dài trên các kênh được đặt tên (connection, heartbeat, receiver, media). Khởi chạy Default Media Receiver, tải luồng, và theo dõi trạng thái của nó cho thanh tiến trình.
 - **AirPlay:** tìm Apple TV qua mDNS (`_airplay._tcp`) và điều khiển việc phát qua API HTTP của AirPlay.
@@ -1546,51 +1546,51 @@ Nguồn cấp Home của các ứng dụng và Shorts của máy chủ được 
 
 ### 21. Biết khi nào nó hỏng
 
-YouTube thay đổi mọi thứ mà không báo trước, và một engine hỏng thường được người dùng nhận ra trước. TubeHaus cố nhận ra trước:
+YouTube thay đổi mọi thứ mà không báo trước, và một engine hỏng thường được người dùng nhận ra trước. EnhanceYT cố nhận ra trước:
 
 - **Mỗi ngày**, một [kiểm tra GitHub Actions](.github/workflows/engine-check.yml) chạy từng lệnh gọi engine (tìm kiếm, kênh, danh sách phát, bình luận, một video thường, một video trẻ em, phụ đề, vài byte của một luồng thật) với YouTube thật qua một địa chỉ WARP mới. Nếu YouTube chặn runner, nó thử lại trên một địa chỉ mới trước khi gọi đó là thất bại.
 - Khi có gì hỏng, nó mở một issue, và chạy một **công cụ sửa chữa** thăm dò các client và phiên bản đã biết (thu thập từ các ứng dụng, yt-dlp và YouTube.js), tìm một kết hợp hoạt động, và đề xuất một `clients.json` cập nhật trên một nhánh.
-- Trên máy chủ của riêng bạn, `docker compose exec tubehaus python3 /app/server/tubehaus_server.py --doctor` chạy cùng các kiểm tra, mỗi cái một dòng: WARP, YouTube, một tìm kiếm, một video thật và vài byte của luồng của nó, và các công cụ tùy chọn.
+- Trên máy chủ của riêng bạn, `docker compose exec enhanceyt python3 /app/server/enhanceyt_server.py --doctor` chạy cùng các kiểm tra, mỗi cái một dòng: WARP, YouTube, một tìm kiếm, một video thật và vài byte của luồng của nó, và các công cụ tùy chọn.
 
 ### 22. Những gì không hoạt động, nói thật
 
-- **Video giới hạn độ tuổi** cần một tài khoản người lớn đã đăng nhập, và TubeHaus không bao giờ dùng một cái. Chúng không phát.
+- **Video giới hạn độ tuổi** cần một tài khoản người lớn đã đăng nhập, và EnhanceYT không bao giờ dùng một cái. Chúng không phát.
 - **Video chỉ thành viên và trả phí**, vì cùng lý do.
 - **SABR tốn một trang xem cho mỗi video mới.** Điều đó ổn cho một hộ gia đình, nhưng một instance phục vụ nhiều người lạ sẽ gặp trang "sorry" của Google thường hơn (xoay WARP xử lý nó, trong giới hạn của nó).
 - **Ứng dụng Apple TV không có SABR**: tvOS không có engine web để chạy BotGuard trong đó. Nó phát những gì các client khác cho, hoặc đi qua máy chủ của bạn.
 - **YouTube sẽ thay đổi nữa.** Mọi thứ ở trên là cách nó hoạt động trong tháng 11 năm 2026. Kiểm tra hàng ngày ở đó vì thứ gì đó trong danh sách này sẽ lỗi thời vào năm sau.
 
-TubeHaus đứng trên công việc của người khác: [yt-dlp](https://github.com/yt-dlp/yt-dlp) (bộ giải EJS, và nhiều năm kiến thức công khai về YouTube), [googlevideo](https://github.com/LuanRT/googlevideo), [BgUtils](https://github.com/LuanRT/BgUtils) và [YouTube.js](https://github.com/LuanRT/YouTube.js) (SABR, UMP và BotGuard), [Invidious](https://invidious.io) và invidious-companion (nền tảng của TubeHaus cho tới 1.5), [whisper.cpp](https://github.com/ggml-org/whisper.cpp), Shaka Player, ExoPlayer và mpv. Cảm ơn.
+EnhanceYT đứng trên công việc của người khác: [yt-dlp](https://github.com/yt-dlp/yt-dlp) (bộ giải EJS, và nhiều năm kiến thức công khai về YouTube), [googlevideo](https://github.com/LuanRT/googlevideo), [BgUtils](https://github.com/LuanRT/BgUtils) và [YouTube.js](https://github.com/LuanRT/YouTube.js) (SABR, UMP và BotGuard), [Invidious](https://invidious.io) và invidious-companion (nền tảng của EnhanceYT cho tới 1.5), [whisper.cpp](https://github.com/ggml-org/whisper.cpp), Shaka Player, ExoPlayer và mpv. Cảm ơn.
 
 ## Lộ trình
 
 Những gì được lên kế hoạch và nơi sự giúp đỡ được chào đón. Kế hoạch, không phải lời hứa: ưu tiên thay đổi theo những gì mọi người yêu cầu trong
-[issues](https://github.com/biolend83/tubehaus/issues) và [discussions](https://github.com/biolend83/tubehaus/discussions).
+[issues](https://github.com/biolend83/enhanceyt/issues) và [discussions](https://github.com/biolend83/enhanceyt/discussions).
 
 ### Tiếp theo
 
 - **Tìm kiếm tốt hơn**
-- **Rà soát bản dịch bởi người bản ngữ** cho các ngôn ngữ hỗ trợ bằng máy ([#5](https://github.com/biolend83/tubehaus/issues/5))
+- **Rà soát bản dịch bởi người bản ngữ** cho các ngôn ngữ hỗ trợ bằng máy ([#5](https://github.com/biolend83/enhanceyt/issues/5))
 - **Instance công khai mượt hơn**: nhẹ hơn trên máy chủ dưới một đám đông, thông điệp rõ ràng hơn khi nó đầy
 
 ### Cần người giúp
 
 Các nhiệm vụ nhỏ, tự chứa được gắn nhãn
-[`good first issue`](https://github.com/biolend83/tubehaus/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
-Các cái lớn hơn được gắn nhãn [`help wanted`](https://github.com/biolend83/tubehaus/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22).
-[TubeHaus được xây dựng như thế nào](#tubehaus-được-xây-dựng-như-thế-nào) cho thấy mọi thứ sống ở đâu trong code.
+[`good first issue`](https://github.com/biolend83/enhanceyt/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+Các cái lớn hơn được gắn nhãn [`help wanted`](https://github.com/biolend83/enhanceyt/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22).
+[EnhanceYT được xây dựng như thế nào](#enhanceyt-được-xây-dựng-như-thế-nào) cho thấy mọi thứ sống ở đâu trong code.
 
 Cũng luôn chào đón:
 
 - Ví dụ reverse proxy ngoài Caddy (nginx, Traefik)
-- Báo cáo các hệ thống hoạt động: máy chủ, thiết bị, trình duyệt TV ([#7](https://github.com/biolend83/tubehaus/issues/7))
+- Báo cáo các hệ thống hoạt động: máy chủ, thiết bị, trình duyệt TV ([#7](https://github.com/biolend83/enhanceyt/issues/7))
 - Kiểm thử cho máy chủ (`tests/test_server.py`)
 
 ### Không có kế hoạch
 
 - **Một thuật toán đề xuất cá nhân.** Không có gì học từ những gì bạn xem, có chủ ý. (Xếp hạng Shorts là
   ngoại lệ duy nhất, và nó ở lại trên máy chủ của bạn)
-- **Phát video giới hạn độ tuổi.** Điều đó cần một tài khoản Google, thứ TubeHaus không bao giờ dùng
+- **Phát video giới hạn độ tuổi.** Điều đó cần một tài khoản Google, thứ EnhanceYT không bao giờ dùng
 - **Một hệ thống tài khoản Invidious.** Từ 1.6 máy chủ tự hỏi YouTube và trả lời theo định dạng API của Invidious, nhưng
   tài khoản, đăng nhập của riêng Invidious và các trang cổ điển của nó không phải một phần của nó
 
@@ -1600,17 +1600,17 @@ Cảm ơn bạn đã giúp đỡ! Báo lỗi, bản dịch và pull request đ�
 
 ### Bắt đầu từ đâu
 
-- Các issue được gắn nhãn [`good first issue`](https://github.com/biolend83/tubehaus/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+- Các issue được gắn nhãn [`good first issue`](https://github.com/biolend83/enhanceyt/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
   là nhỏ và tự chứa. Bình luận rằng bạn đang nhận một cái để không ai làm hai lần
 - [Lộ trình](#lộ-trình) liệt kê những gì được lên kế hoạch và nơi cần giúp đỡ
-- [TubeHaus được xây dựng như thế nào](#tubehaus-được-xây-dựng-như-thế-nào) là một bản đồ của code: file nào làm gì
+- [EnhanceYT được xây dựng như thế nào](#enhanceyt-được-xây-dựng-như-thế-nào) là một bản đồ của code: file nào làm gì
 
 Pull request đầu tiên nhận được trả lời trong một hoặc hai ngày, thường sớm hơn.
 
 ### Báo lỗi
 
-Mở một [issue](https://github.com/biolend83/tubehaus/issues/new/choose) và kèm hệ thống của bạn
-(docker compose hoặc thủ công), thiết bị và trình duyệt, và log (`docker compose logs tubehaus --tail 100`).
+Mở một [issue](https://github.com/biolend83/enhanceyt/issues/new/choose) và kèm hệ thống của bạn
+(docker compose hoặc thủ công), thiết bị và trình duyệt, và log (`docker compose logs enhanceyt --tail 100`).
 Nếu video ngừng phát ở khắp nơi cùng lúc, YouTube có lẽ đã thay đổi gì đó: output của doctor
 (`--doctor`) giúp nhiều nhất ở đó.
 
@@ -1622,7 +1622,7 @@ Nếu video ngừng phát ở khắp nơi cùng lúc, YouTube có lẽ đã thay
 
 #### Dùng công cụ AI
 
-Chào mừng, và bản thân TubeHaus được xây với sự giúp đỡ của chúng. Hai điều, để việc rà soát luôn nhanh:
+Chào mừng, và bản thân EnhanceYT được xây với sự giúp đỡ của chúng. Hai điều, để việc rà soát luôn nhanh:
 
 - **Nói vậy trong pull request**, trong một dòng (ví dụ "drafted with an AI assistant, reviewed and tested by me")
 - **Tự chạy nó trước khi bạn gửi.** Mở ứng dụng và thử thay đổi, và chạy các kiểm tra bên dưới.
@@ -1631,14 +1631,14 @@ Chào mừng, và bản thân TubeHaus được xây với sự giúp đỡ củ
 Code cố ý không phụ thuộc:
 
 - `web/` là ES module thuần, không bước build. Sửa và tải lại
-- `server/tubehaus_server.py` chỉ dùng thư viện chuẩn Python
+- `server/enhanceyt_server.py` chỉ dùng thư viện chuẩn Python
 - Shaka Player trong `web/y/lib/` là vendored; đừng sửa nó
 
 Trước khi bạn push, các kiểm tra tương tự CI chạy:
 
 ```sh
 for f in web/y/*.js web/y/lang/*.js; do cp "$f" /tmp/c.mjs && node --check /tmp/c.mjs || echo "FAIL $f"; done
-python3 -m py_compile server/tubehaus_server.py
+python3 -m py_compile server/enhanceyt_server.py
 python3 -m unittest discover -s tests
 node scripts/i18n-check.mjs
 ```
@@ -1653,7 +1653,7 @@ Các ứng dụng sống trên các nhánh riêng của chúng, không phải tr
 
 Bên trong nhánh ứng dụng:
 
-- `common/src/app/tubehaus/` được dùng chung bởi mọi nền tảng: `engine/` nói chuyện với YouTube, `data/` giữ thư viện,
+- `common/src/app/enhanceyt/` được dùng chung bởi mọi nền tảng: `engine/` nói chuyện với YouTube, `data/` giữ thư viện,
   `ui/` là giao diện Compose
 - `android/` và `desktop/` là các phần nền tảng (trình phát Media3 trên Android, libmpv trên desktop)
 - `common/jvm/` là engine cho Android và desktop; iPad dùng `ios/engine/engine.js` thay thế
@@ -1661,20 +1661,20 @@ Bên trong nhánh ứng dụng:
 Build và kiểm tra (JDK 21, ví dụ cái bên trong Android Studio):
 
 ```sh
-git clone -b android-app https://github.com/biolend83/tubehaus
-cd tubehaus
+git clone -b android-app https://github.com/biolend83/enhanceyt
+cd enhanceyt
 ./gradlew :desktop:run              # run the desktop app (needs mpv / libmpv installed)
 ./gradlew :android:assembleDebug    # build the Android APK
 ./gradlew :desktop:engineCheck      # live check of every YouTube call
 ```
 
-Văn bản ứng dụng nằm trong `common/src/app/tubehaus/ui/Strings.kt`, khóa theo văn bản tiếng Anh. Nó có tiếng Anh và tiếng Hàn cho
+Văn bản ứng dụng nằm trong `common/src/app/enhanceyt/ui/Strings.kt`, khóa theo văn bản tiếng Anh. Nó có tiếng Anh và tiếng Hàn cho
 tới nay; một ngôn ngữ khác là một map mới cạnh `KO` và một mục trong `LANGS`. Các bản dịch của ứng dụng web trong
 `web/y/lang/` trên `main` là một điểm bắt đầu tốt.
 
 ### Bản dịch
 
-Văn bản giao diện sống trong `web/y/lang/<code>.js`, khóa theo văn bản tiếng Hàn gốc. TubeHaus có 18 ngôn ngữ, nên
+Văn bản giao diện sống trong `web/y/lang/<code>.js`, khóa theo văn bản tiếng Hàn gốc. EnhanceYT có 18 ngôn ngữ, nên
 mọi ngôn ngữ có thể được giữ đầy đủ với mỗi bản phát hành. Các sửa chữa cho các bản dịch hiện có
 rất được chào đón; vài cái được hỗ trợ bằng máy. Chỉ sửa các giá trị và giữ các khóa và các
 placeholder `{0}` nguyên trạng.
@@ -1691,21 +1691,21 @@ Bằng việc đóng góp, bạn đồng ý rằng công việc của bạn đư
 ### Báo cáo vấn đề
 
 Vui lòng báo cáo các vấn đề bảo mật một cách riêng tư qua
-[báo cáo lỗ hổng riêng tư của GitHub](https://github.com/biolend83/tubehaus/security/advisories/new)
+[báo cáo lỗ hổng riêng tư của GitHub](https://github.com/biolend83/enhanceyt/security/advisories/new)
 thay vì một issue công khai.
 
 ### Ai xem được gì
 
 Một **máy chủ cá nhân** (mặc định) có một thư viện dùng chung: đăng ký kênh, lịch sử, danh sách phát và
-các vị trí đã lưu. TubeHaus không hỏi bạn là ai, nên **bất kỳ ai mở được địa chỉ đều thấy và
+các vị trí đã lưu. EnhanceYT không hỏi bạn là ai, nên **bất kỳ ai mở được địa chỉ đều thấy và
 thay đổi thư viện đó**. Điều đó ổn trên mạng nhà của bạn hoặc sau một VPN, nhưng trước khi nó có thể được
 chạm tới từ internet, đặt một đăng nhập trước nó:
 
-- mật khẩu tích hợp (`TUBEHAUS_AUTH=basic` trong `.env`, xem README),
-- một đăng nhập cho mỗi người (`TUBEHAUS_AUTH=accounts`): mọi người nhận một thư viện riêng, và
+- mật khẩu tích hợp (`ENHANCEYT_AUTH=basic` trong `.env`, xem README),
+- một đăng nhập cho mỗi người (`ENHANCEYT_AUTH=accounts`): mọi người nhận một thư viện riêng, và
   chính máy chủ từ chối các lệnh gọi thư viện từ bất kỳ ai chưa đăng nhập,
 - Authelia, Authentik hoặc một cổng passkey qua `forward_auth`,
-- hoặc không mở nó ra chút nào và chạm tới nó qua WireGuard hoặc Tailscale: [Mở TubeHaus cho gia đình bạn](#mở-tubehaus-cho-gia-đình-bạn).
+- hoặc không mở nó ra chút nào và chạm tới nó qua WireGuard hoặc Tailscale: [Mở EnhanceYT cho gia đình bạn](#mở-enhanceyt-cho-gia-đình-bạn).
 
 Một **instance công khai** (`HT_PUBLIC_MODE=1`) giữ thư viện của mỗi khách trong trình duyệt của chính họ, và
 máy chủ từ chối hoàn toàn các lệnh gọi thư viện, tải xuống và Send to TV. Với `HT_ACCOUNTS=1`, mọi người
@@ -1751,28 +1751,28 @@ Các ứng dụng Android, Windows, macOS, Linux và iPad không dùng máy ch�
 
 ## Quy tắc ứng xử
 
-TubeHaus tuân theo [Contributor Covenant, phiên bản 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/).
+EnhanceYT tuân theo [Contributor Covenant, phiên bản 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/).
 
 Tóm lại: tử tế, giả định thiện chí, giữ nó về công việc. Không quấy rối, xúc phạm hay tấn công
 cá nhân, trong issue, pull request, thảo luận hay bất cứ nơi nào khác trong dự án này.
 
-Để báo cáo một vấn đề, dùng [báo cáo riêng tư của GitHub](https://github.com/biolend83/tubehaus/security/advisories/new)
+Để báo cáo một vấn đề, dùng [báo cáo riêng tư của GitHub](https://github.com/biolend83/enhanceyt/security/advisories/new)
 hoặc viết cho người duy trì qua GitHub. Báo cáo được giữ bí mật, và người duy trì có thể sửa,
 ẩn hoặc xóa bình luận và chặn những người không tuân theo các quy tắc này.
 
 ## Cộng đồng
 
 - **Trò chuyện:** [Discord](https://discord.gg/GX88xUZMgm): chào hỏi, hỏi câu hỏi nhanh, khoe hệ thống của bạn và nghe về các bản phát hành mới trước tiên
-- **Câu hỏi và giúp cài đặt:** [Discussions](https://github.com/biolend83/tubehaus/discussions) (vui lòng kèm output `--doctor`)
-- **Lỗi và yêu cầu tính năng:** [Issues](https://github.com/biolend83/tubehaus/issues/new/choose)
-- **Đóng góp:** xem [Đóng góp](#đóng-góp). Bắt đầu với một [`good first issue`](https://github.com/biolend83/tubehaus/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22); [Lộ trình](#lộ-trình) cho thấy những gì được lên kế hoạch và [TubeHaus được xây dựng như thế nào](#tubehaus-được-xây-dựng-như-thế-nào) vẽ bản đồ code
+- **Câu hỏi và giúp cài đặt:** [Discussions](https://github.com/biolend83/enhanceyt/discussions) (vui lòng kèm output `--doctor`)
+- **Lỗi và yêu cầu tính năng:** [Issues](https://github.com/biolend83/enhanceyt/issues/new/choose)
+- **Đóng góp:** xem [Đóng góp](#đóng-góp). Bắt đầu với một [`good first issue`](https://github.com/biolend83/enhanceyt/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22); [Lộ trình](#lộ-trình) cho thấy những gì được lên kế hoạch và [EnhanceYT được xây dựng như thế nào](#enhanceyt-được-xây-dựng-như-thế-nào) vẽ bản đồ code
 - **Bản dịch:** văn bản giao diện sống trong `web/y/lang/<code>.js` (khóa là văn bản tiếng Hàn gốc). 18 ngôn ngữ đã đầy đủ; các sửa chữa rất được chào đón
 - **Vấn đề bảo mật:** báo cáo chúng một cách riêng tư, xem [Bảo mật](#bảo-mật)
-- **Những gì đã thay đổi:** [CHANGELOG.md](CHANGELOG.md) và [Releases](https://github.com/biolend83/tubehaus/releases)
+- **Những gì đã thay đổi:** [CHANGELOG.md](CHANGELOG.md) và [Releases](https://github.com/biolend83/enhanceyt/releases)
 
 ## Lời cảm ơn
 
-Những người đã làm TubeHaus tốt hơn, bằng code, bản dịch, kiểm thử hoặc ý tưởng:
+Những người đã làm EnhanceYT tốt hơn, bằng code, bản dịch, kiểm thử hoặc ý tưởng:
 
 **Code và thiết kế**
 - <img src="https://github.com/onedge.png?size=48" width="24" height="24" alt=""> [@onedge](https://github.com/onedge): một liên kết Translate trên bình luận, dịch trên chính thiết bị (iPhone, iPad, Mac); những gì phát trong Control Center và trên màn hình khóa bằng các phím media (iPad, macOS); "Back to music" trong trình phát nhạc (#49 tới #52, #68, #69, #73 tới #75)
@@ -1780,7 +1780,7 @@ Những người đã làm TubeHaus tốt hơn, bằng code, bản dịch, kiể
 - <img src="https://github.com/bh-official.png?size=48" width="24" height="24" alt=""> [@bh-official](https://github.com/bh-official): ngày đăng tải chính xác khi di chuột, và kiểm thử cho thời gian đăng tải chính xác (#26, #27)
 - <img src="https://github.com/eran3d.png?size=48" width="24" height="24" alt=""> [@eran3d](https://github.com/eran3d): iPhone và iPad bắt đầu ở track âm thanh gốc thay vì bản lồng tiếng (#80)
 - <img src="https://github.com/Neatly9509.png?size=48" width="24" height="24" alt=""> [@Neatly9509](https://github.com/Neatly9509): phát trên iPhone bằng trình phát của chính Safari và vùng an toàn phía trên, phụ đề máy chủ không mất dòng sau một lần tạm dừng, và cài đặt phụ đề (#41, #53, #54)
-- <img src="https://github.com/odykyi.png?size=48" width="24" height="24" alt=""> [@odykyi](https://github.com/odykyi): chạy toàn bộ hệ thống bằng Flisk (#40, #42), và giới thiệu TubeHaus trong một thread cộng đồng YouTube (#43)
+- <img src="https://github.com/odykyi.png?size=48" width="24" height="24" alt=""> [@odykyi](https://github.com/odykyi): chạy toàn bộ hệ thống bằng Flisk (#40, #42), và giới thiệu EnhanceYT trong một thread cộng đồng YouTube (#43)
 - <img src="https://github.com/adebayomoses.png?size=48" width="24" height="24" alt=""> [@adebayomoses](https://github.com/adebayomoses): unit test cho bộ phân tích sidx (#48)
 - <img src="https://github.com/onyks-os.png?size=48" width="24" height="24" alt=""> [@onyks-os](https://github.com/onyks-os): đóng góp đầu tiên, sửa hướng dẫn cài đặt (#1)
 
@@ -1801,7 +1801,7 @@ Những người đã làm TubeHaus tốt hơn, bằng code, bản dịch, kiể
 - <img src="https://github.com/MrCableYolo.png?size=48" width="24" height="24" alt=""> [@MrCableYolo](https://github.com/MrCableYolo): "This video is not available" (#76)
 - <img src="https://github.com/hilloIsTheBest.png?size=48" width="24" height="24" alt=""> [@hilloIsTheBest](https://github.com/hilloIsTheBest): đăng nhập OIDC (#81)
 - <img src="https://github.com/karimabousleiman.png?size=48" width="24" height="24" alt=""> [@karimabousleiman](https://github.com/karimabousleiman): bản ghi luồng trực tiếp đã kết thúc bị lỗi trong trình phát web (#86)
-- <img src="https://github.com/arcastro.png?size=48" width="24" height="24" alt=""> [@arcastro](https://github.com/arcastro): mở liên kết YouTube trong TubeHaus (#88)
+- <img src="https://github.com/arcastro.png?size=48" width="24" height="24" alt=""> [@arcastro](https://github.com/arcastro): mở liên kết YouTube trong EnhanceYT (#88)
 
 **Kiểm thử và phản hồi trên Reddit** (chủ yếu [r/DigitalEscapeTools](https://www.reddit.com/r/DigitalEscapeTools/))
 - [u/Proper_Witness9173](https://www.reddit.com/user/Proper_Witness9173/): vuốt độ sáng và âm lượng, bố cục máy tính bảng, bình luận cạnh video, picture-in-picture và hầu hết 0.3.8
@@ -1827,14 +1827,14 @@ Những người đã làm TubeHaus tốt hơn, bằng code, bản dịch, kiể
 ## Tuyên bố miễn trừ trách nhiệm
 
 > [!CAUTION]
-> **TubeHaus là phần mềm độc lập, miễn phí, mã nguồn mở. Nó không liên kết với, được chứng thực bởi hay được tài trợ bởi YouTube hoặc Google.** "YouTube" là nhãn hiệu của Google LLC.
+> **EnhanceYT là phần mềm độc lập, miễn phí, mã nguồn mở. Nó không liên kết với, được chứng thực bởi hay được tài trợ bởi YouTube hoặc Google.** "YouTube" là nhãn hiệu của Google LLC.
 >
-> - TubeHaus không host, lưu trữ hay phân phối bất kỳ video nào. Chúng đến thẳng từ YouTube tới thiết bị của chính bạn (ứng dụng) hoặc tới một máy chủ bạn tự chạy (phiên bản máy chủ).
+> - EnhanceYT không host, lưu trữ hay phân phối bất kỳ video nào. Chúng đến thẳng từ YouTube tới thiết bị của chính bạn (ứng dụng) hoặc tới một máy chủ bạn tự chạy (phiên bản máy chủ).
 > - **Video đã tải xuống dành cho việc xem cá nhân của riêng bạn.** Bản quyền của chúng thuộc về chủ sở hữu của chúng. Nếu bạn chia sẻ, tải lên, bán hoặc phân phối chúng theo cách khác, đó hoàn toàn là trách nhiệm của riêng bạn, và các tác giả không chịu trách nhiệm về nó.
 > - Nó được cung cấp "nguyên trạng", không có bảo hành dưới bất kỳ hình thức nào, như giấy phép nói. Các tác giả và người đóng góp không chịu trách nhiệm về cách nó được dùng hoặc về bất cứ thứ gì phát sinh từ việc dùng nó.
 > - Bạn chịu trách nhiệm dùng nó phù hợp với luật nơi bạn sống và điều khoản của các dịch vụ bạn kết nối tới.
 > - Người duy trì không chạy một instance công khai hay bất kỳ dịch vụ nào khác cho nó.
-> - **Chủ sở hữu quyền:** nếu bạn tin rằng thứ gì đó trong kho này xâm phạm quyền của bạn, [mở một issue](https://github.com/biolend83/tubehaus/issues/new) với chi tiết (hoặc hỏi ở đó một liên hệ riêng tư). Nó sẽ được xem xét và, khi có cơ sở, xóa kịp thời.
+> - **Chủ sở hữu quyền:** nếu bạn tin rằng thứ gì đó trong kho này xâm phạm quyền của bạn, [mở một issue](https://github.com/biolend83/enhanceyt/issues/new) với chi tiết (hoặc hỏi ở đó một liên hệ riêng tư). Nó sẽ được xem xét và, khi có cơ sở, xóa kịp thời.
 
 ## Giấy phép
 

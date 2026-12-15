@@ -1,7 +1,7 @@
 name: Triage
 
 # Helps the triage team (CONTRIBUTING.md):
-#  - an issue gets its platform labels from the "Which TubeHaus?" field of the issue form
+#  - an issue gets its platform labels from the "Which EnhanceYT?" field of the issue form
 #  - /claim in a comment assigns the issue to whoever wrote it, /unclaim gives it back
 #  - once a day: an issue whose assignee hasn't updated it for 14 days is unassigned (with a comment), never closed
 # Nothing from an issue or a pull request is checked out or run.
@@ -26,7 +26,7 @@ jobs:
         with:
           script: |
             const body = context.payload.issue.body || "";
-            const m = body.match(/### Which TubeHaus\?\s*\n+([\s\S]*?)(\n### |$)/);
+            const m = body.match(/### Which EnhanceYT\?\s*\n+([\s\S]*?)(\n### |$)/);
             if (!m) return;
             const picked = m[1];
             const map = [

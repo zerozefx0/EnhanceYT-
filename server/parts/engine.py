@@ -1,4 +1,4 @@
-# TubeHaus server, part "engine": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "engine": loaded by enhanceyt_server.py into its one namespace, in order
 # ---------- Music: albums and artists from YouTube Music, songs from YouTube, lyrics from LRCLIB ----------
 # The lookups the apps make (engine/Music.kt), for the web page's Music tab. No account and no Premium:
 # where YouTube keeps Music's songs and charts for Premium (Korea among other countries, November 2026),
@@ -12,7 +12,7 @@ YT_ONLY_VIDEOS = "EgIQAQ=="
 MUSIC_TTL = 6 * 3600
 music_cache = {}          # (kind, args) -> (time, answer)
 music_lock = threading.Lock()
-LYRICS_UA = "TubeHaus (https://github.com/biolend83/tubehaus)"
+LYRICS_UA = "EnhanceYT (https://github.com/biolend83/enhanceyt)"
 # pictures a music page may show; they come through here so the viewer's browser only talks to this server
 MUSIC_IMG_HOSTS = ("lh3.googleusercontent.com", "yt3.googleusercontent.com", "yt3.ggpht.com", "i.ytimg.com")
 
@@ -66,8 +66,8 @@ def _first(o, key):
 
 
 # ---------- the built-in YouTube engine (in place of Invidious and invidious-companion) ----------
-# TubeHaus used to stand on Invidious (lists, video pages) and its companion (streams). This
-# section asks YouTube itself, the way the apps do (common/src/app/tubehaus/engine in the app
+# EnhanceYT used to stand on Invidious (lists, video pages) and its companion (streams). This
+# section asks YouTube itself, the way the apps do (common/src/app/enhanceyt/engine in the app
 # branch), and answers with Invidious' JSON, so the web page, the apps' server mode and the
 # rest of this file keep working unchanged:
 #   * lists (search, channels, playlists, comments, related videos) from the WEB client;

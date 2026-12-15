@@ -1,4 +1,4 @@
-# TubeHaus server, part "engine_trending_cache": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "engine_trending_cache": loaded by enhanceyt_server.py into its one namespace, in order
 # ---- trending (YouTube took its Trending page down in 2025): the topic pages' shelves instead ----
 def eng_trending(qs, hl, gl):
     kind = (qs.get("type") or "").lower()
@@ -164,7 +164,7 @@ def eng_api_now(path, qs, hl="", gl=""):
         if p == "/api/v1/resolveurl":
             return 200, eng_resolve(qs.get("url") or "", hl, gl)
         if p == "/api/v1/stats":
-            return 200, {"version": "2.0", "software": {"name": "tubehaus", "version": "builtin", "branch": "main"},
+            return 200, {"version": "2.0", "software": {"name": "enhanceyt", "version": "builtin", "branch": "main"},
                          "openRegistrations": False, "playback": {}, "usage": {"users": {"total": 0}}, "metadata": {"updatedAt": int(time.time())}}
         if p.startswith("/api/v1/auth/"):
             return 404, {"error": "This server has no Invidious accounts"}

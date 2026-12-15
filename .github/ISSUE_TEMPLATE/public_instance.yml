@@ -1,12 +1,12 @@
 name: Add a public instance
-description: You run a public TubeHaus instance and want it listed in the README
+description: You run a public EnhanceYT instance and want it listed in the README
 title: "Public instance: "
 labels: [public-instance]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for running a public instance! 🙌 Please read [Running a public instance](https://github.com/biolend83/tubehaus#running-a-public-instance) first.
+        Thanks for running a public instance! 🙌 Please read [Running a public instance](https://github.com/biolend83/enhanceyt#running-a-public-instance) first.
         Instances are listed once they're reachable, run a recent release and have public mode switched on.
   - type: input
     id: url
@@ -26,7 +26,7 @@ body:
     id: limits
     attributes:
       label: Limits
-      description: Your TUBEHAUS_MAX_VIEWERS and TUBEHAUS_MAX_HEIGHT, if set
+      description: Your ENHANCEYT_MAX_VIEWERS and ENHANCEYT_MAX_HEIGHT, if set
       placeholder: e.g. 50 viewers, 1080p
   - type: input
     id: operator
@@ -40,7 +40,7 @@ body:
     attributes:
       label: Please confirm
       options:
-        - label: "`TUBEHAUS_PUBLIC=1` is set, so visitors' libraries stay in their own browsers"
+        - label: "`ENHANCEYT_PUBLIC=1` is set, so visitors' libraries stay in their own browsers"
           required: true
         - label: I don't log or look at what visitors watch
           required: true

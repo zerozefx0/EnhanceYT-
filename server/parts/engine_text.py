@@ -1,4 +1,4 @@
-# TubeHaus server, part "engine_text": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "engine_text": loaded by enhanceyt_server.py into its one namespace, in order
 # ---- numbers and times in YouTube's texts, in the languages it writes them in ----
 _MULT = {"k": 1e3, "m": 1e6, "b": 1e9, "천": 1e3, "만": 1e4, "억": 1e8, "千": 1e3, "万": 1e4, "萬": 1e4, "亿": 1e8, "億": 1e8,
          "mil": 1e3, "mio": 1e6, "mln": 1e6, "mrd": 1e9, "tys": 1e3, "тыс": 1e3, "тис": 1e3, "млн": 1e6, "млрд": 1e9, "lakh": 1e5, "crore": 1e7,

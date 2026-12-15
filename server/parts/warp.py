@@ -1,4 +1,4 @@
-# TubeHaus server, part "warp": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "warp": loaded by enhanceyt_server.py into its one namespace, in order
 # ---------- self-healing egress: new WARP address when YouTube starts refusing ----------
 # Sooner or later every uncached video fails with "Sign in to confirm you're not a bot /
 # This helps protect our community" - YouTube has flagged the WARP exit address.

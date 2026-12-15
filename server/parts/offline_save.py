@@ -1,4 +1,4 @@
-# TubeHaus server, part "offline_save": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "offline_save": loaded by enhanceyt_server.py into its one namespace, in order
 # ---------- high-quality offline save: YouTube serves 720p+ as separate video and
 # audio, so fetch both (through YT_PROXY) and merge them with ffmpeg ----------
 ytdl_jobs = {}

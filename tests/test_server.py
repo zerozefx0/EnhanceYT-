@@ -1,4 +1,4 @@
-"""Unit tests for the parts of the TubeHaus server that don't need the network.
+"""Unit tests for the parts of the EnhanceYT server that don't need the network.
 
     python3 -m unittest discover -s tests
 """
@@ -20,10 +20,10 @@ import unittest
 import urllib.error
 import urllib.parse
 
-STATE = tempfile.mkdtemp(prefix="tubehaus-test-")
+STATE = tempfile.mkdtemp(prefix="enhanceyt-test-")
 os.environ.update(HT_STATE=STATE, HT_YT_PROXY="", HT_WARP_ROTATE="0")
 spec = importlib.util.spec_from_file_location(
-    "tubehaus_server", pathlib.Path(__file__).resolve().parent.parent / "server" / "tubehaus_server.py")
+    "enhanceyt_server", pathlib.Path(__file__).resolve().parent.parent / "server" / "enhanceyt_server.py")
 ts = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ts)
 
@@ -633,7 +633,7 @@ class WatchedState(unittest.TestCase):
         self.assertEqual(self._snapshot_non_watch(), before)
 
         # Export reflects watched state for android-app ServerSync.pull()
-        _, _, raw_exp = ts.ytlib_export("tubehaus")
+        _, _, raw_exp = ts.ytlib_export("enhanceyt")
         exp = json.loads(raw_exp.decode())
         self.assertEqual(exp["pos"][vid_wl][:2], [600, 600])
         self.assertEqual([x["id"] for x in exp["hist"]], [vid_wl])
@@ -649,7 +649,7 @@ class WatchedState(unittest.TestCase):
         self.assertEqual(self._snapshot_non_watch(), before)
 
         # Export reflects unwatched state cleanly
-        _, _, raw_exp2 = ts.ytlib_export("tubehaus")
+        _, _, raw_exp2 = ts.ytlib_export("enhanceyt")
         exp2 = json.loads(raw_exp2.decode())
         self.assertNotIn(vid_wl, exp2["pos"])
         self.assertEqual(exp2["hist"], [])
@@ -1094,7 +1094,7 @@ class RecProfile(unittest.TestCase):
     def test_backup_without_event_ids_and_import_keeps_the_switches(self):
         self.switch(home=True)
         ts.rec_signal({"kind": "long", "id": "lllllllllll", "ev": "x:1", "authorId": self.CAT, "len": 600, "watched": 590})
-        _, _, data = ts.ytlib_export("tubehaus")
+        _, _, data = ts.ytlib_export("enhanceyt")
         sh = json.loads(data)["shorts"]
         self.assertNotIn("ev", sh)
         self.assertEqual((sh["home"], sh["ch"]), (True, {self.CAT: 1.0}))
@@ -1103,7 +1103,7 @@ class RecProfile(unittest.TestCase):
         ts.rec_reset()
         self.switch(learn=False, home=True)
         target = ts._sh_load()
-        backup = {"format": "tubehaus-backup", "subs": {self.DOG: {"name": "Dog"}}, "shorts": {
+        backup = {"format": "enhanceyt-backup", "subs": {self.DOG: {"name": "Dog"}}, "shorts": {
             "ch": {self.CAT: 99, "bad": 1, self.DOG: "x"}, "kw": {"ok": 1, "": 2, "x" * 61: 1, "t": True},
             "names": {self.CAT: "Cat" * 50, self.DOG: "Dog"}, "seen": {"aaaaaaaaaaa": 5, "bad": 1},
             "seeds": ["aaaaaaaaaaa", 5], "learn": True, "home": False, "resetAt": 1, "homeAt": 1, "ev": ["a"],
@@ -2122,7 +2122,7 @@ class ImportExport(unittest.TestCase):
     def test_the_same_backup_twice_adds_no_playlist(self):
         # compared as kept: no title is "Imported", more than 5,000 videos are cut; the same one twice in a file is one
         big = [{"id": f"{i:011d}"} for i in range(5001)]
-        backup = {"format": "tubehaus-backup", "playlists": {
+        backup = {"format": "enhanceyt-backup", "playlists": {
             "HP" + "0" * 16: {"title": "", "items": [{"id": "dQw4w9WgXcQ"}]},
             "HP" + "1" * 16: {"title": "Big", "items": big},
             "HP" + "2" * 16: {"title": "Twice", "items": [{"id": "9bZkp7q19f0"}]},
@@ -2134,10 +2134,10 @@ class ImportExport(unittest.TestCase):
 
     def test_import_merges_same_name_and_drops_repeats(self):
         # #499: the same link twice is one video; #497: the next export of "Mix" adds to "Mix" instead of a second one
-        one = {"format": "tubehaus-backup", "playlists": {"HP" + "4" * 16: {"title": "Mix", "items": [
+        one = {"format": "enhanceyt-backup", "playlists": {"HP" + "4" * 16: {"title": "Mix", "items": [
             {"id": "dQw4w9WgXcQ"}, {"id": "9bZkp7q19f0"}, {"id": "dQw4w9WgXcQ"}]}}}
         self.assertEqual(ts.ytlib_import({"text": json.dumps(one)})[1]["playlists"], 1)
-        two = {"format": "tubehaus-backup", "playlists": {"HP" + "5" * 16: {"title": "Mix", "items": [
+        two = {"format": "enhanceyt-backup", "playlists": {"HP" + "5" * 16: {"title": "Mix", "items": [
             {"id": "9bZkp7q19f0"}, {"id": "kJQP7kiw5Fk"}]}}}
         r = ts.ytlib_import({"text": json.dumps(two)})[1]
         self.assertEqual((r["playlists"], r.get("merged")), (0, 1))
@@ -2237,11 +2237,11 @@ class ImportExport(unittest.TestCase):
         ts.ytlib_post("/api/p/yt/pos", {"id": "jNQXAC9IVRw", "t": 7, "len": 19,
                                          "meta": {"id": "jNQXAC9IVRw", "title": "Me at the zoo"}})
         ts.ytlib_post("/api/p/yt/pl/new", {"title": "Mix", "video": {"id": "jNQXAC9IVRw", "title": "Me at the zoo"}})
-        name, ctype, data = ts.ytlib_export("tubehaus")
-        self.assertTrue(name.startswith("tubehaus-backup-"))
+        name, ctype, data = ts.ytlib_export("enhanceyt")
+        self.assertTrue(name.startswith("enhanceyt-backup-"))
         os.remove(ts.YTLIB)
         code, n = ts.ytlib_import({"text": data.decode()})
-        self.assertEqual((code, n["format"], n["subs"], n["hist"], n["playlists"]), (200, "tubehaus", 1, 1, 1))
+        self.assertEqual((code, n["format"], n["subs"], n["hist"], n["playlists"]), (200, "enhanceyt", 1, 1, 1))
         lib = ts.ytlib_get()
         self.assertEqual(lib["subs"][self.A]["name"], "Cat Channel")
         self.assertEqual(ts.ytlib_query("/api/p/yt/pos", {"ids": "jNQXAC9IVRw"}), {"jNQXAC9IVRw": [7, 19]})
@@ -2294,7 +2294,7 @@ class PublicMode(unittest.TestCase):
         lib = {"subs": {"UC" + "a" * 22: {"name": "Cats"}}, "hist": [], "playlists": {}}
         name, _, data = ts.ytlib_export("csv", lib)
         self.assertIn(b"Cats", data)
-        _, _, data = ts.ytlib_export("tubehaus", lib)
+        _, _, data = ts.ytlib_export("enhanceyt", lib)
         import json
         self.assertEqual(json.loads(data)["shorts"], {})
 
@@ -2582,7 +2582,7 @@ class ServerSettings(unittest.TestCase):
 
     def setUp(self):
         self.saved = (ts.ACCOUNTS, ts.GUESTS, ts.PUBLIC_MODE, ts.MAX_ACCOUNTS, ts.NAME, ts.MAX_HEIGHT, dict(ts._CFG))
-        self.env = {k: os.environ.get(k) for k in ts.SETTING_KEYS + ("TUBEHAUS_AUTH",)}
+        self.env = {k: os.environ.get(k) for k in ts.SETTING_KEYS + ("ENHANCEYT_AUTH",)}
         for k in self.env:
             os.environ.pop(k, None)
         for p in (ts.CONFIG, ts.USERS, ts.YTLIB, ts.SHORTS, ts.SETUP_CODE_FILE):
@@ -2633,7 +2633,7 @@ class ServerSettings(unittest.TestCase):
         self.assertFalse(ts.setup["needed"])
 
     def test_an_existing_server_is_not_asked(self):
-        os.environ["TUBEHAUS_AUTH"] = "none"
+        os.environ["ENHANCEYT_AUTH"] = "none"
         ts.setup_init()
         self.assertFalse(ts.setup["needed"])
 
@@ -2681,15 +2681,15 @@ class ServerSettings(unittest.TestCase):
         self.assertTrue(ts.PUBLIC_MODE)
         self.assertEqual(ts.settings_access(None, None, "1.1.1.1"), "password")
 
-    def test_tubehaus_auth_shows_as_the_accounts_setting(self):
-        # Docker sets TUBEHAUS_AUTH, not HT_ACCOUNTS: the page has to show accounts as on (and fixed),
+    def test_enhanceyt_auth_shows_as_the_accounts_setting(self):
+        # Docker sets ENHANCEYT_AUTH, not HT_ACCOUNTS: the page has to show accounts as on (and fixed),
         # or it hides everything that belongs to them
-        os.environ["TUBEHAUS_AUTH"] = "accounts"
+        os.environ["ENHANCEYT_AUTH"] = "accounts"
         ts.apply_settings()
         v = ts.settings_view()
         self.assertEqual(v["values"]["HT_ACCOUNTS"], "1")
         self.assertIn("HT_ACCOUNTS", v["fixed"])
-        os.environ["TUBEHAUS_AUTH"] = "basic"
+        os.environ["ENHANCEYT_AUTH"] = "basic"
         ts.apply_settings()
         self.assertEqual(ts.settings_view()["values"]["HT_ACCOUNTS"], "0")
 
@@ -3012,7 +3012,7 @@ class Invites(unittest.TestCase):
         self.assertFalse(ts.health()["invite_only"])
 
     def test_the_setting_from_the_page_and_from_the_environment(self):
-        keys = ts.SETTING_KEYS + ("TUBEHAUS_AUTH",)
+        keys = ts.SETTING_KEYS + ("ENHANCEYT_AUTH",)
         env = {k: os.environ.pop(k, None) for k in keys}
         cfg = None
         if os.path.exists(ts.CONFIG):
@@ -3075,7 +3075,7 @@ class Invites(unittest.TestCase):
             return Answer({"sub": sub, "preferred_username": "sso " + sub})
         conf = {"authorization_endpoint": "https://idp.example/auth", "token_endpoint": "https://idp.example/token",
                 "userinfo_endpoint": "https://idp.example/userinfo"}
-        ts.OIDC, ts.OIDC_ISSUER, ts.OIDC_ID, ts.OIDC_SECRET = True, "https://idp.example", "tubehaus", ""
+        ts.OIDC, ts.OIDC_ISSUER, ts.OIDC_ID, ts.OIDC_SECRET = True, "https://idp.example", "enhanceyt", ""
         stack = contextlib.ExitStack()
         stack.enter_context(mock.patch.object(ts, "_oidc_conf", lambda: conf))
         stack.enter_context(mock.patch.object(ts.urllib.request, "urlopen", urlopen))
@@ -5212,7 +5212,7 @@ class HlsOneQuality(unittest.TestCase):
 
 
 class OtherSites(unittest.TestCase):
-    """Personal parts answer only TubeHaus' own pages; client addresses can't be made up."""
+    """Personal parts answer only EnhanceYT' own pages; client addresses can't be made up."""
 
     class Fake:
         def __init__(self, headers, peer="127.0.0.1"):
@@ -7315,7 +7315,7 @@ class CodeSignIn(unittest.TestCase):
             return Answer({"sub": "dora", "preferred_username": "dora"})
         conf = {"authorization_endpoint": "https://idp.example/auth", "token_endpoint": "https://idp.example/token",
                 "userinfo_endpoint": "https://idp.example/userinfo"}
-        ts.OIDC, ts.OIDC_ISSUER, ts.OIDC_ID, ts.OIDC_SECRET = True, "https://idp.example", "tubehaus", ""
+        ts.OIDC, ts.OIDC_ISSUER, ts.OIDC_ID, ts.OIDC_SECRET = True, "https://idp.example", "enhanceyt", ""
         back = "/activate?c=ABCD2345"
         with mock.patch.object(ts, "_oidc_conf", lambda: conf), mock.patch.object(ts.urllib.request, "urlopen", urlopen):
             st, _, _, r = self.http("GET", "/api/p/auth/oidc?r=" + ts.urllib.parse.quote(back, safe=""))

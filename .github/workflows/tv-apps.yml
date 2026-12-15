@@ -1,6 +1,6 @@
 name: TV apps
 
-# Small Samsung (Tizen) and LG (webOS) apps that open your TubeHaus server (tv-apps/).
+# Small Samsung (Tizen) and LG (webOS) apps that open your EnhanceYT server (tv-apps/).
 # webOS: a ready .ipk, installed with the webOS developer tools on a TV in Developer Mode.
 # Tizen: a .wgt must be signed with a certificate made for your own TV in Tizen Studio, so the
 # project is attached as a zip to build and install from there (see tv-apps/README.md).
@@ -47,20 +47,20 @@ jobs:
           npm install -g --silent @webos-tools/cli
           ares-package out/webos -o . --no-minify
           f=$(ls *.ipk | head -1)
-          mv "$f" "TubeHaus-webOS-${{ steps.v.outputs.v }}.ipk"
+          mv "$f" "EnhanceYT-webOS-${{ steps.v.outputs.v }}.ipk"
           ls -la *.ipk
       - name: Tizen project (.zip)
         run: |
-          (cd out/tizen && zip -qr "$GITHUB_WORKSPACE/TubeHaus-Tizen-project-${{ steps.v.outputs.v }}.zip" .)
-          unzip -l TubeHaus-Tizen-project-*.zip
+          (cd out/tizen && zip -qr "$GITHUB_WORKSPACE/EnhanceYT-Tizen-project-${{ steps.v.outputs.v }}.zip" .)
+          unzip -l EnhanceYT-Tizen-project-*.zip
       - uses: actions/upload-artifact@v4
         with:
           name: tv-apps
           path: |
-            TubeHaus-webOS-*.ipk
-            TubeHaus-Tizen-project-*.zip
+            EnhanceYT-webOS-*.ipk
+            EnhanceYT-Tizen-project-*.zip
       - name: Attach to the release
         if: github.event_name == 'release'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ github.event.release.tag_name }}" TubeHaus-webOS-*.ipk TubeHaus-Tizen-project-*.zip --clobber
+        run: gh release upload "${{ github.event.release.tag_name }}" EnhanceYT-webOS-*.ipk EnhanceYT-Tizen-project-*.zip --clobber

@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "project": {
-    "name": "tubehaus",
+    "name": "enhanceyt",
     "version": "1.0.0"
   },
   "phases": {
@@ -10,7 +10,7 @@
       "description": "Flisk proxy and imported Compose services",
       "enabledStacks": [
         "proxy",
-        "tubehaus"
+        "enhanceyt"
       ]
     },
     "alpha": {

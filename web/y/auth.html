@@ -163,7 +163,7 @@
     try { s = (JSON.parse(localStorage.getItem("yt.settings") || "{}") || {}).tv || "auto"; } catch { }
     if (s === "on" || s === "off") return s === "on";
     const UA = navigator.userAgent;
-    if (/TubeHausTV|HomeTubeTV|Android TV|GoogleTV|Google TV|AFT[A-Z]|BRAVIA|SMART-TV|SmartTV|HbbTV|Tizen|Web0S|webOS|TV Bro|Puffin.*TV|CrKey|AndroidTV/i.test(UA)) return true;
+    if (/EnhanceYTTV|HomeTubeTV|Android TV|GoogleTV|Google TV|AFT[A-Z]|BRAVIA|SMART-TV|SmartTV|HbbTV|Tizen|Web0S|webOS|TV Bro|Puffin.*TV|CrKey|AndroidTV/i.test(UA)) return true;
     return /Android/i.test(UA) && !/Mobile/i.test(UA) && matchMedia("(pointer: none)").matches && screen.width >= 960;
   })();
   let codeBtn = null;

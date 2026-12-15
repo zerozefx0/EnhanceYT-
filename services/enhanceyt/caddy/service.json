@@ -3,28 +3,28 @@
   "schemaVersion": 1,
   "appName": "caddy",
   "appType": "bring-your-own",
-  "stack": "tubehaus",
+  "stack": "enhanceyt",
   "port": 80,
   "image": "caddy:2",
   "exposeViaProxy": false,
   "dependsOn": [
-    "tubehaus"
+    "enhanceyt"
   ],
   "env": {
-    "TUBEHAUS_SITE": "${TUBEHAUS_SITE}",
-    "TUBEHAUS_AUTH": "${TUBEHAUS_AUTH:-none}",
-    "TUBEHAUS_USER": "${TUBEHAUS_USER:-}",
-    "TUBEHAUS_PASSWORD_HASH": "${TUBEHAUS_PASSWORD_HASH:-}"
+    "ENHANCEYT_SITE": "${ENHANCEYT_SITE}",
+    "ENHANCEYT_AUTH": "${ENHANCEYT_AUTH:-none}",
+    "ENHANCEYT_USER": "${ENHANCEYT_USER:-}",
+    "ENHANCEYT_PASSWORD_HASH": "${ENHANCEYT_PASSWORD_HASH:-}"
   },
   "restart": "unless-stopped",
   "extraPorts": [
     {
       "port": 80,
-      "publish": "${TUBEHAUS_HTTP_BIND:-80}"
+      "publish": "${ENHANCEYT_HTTP_BIND:-80}"
     },
     {
       "port": 443,
-      "publish": "${TUBEHAUS_HTTPS_BIND:-443}"
+      "publish": "${ENHANCEYT_HTTPS_BIND:-443}"
     }
   ],
   "volumes": [

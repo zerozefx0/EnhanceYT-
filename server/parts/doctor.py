@@ -1,7 +1,7 @@
-# TubeHaus server, part "doctor": loaded by tubehaus_server.py into its one namespace, in order
-# ---------- self-check: `python3 tubehaus_server.py --doctor` / GET /api/p/health ----------
+# EnhanceYT server, part "doctor": loaded by enhanceyt_server.py into its one namespace, in order
+# ---------- self-check: `python3 enhanceyt_server.py --doctor` / GET /api/p/health ----------
 def doctor():
-    """Check every piece TubeHaus depends on and print one line each. Returns the
+    """Check every piece EnhanceYT depends on and print one line each. Returns the
     number of failed required checks (the exit code), so it can run in scripts."""
     import shutil
     fails = 0

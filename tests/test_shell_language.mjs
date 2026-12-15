@@ -45,14 +45,14 @@ assert.deepEqual(run(["en-US"]).timers, [10000]);
 
 // the tab title: set right after <title>, from the language the first script chose
 const titleSrc = html.match(/<title>[^<]*<\/title>\s*<script>([\s\S]*?)<\/script>/)[1];
-for (const [lang, want] of [["en", "TubeHaus"], ["pl", "TubeHaus"], ["ko", "튜브하우스"]]) {
+for (const [lang, want] of [["en", "EnhanceYT"], ["pl", "EnhanceYT"], ["ko", "튜브하우스"]]) {
   const doc = { documentElement: { lang }, title: "튜브하우스" };
   new Function("document", titleSrc)(doc);
   assert.equal(doc.title, want, lang);
 }
 for (const f of readdirSync(new URL("../web/y/lang/", import.meta.url))) {
   const { default: dict } = await import(new URL(`../web/y/lang/${f}`, import.meta.url));
-  if (dict["튜브하우스"] !== undefined) assert.equal(dict["튜브하우스"], "TubeHaus", f);
+  if (dict["튜브하우스"] !== undefined) assert.equal(dict["튜브하우스"], "EnhanceYT", f);
 }
 
 // a failed load shows the page at once instead of leaving it hidden

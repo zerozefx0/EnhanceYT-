@@ -1,28 +1,28 @@
 # Maintainer: biolend83 <258010694+biolend83@users.noreply.github.com>
-pkgname=tubehaus-bin
+pkgname=enhanceyt-bin
 pkgver=2.9.0
 pkgrel=1
 pkgdesc="Private YouTube client with no Google account, no ads and no tracking"
 arch=('x86_64' 'aarch64')
-url="https://github.com/biolend83/tubehaus"
+url="https://github.com/biolend83/enhanceyt"
 license=('GPL-3.0-only')
 depends=('mpv' 'alsa-lib' 'fontconfig' 'freetype2' 'libglvnd' 'libx11' 'libxext' 'libxi' 'libxrender' 'libxtst' 'xdg-utils')
-provides=('tubehaus')
-conflicts=('tubehaus')
+provides=('enhanceyt')
+conflicts=('enhanceyt')
 options=('!strip')
-source_x86_64=("TubeHaus-${pkgver}-linux-amd64.deb::https://github.com/biolend83/tubehaus/releases/download/app-v${pkgver}/TubeHaus-${pkgver}-linux-amd64.deb")
-source_aarch64=("TubeHaus-${pkgver}-linux-arm64.deb::https://github.com/biolend83/tubehaus/releases/download/app-v${pkgver}/TubeHaus-${pkgver}-linux-arm64.deb")
+source_x86_64=("EnhanceYT-${pkgver}-linux-amd64.deb::https://github.com/biolend83/enhanceyt/releases/download/app-v${pkgver}/EnhanceYT-${pkgver}-linux-amd64.deb")
+source_aarch64=("EnhanceYT-${pkgver}-linux-arm64.deb::https://github.com/biolend83/enhanceyt/releases/download/app-v${pkgver}/EnhanceYT-${pkgver}-linux-arm64.deb")
 sha256sums_x86_64=('38e0adb5e39c9120098cd9b44b8ed566e280e3a29ac0eb61fc25cc28850aa341')
 sha256sums_aarch64=('5a649841c69cdc3138682b3ecde430fdf569493d909947c4d3aaaaa37c0c8c45')
-noextract=("TubeHaus-${pkgver}-linux-amd64.deb" "TubeHaus-${pkgver}-linux-arm64.deb")
+noextract=("EnhanceYT-${pkgver}-linux-amd64.deb" "EnhanceYT-${pkgver}-linux-arm64.deb")
 
 package() {
   local deb
-  for deb in "${srcdir}"/TubeHaus-${pkgver}-linux-*.deb; do
+  for deb in "${srcdir}"/EnhanceYT-${pkgver}-linux-*.deb; do
     bsdtar -xOf "${deb}" 'data.tar.*' | bsdtar -xf - -C "${pkgdir}"
   done
-  install -Dm644 "${pkgdir}/opt/tubehaus/lib/tubehaus-TubeHaus.desktop" "${pkgdir}/usr/share/applications/tubehaus.desktop"
-  install -Dm644 "${pkgdir}/opt/tubehaus/lib/TubeHaus.png" "${pkgdir}/usr/share/pixmaps/tubehaus.png"
+  install -Dm644 "${pkgdir}/opt/enhanceyt/lib/enhanceyt-EnhanceYT.desktop" "${pkgdir}/usr/share/applications/enhanceyt.desktop"
+  install -Dm644 "${pkgdir}/opt/enhanceyt/lib/EnhanceYT.png" "${pkgdir}/usr/share/pixmaps/enhanceyt.png"
   install -d "${pkgdir}/usr/bin"
-  ln -s /opt/tubehaus/bin/TubeHaus "${pkgdir}/usr/bin/tubehaus"
+  ln -s /opt/enhanceyt/bin/EnhanceYT "${pkgdir}/usr/bin/enhanceyt"
 }

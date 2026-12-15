@@ -1,4 +1,4 @@
-# TubeHaus server, part "engine_tv": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "engine_tv": loaded by enhanceyt_server.py into its one namespace, in order
 # ---- the TV client: what the others call "not available" (made for kids, some labels' music videos) ----
 # A Samsung TV's YouTube still serves those, but its links come locked: each one's signature and its
 # "n" parameter are challenges set by YouTube's player script. yt-dlp's EJS solver (server/ejs, run by

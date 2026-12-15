@@ -1,13 +1,13 @@
 """Behind another reverse proxy, the docker stack must still see each visitor's own address.
 
 The chain is: visitor -> (Cloudflare) -> your own proxy (nginx, Traefik, another Caddy) -> the stack's Caddy
-(deploy/Caddyfile.docker) -> the TubeHaus server. Caddy only passes an incoming X-Forwarded-For on when the
+(deploy/Caddyfile.docker) -> the EnhanceYT server. Caddy only passes an incoming X-Forwarded-For on when the
 request comes from one of its trusted_proxies; otherwise it replaces the header with the address of whoever
 connected to it, which is your proxy. Without a setting for that, every visitor looks like your proxy to the
 server, and they all share one set of sign-in and rate limits.
 
-TUBEHAUS_TRUSTED_PROXIES (empty by default, so nothing changes for anyone who doesn't set it) fills Caddy's
-trusted_proxies; TUBEHAUS_PUBLIC_PROXIES passes HT_PUBLIC_PROXIES to the server for proxies with public
+ENHANCEYT_TRUSTED_PROXIES (empty by default, so nothing changes for anyone who doesn't set it) fills Caddy's
+trusted_proxies; ENHANCEYT_PUBLIC_PROXIES passes HT_PUBLIC_PROXIES to the server for proxies with public
 addresses (Cloudflare) further out. Standard library only, like the rest of the tests. The `caddy adapt` checks
 run when a caddy binary is on PATH (or in $CADDY), and are skipped otherwise.
 """
@@ -67,30 +67,30 @@ def service_env(service):
 class CaddyfileTrustsConfiguredProxies(unittest.TestCase):
     def test_global_servers_block_takes_trusted_proxies_from_the_environment(self):
         g = global_block(CADDYFILE.read_text(encoding="utf-8"))
-        self.assertRegex(g, r"servers\s*\{[^}]*trusted_proxies\s+static\s+\{\$TUBEHAUS_TRUSTED_PROXIES\}",
-                         "deploy/Caddyfile.docker: no trusted_proxies from TUBEHAUS_TRUSTED_PROXIES")
+        self.assertRegex(g, r"servers\s*\{[^}]*trusted_proxies\s+static\s+\{\$ENHANCEYT_TRUSTED_PROXIES\}",
+                         "deploy/Caddyfile.docker: no trusted_proxies from ENHANCEYT_TRUSTED_PROXIES")
 
     def test_the_setting_has_no_default(self):
-        # a default would trust someone nobody chose: {$TUBEHAUS_TRUSTED_PROXIES:private_ranges} would let anyone
+        # a default would trust someone nobody chose: {$ENHANCEYT_TRUSTED_PROXIES:private_ranges} would let anyone
         # on the home network write any address, so empty (trust nobody, as before) is the only safe default
-        self.assertNotRegex(CADDYFILE.read_text(encoding="utf-8"), r"\{\$TUBEHAUS_TRUSTED_PROXIES:")
+        self.assertNotRegex(CADDYFILE.read_text(encoding="utf-8"), r"\{\$ENHANCEYT_TRUSTED_PROXIES:")
 
 
 class ComposePassesTheSettings(unittest.TestCase):
     def test_caddy_gets_trusted_proxies_empty_by_default(self):
-        self.assertEqual(service_env("caddy").get("TUBEHAUS_TRUSTED_PROXIES"), "${TUBEHAUS_TRUSTED_PROXIES:-}")
+        self.assertEqual(service_env("caddy").get("ENHANCEYT_TRUSTED_PROXIES"), "${ENHANCEYT_TRUSTED_PROXIES:-}")
 
     def test_server_gets_public_proxies_empty_by_default(self):
         # an empty HT_PUBLIC_PROXIES means the server's default (0), see env_int in server/parts/base.py
-        self.assertEqual(service_env("tubehaus").get("HT_PUBLIC_PROXIES"), "${TUBEHAUS_PUBLIC_PROXIES:-}")
+        self.assertEqual(service_env("enhanceyt").get("HT_PUBLIC_PROXIES"), "${ENHANCEYT_PUBLIC_PROXIES:-}")
 
 
 class Documented(unittest.TestCase):
     def test_env_example_and_readme_and_image(self):
         for f in (".env.example", "README.md", "Dockerfile.web"):
-            self.assertIn("TUBEHAUS_TRUSTED_PROXIES", (ROOT / f).read_text(encoding="utf-8"), f)
+            self.assertIn("ENHANCEYT_TRUSTED_PROXIES", (ROOT / f).read_text(encoding="utf-8"), f)
         for f in (".env.example", "README.md"):
-            self.assertIn("TUBEHAUS_PUBLIC_PROXIES", (ROOT / f).read_text(encoding="utf-8"), f)
+            self.assertIn("ENHANCEYT_PUBLIC_PROXIES", (ROOT / f).read_text(encoding="utf-8"), f)
 
 
 def caddy_bin():
@@ -100,10 +100,10 @@ def caddy_bin():
 @unittest.skipUnless(caddy_bin(), "no caddy binary (set $CADDY or put caddy on PATH)")
 class CaddyAdapts(unittest.TestCase):
     def adapt(self, trusted):
-        env = {k: v for k, v in os.environ.items() if not k.startswith("TUBEHAUS_")}
-        env.update(TUBEHAUS_SITE=":8080", HOME=tempfile.gettempdir())
+        env = {k: v for k, v in os.environ.items() if not k.startswith("ENHANCEYT_")}
+        env.update(ENHANCEYT_SITE=":8080", HOME=tempfile.gettempdir())
         if trusted is not None:
-            env["TUBEHAUS_TRUSTED_PROXIES"] = trusted
+            env["ENHANCEYT_TRUSTED_PROXIES"] = trusted
         r = subprocess.run([caddy_bin(), "adapt", "--config", str(CADDYFILE), "--adapter", "caddyfile"],
                            capture_output=True, text=True, env=env, timeout=60)
         self.assertEqual(r.returncode, 0, r.stderr)
@@ -129,14 +129,14 @@ class CaddyAdapts(unittest.TestCase):
 
 
 class ServerReadsTheChain(unittest.TestCase):
-    """What the TubeHaus server makes of the X-Forwarded-For that the stack's Caddy sends it."""
+    """What the EnhanceYT server makes of the X-Forwarded-For that the stack's Caddy sends it."""
 
     @classmethod
     def setUpClass(cls):
-        os.environ.setdefault("HT_STATE", tempfile.mkdtemp(prefix="tubehaus-test-"))
+        os.environ.setdefault("HT_STATE", tempfile.mkdtemp(prefix="enhanceyt-test-"))
         os.environ.setdefault("HT_YT_PROXY", "")
         os.environ.setdefault("HT_WARP_ROTATE", "0")
-        spec = importlib.util.spec_from_file_location("tubehaus_server_tp", ROOT / "server" / "tubehaus_server.py")
+        spec = importlib.util.spec_from_file_location("enhanceyt_server_tp", ROOT / "server" / "enhanceyt_server.py")
         cls.ts = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(cls.ts)
 
@@ -157,7 +157,7 @@ class ServerReadsTheChain(unittest.TestCase):
         self.assertEqual(self.ip("172.18.0.9"), "172.18.0.9")
 
     def test_trusted_front_proxy_passes_the_visitor_on(self):
-        # with TUBEHAUS_TRUSTED_PROXIES covering the front proxy, Caddy appends it to the header it got
+        # with ENHANCEYT_TRUSTED_PROXIES covering the front proxy, Caddy appends it to the header it got
         self.assertEqual(self.ip("9.9.9.9, 172.18.0.9"), "9.9.9.9")
         self.assertEqual(self.ip("1.2.3.4, 9.9.9.9, 172.18.0.9"), "9.9.9.9")   # the visitor typed 1.2.3.4 (test addresses like 203.0.113.x count as private)
 

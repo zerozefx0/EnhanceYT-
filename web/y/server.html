@@ -123,7 +123,7 @@
       <form id="f" novalidate>
         <label class="f" for="code">${$t("설정 코드")}</label>
         <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000">
-        <p class="hint">${$t("서버 로그에 있는 6자리 숫자예요. 도커라면: {0}", "<code>docker compose logs tubehaus</code>")}</p>
+        <p class="hint">${$t("서버 로그에 있는 6자리 숫자예요. 도커라면: {0}", "<code>docker compose logs enhanceyt</code>")}</p>
         <label class="f">${$t("어떻게 쓸 건가요?")}</label>
         <div class="modes">${modes.map(([k, t, s]) => `<button type="button" class="mode" data-m="${k}"><b>${esc(t)}</b><span>${esc(s)}</span></button>`).join("")}</div>
         <div id="more" hidden>
@@ -257,7 +257,7 @@
         <h2>${$t("SSO (OpenID Connect)")}</h2>
         <p class="hint">${$t("계정으로 로그인할 때, 내 인증 서버(Authentik, Authelia, Keycloak 등)로도 로그인해요. 그쪽 리디렉션 주소: {0}", `<code>${esc(location.origin)}/api/p/auth/oidc/callback</code>`)}</p>
         <label class="f" for="HT_OIDC_ISSUER">${$t("발급자 주소")}${fx("HT_OIDC_ISSUER")}</label>
-        <input id="HT_OIDC_ISSUER" dir="ltr" placeholder="https://auth.example.com/application/o/tubehaus/" value="${esc(V.HT_OIDC_ISSUER)}"${dis("HT_OIDC_ISSUER")}>
+        <input id="HT_OIDC_ISSUER" dir="ltr" placeholder="https://auth.example.com/application/o/enhanceyt/" value="${esc(V.HT_OIDC_ISSUER)}"${dis("HT_OIDC_ISSUER")}>
         <label class="f" for="HT_OIDC_CLIENT_ID">${$t("클라이언트 ID")}${fx("HT_OIDC_CLIENT_ID")}</label>
         <input id="HT_OIDC_CLIENT_ID" value="${esc(V.HT_OIDC_CLIENT_ID)}"${dis("HT_OIDC_CLIENT_ID")}>
         <label class="f" for="HT_OIDC_CLIENT_SECRET">${$t("클라이언트 비밀")}${fx("HT_OIDC_CLIENT_SECRET")}</label>

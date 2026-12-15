@@ -1,6 +1,6 @@
 // Search refinements the search itself doesn't offer: fewest views first, oldest first, and a view count range.
 // They work on the results loaded so far (the search still finds the videos), so they are videos only.
-// (from Vildor Pierre's fork, micronlogivdev/tubehaus)
+// (from Vildor Pierre's fork, micronlogivdev/enhanceyt)
 export const LOCAL_SORTS = new Set(["views_asc", "date_asc"]);
 
 /** A view count limit from the address: whole numbers only, anything else is "" (no limit). */

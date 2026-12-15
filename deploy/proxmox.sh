@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# A TubeHaus LXC container on a Proxmox VE host: makes an unprivileged Debian 12 container and installs
-# TubeHaus in it with deploy/lxc.sh. Run as root in the Proxmox host's shell:
-#   bash -c "$(curl -fsSL https://raw.githubusercontent.com/biolend83/tubehaus/main/deploy/proxmox.sh)"
+# A EnhanceYT LXC container on a Proxmox VE host: makes an unprivileged Debian 12 container and installs
+# EnhanceYT in it with deploy/lxc.sh. Run as root in the Proxmox host's shell:
+#   bash -c "$(curl -fsSL https://raw.githubusercontent.com/biolend83/enhanceyt/main/deploy/proxmox.sh)"
 #
 # Settings (environment variables, before "bash"); the defaults suit most single-node setups:
 #   CTID=<next free id>   STORAGE=local-lvm   DISK=8 (GB)   CORES=2   RAM=1024 (MB)   BRIDGE=vmbr0
-#   TEMPLATE_STORAGE=local   CT_HOSTNAME=tubehaus   TUBEHAUS_PORT=8080
-#   TUBEHAUS_WARP=1   YouTube through Cloudflare WARP; passes /dev/net/tun into the container for it
+#   TEMPLATE_STORAGE=local   CT_HOSTNAME=enhanceyt   ENHANCEYT_PORT=8080
+#   ENHANCEYT_WARP=1   YouTube through Cloudflare WARP; passes /dev/net/tun into the container for it
 # Update later from inside the container: pct exec <id> -- bash -c "curl -fsSL .../deploy/lxc.sh | bash"
 set -euo pipefail
 
@@ -20,10 +20,10 @@ DISK="${DISK:-8}"
 CORES="${CORES:-2}"
 RAM="${RAM:-1024}"
 BRIDGE="${BRIDGE:-vmbr0}"
-NAME="${CT_HOSTNAME:-tubehaus}"
-PORT="${TUBEHAUS_PORT:-8080}"
-WARP="${TUBEHAUS_WARP:-0}"
-SCRIPT=https://raw.githubusercontent.com/biolend83/tubehaus/main/deploy/lxc.sh
+NAME="${CT_HOSTNAME:-enhanceyt}"
+PORT="${ENHANCEYT_PORT:-8080}"
+WARP="${ENHANCEYT_WARP:-0}"
+SCRIPT=https://raw.githubusercontent.com/biolend83/enhanceyt/main/deploy/lxc.sh
 
 echo "== Debian 12 template"
 pveam update >/dev/null
@@ -50,7 +50,7 @@ echo "== waiting for the network"
 for i in $(seq 1 60); do pct exec "$CTID" -- sh -c "getent hosts github.com >/dev/null" 2>/dev/null && break; sleep 1; done
 
 pct exec "$CTID" -- bash -c "apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq curl ca-certificates >/dev/null"
-pct exec "$CTID" -- env TUBEHAUS_PORT="$PORT" TUBEHAUS_WARP="$WARP" bash -c "curl -fsSL $SCRIPT | bash"
+pct exec "$CTID" -- env ENHANCEYT_PORT="$PORT" ENHANCEYT_WARP="$WARP" bash -c "curl -fsSL $SCRIPT | bash"
 
 echo
 echo "Container $CTID is ready. Console: pct enter $CTID"

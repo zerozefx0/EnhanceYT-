@@ -811,7 +811,7 @@ export function exportDialog() {
     : `<a class="exp-row" href="/api/p/yt/export?format=${fmt}" download><b>${label}</b><span>${desc}</span></a>`;
   const { box } = dialog(`<div class="dh"><b>${$t("데이터 내보내기")}</b><button data-close>${icon("close")}</button></div>
     <div class="exp-list">
-      ${f("tubehaus", $t("EnhanceYT 백업"), $t("구독, 시청 기록, 이어보기, 재생목록, 좋아요까지 전부. 그대로 다시 가져올 수 있어요"))}
+      ${f("enhanceyt", $t("EnhanceYT 백업"), $t("구독, 시청 기록, 이어보기, 재생목록, 좋아요까지 전부. 그대로 다시 가져올 수 있어요"))}
       ${f("invidious", $t("Invidious 형식"), $t("구독, 시청 기록, 재생목록. Invidious 와 그 앱들에서 가져올 수 있어요"))}
       ${f("csv", "CSV", $t("구독 목록 (구글 Takeout 과 같은 형식)"))}
       ${f("opml", "OPML", $t("구독 목록 (RSS 리더용)"))}
@@ -819,7 +819,7 @@ export function exportDialog() {
   box.querySelectorAll("button.exp-row").forEach((b) => (b.onclick = async () => {
     const r = await fetch("/api/p/yt/export", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ format: b.dataset.fmt, lib: localLibrary() }) });
-    const name = (r.headers.get("Content-Disposition") || "").match(/filename="([^"]+)"/)?.[1] || "tubehaus-export";
+    const name = (r.headers.get("Content-Disposition") || "").match(/filename="([^"]+)"/)?.[1] || "enhanceyt-export";
     const a = el(`<a href="${URL.createObjectURL(await r.blob())}" download="${esc(name)}" hidden></a>`);
     document.body.append(a); a.click(); a.remove();
   }));

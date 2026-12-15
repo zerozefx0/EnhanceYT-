@@ -1,4 +1,4 @@
-# TubeHaus server, part "topics": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "topics": loaded by enhanceyt_server.py into its one namespace, in order
 # ---------- YouTube's topic pages: Music, Live, News, Sports, Learning, Gaming, Fashion & beauty ----------
 # The pages YouTube's own app opens from its top tabs and from "Explore". Each is a channel of YouTube's
 # whose first tab is a few titled shelves ("Live now", "This week's best", ...). Read straight from

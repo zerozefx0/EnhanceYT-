@@ -1,4 +1,4 @@
-# TubeHaus server, part "rec_words": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "rec_words": loaded by enhanceyt_server.py into its one namespace, in order
 # ---------- a title's own words, for the recommendations (shorts_rec, home_rec) ----------
 import unicodedata
 

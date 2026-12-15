@@ -1,6 +1,6 @@
 # LAN web setup for this checkout: plain HTTP on port 8080, no sign-in.
 # Start Caddy with: ./.tools/caddy run --config Caddyfile.lan
-# The TubeHaus server listens on 127.0.0.1:3010.
+# The EnhanceYT server listens on 127.0.0.1:3010.
 
 :8080 {
 	encode zstd gzip
@@ -54,7 +54,7 @@
 		file_server
 	}
 
-	# API, thumbnails, video streams: to the TubeHaus server
+	# API, thumbnails, video streams: to the EnhanceYT server
 	handle {
 		reverse_proxy 127.0.0.1:3010 {
 			flush_interval -1

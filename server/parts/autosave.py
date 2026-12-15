@@ -1,4 +1,4 @@
-# TubeHaus server, part "autosave": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "autosave": loaded by enhanceyt_server.py into its one namespace, in order
 # ---------- new videos of the subscribed channels kept on the server by themselves (#496) ----------
 # Off unless HT_AUTO_SAVE=1. One video at a time, a few minutes apart, so YouTube sees a slow trickle rather
 # than a burst; the kept files play from this server on every device (the same as "Keep on the server", #126),

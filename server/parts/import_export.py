@@ -1,6 +1,6 @@
-# TubeHaus server, part "import_export": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "import_export": loaded by enhanceyt_server.py into its one namespace, in order
 # ---------- import / export: your data is never stuck here ----------
-# Export: a full TubeHaus backup (re-importable), Invidious' export format, the CSV Google
+# Export: a full EnhanceYT backup (re-importable), Invidious' export format, the CSV Google
 # Takeout uses for subscriptions, or OPML for any feed reader.
 # Import: any of those, plus NewPipe and FreeTube exports, Google Takeout's watch history and
 # playlists, and a plain list of video links.
@@ -36,7 +36,7 @@ def ytlib_export(fmt, d=None):
         from xml.sax.saxutils import quoteattr
         rows = "".join(f'\n      <outline text={quoteattr(s.get("name") or cid)} title={quoteattr(s.get("name") or cid)} type="rss" '
                        f'xmlUrl="https://www.youtube.com/feeds/videos.xml?channel_id={cid}"/>' for cid, s in d["subs"].items())
-        xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<opml version="1.1">\n  <head><title>TubeHaus subscriptions</title></head>\n'
+        xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<opml version="1.1">\n  <head><title>EnhanceYT subscriptions</title></head>\n'
                '  <body>\n    <outline text="YouTube" title="YouTube">' + rows + '\n    </outline>\n  </body>\n</opml>\n')
         return f"subscriptions-{day}.opml", "text/x-opml; charset=utf-8", xml.encode()
     sh = {}
@@ -44,8 +44,8 @@ def ytlib_export(fmt, d=None):
         with sh_lock:
             sh = jload(_shorts_file(), {})
         sh = {k: v for k, v in sh.items() if k != "ev"} if isinstance(sh, dict) else {}   # (ev: only against counting twice)
-    body = {"format": "tubehaus-backup", "version": 1, "exported": int(time.time()), **d, "shorts": sh}
-    return f"tubehaus-backup-{day}.json", "application/json", json.dumps(body, ensure_ascii=False).encode()
+    body = {"format": "enhanceyt-backup", "version": 1, "exported": int(time.time()), **d, "shorts": sh}
+    return f"enhanceyt-backup-{day}.json", "application/json", json.dumps(body, ensure_ascii=False).encode()
 
 
 def _yt_parse_ts(s):
@@ -196,7 +196,7 @@ def _video_list_as(name, items, out):
 
 
 def ytlib_parse_import(text, name=""):
-    """Turn an export file from TubeHaus, Invidious, NewPipe, FreeTube (profiles, playlists,
+    """Turn an export file from EnhanceYT, Invidious, NewPipe, FreeTube (profiles, playlists,
     history), Google Takeout (CSV subscriptions, watch-history.json or .html, playlist CSVs), any
     OPML or a plain list of video links into one shape. [name], the file's name, only names a
     Takeout playlist or a list of links. Pure, so it can be tested."""
@@ -251,8 +251,8 @@ def ytlib_parse_import(text, name=""):
             out["hist"] = [h for h in sorted(out["hist"], key=lambda h: -h["at"])
                            if not (h["id"] in seen or seen.add(h["id"]))][:20000]
             return out
-    if isinstance(data, dict) and data.get("format") == "tubehaus-backup":
-        out["format"] = "tubehaus"
+    if isinstance(data, dict) and data.get("format") == "enhanceyt-backup":
+        out["format"] = "enhanceyt"
         for cid, s in (data.get("subs") or {}).items():
             sub(cid, (s or {}).get("name"), (s or {}).get("thumb"))
         for x in data.get("hist") or []:

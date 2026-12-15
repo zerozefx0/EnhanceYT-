@@ -23,17 +23,17 @@ jobs:
     steps:
       - name: Tap and install
         run: |
-          brew tap biolend83/tubehaus https://github.com/biolend83/tubehaus
+          brew tap biolend83/enhanceyt https://github.com/biolend83/enhanceyt
           # Homebrew asks before it loads casks from a tap that isn't its own
-          brew trust biolend83/tubehaus
-          brew install --cask tubehaus
+          brew trust biolend83/enhanceyt
+          brew install --cask enhanceyt
       - name: The app is there and macOS will open it
         run: |
-          test -d /Applications/TubeHaus.app
-          /usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" /Applications/TubeHaus.app/Contents/Info.plist
-          ! xattr -r /Applications/TubeHaus.app | grep -q com.apple.quarantine
+          test -d /Applications/EnhanceYT.app
+          /usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" /Applications/EnhanceYT.app/Contents/Info.plist
+          ! xattr -r /Applications/EnhanceYT.app | grep -q com.apple.quarantine
           # mpv comes inside the app since 1.5.1, not from Homebrew
-          find /Applications/TubeHaus.app -name 'libmpv*.dylib' | grep .
+          find /Applications/EnhanceYT.app -name 'libmpv*.dylib' | grep .
 
   scoop:
     runs-on: windows-latest
@@ -48,12 +48,12 @@ jobs:
       - name: Add the bucket and install
         shell: pwsh
         run: |
-          scoop bucket add tubehaus https://github.com/biolend83/tubehaus
-          scoop install tubehaus/tubehaus
+          scoop bucket add enhanceyt https://github.com/biolend83/enhanceyt
+          scoop install enhanceyt/enhanceyt
       - name: The app is there
         shell: pwsh
         run: |
-          $exe = Join-Path (scoop prefix tubehaus) "TubeHaus.exe"
+          $exe = Join-Path (scoop prefix enhanceyt) "EnhanceYT.exe"
           if (-not (Test-Path $exe)) { throw "no $exe" }
           Get-Item $exe | Select-Object Name, Length
 
@@ -65,7 +65,7 @@ jobs:
       - name: Validate the manifests
         shell: pwsh
         run: |
-          $dir = Get-ChildItem packaging/winget/manifests/b/biolend83/TubeHaus -Directory | Select-Object -First 1
+          $dir = Get-ChildItem packaging/winget/manifests/b/biolend83/EnhanceYT -Directory | Select-Object -First 1
           winget validate --manifest $dir.FullName
 
   chocolatey:
@@ -76,17 +76,17 @@ jobs:
       - name: Pack and install from this folder
         shell: pwsh
         run: |
-          choco pack packaging/chocolatey/tubehaus.nuspec --outputdirectory .
-          choco install tubehaus --source . -y --no-progress
+          choco pack packaging/chocolatey/enhanceyt.nuspec --outputdirectory .
+          choco install enhanceyt --source . -y --no-progress
       - name: The app is there
         shell: pwsh
         run: |
-          $exe = Get-ChildItem "$env:ProgramFiles", "${env:ProgramFiles(x86)}", "$env:LOCALAPPDATA" -Recurse -Filter TubeHaus.exe -ErrorAction SilentlyContinue | Select-Object -First 1
-          if (-not $exe) { throw "TubeHaus.exe not found" }
+          $exe = Get-ChildItem "$env:ProgramFiles", "${env:ProgramFiles(x86)}", "$env:LOCALAPPDATA" -Recurse -Filter EnhanceYT.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $exe) { throw "EnhanceYT.exe not found" }
           $exe | Select-Object FullName, Length
       - name: Uninstall
         shell: pwsh
-        run: choco uninstall tubehaus -y --no-progress
+        run: choco uninstall enhanceyt -y --no-progress
 
   aur:
     runs-on: ubuntu-latest
@@ -105,6 +105,6 @@ jobs:
       - name: What is in it
         run: |
           cd /home/build/pkg
-          pacman -Qip tubehaus-bin-*.pkg.tar.zst | head -12
-          pacman -Qlp tubehaus-bin-*.pkg.tar.zst | grep -v "/opt/tubehaus/lib/\(app\|runtime\)/" | head -30
-          pacman -Qlp tubehaus-bin-*.pkg.tar.zst | grep -q "usr/bin/tubehaus$"
+          pacman -Qip enhanceyt-bin-*.pkg.tar.zst | head -12
+          pacman -Qlp enhanceyt-bin-*.pkg.tar.zst | grep -v "/opt/enhanceyt/lib/\(app\|runtime\)/" | head -30
+          pacman -Qlp enhanceyt-bin-*.pkg.tar.zst | grep -q "usr/bin/enhanceyt$"

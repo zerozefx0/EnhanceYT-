@@ -3,10 +3,10 @@
   "schemaVersion": 1,
   "appName": "bgutil",
   "appType": "bring-your-own",
-  "stack": "tubehaus",
+  "stack": "enhanceyt",
   "port": 4416,
   "image": "brainicism/bgutil-ytdlp-pot-provider",
   "exposeViaProxy": false,
   "restart": "unless-stopped",
-  "sidecarOf": "tubehaus"
+  "sidecarOf": "enhanceyt"
 }

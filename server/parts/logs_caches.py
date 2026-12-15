@@ -1,4 +1,4 @@
-# TubeHaus server, part "logs_caches": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "logs_caches": loaded by enhanceyt_server.py into its one namespace, in order
 # ---------- journal logging ----------
 # Failures here used to be silent, so a dead proxy or an expired live URL
 # looked like "the video just doesn't play". One compact line per event, and

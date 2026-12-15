@@ -1,4 +1,4 @@
-# TubeHaus server, part "live_pull": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "live_pull": loaded by enhanceyt_server.py into its one namespace, in order
 # ---------- live pull-ahead: segments are fetched before the player asks ----------
 # Measured: a 1-second live segment took 1.5 s through a proxy when every fetch
 # opened a new TCP + CONNECT + TLS session, 0.45 s on a kept-alive one. So:

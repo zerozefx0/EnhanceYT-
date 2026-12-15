@@ -1,4 +1,4 @@
-# TubeHaus server, part "replayed_dearrow": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "replayed_dearrow": loaded by enhanceyt_server.py into its one namespace, in order
 # ---------- "Most replayed": the heat line YouTube draws over its progress bar ----------
 # YouTube's watch page carries, for videos with enough views, a hundred points of how much each part of
 # the video is replayed, and where the peak is. Read from its /next answer (through YT_PROXY), kept
@@ -68,7 +68,7 @@ def dearrow_thumb(qs):
         return 400, "text/plain", b"bad request"
     url = DEARROW_THUMB + "?" + urllib.parse.urlencode({"videoID": vid, "time": t})
     try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "TubeHaus"}), timeout=15) as r:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "EnhanceYT"}), timeout=15) as r:
             ctype = r.headers.get("Content-Type") or ""
             body = r.read(2_000_000)
             if r.status != 200 or not ctype.startswith("image/") or not body:

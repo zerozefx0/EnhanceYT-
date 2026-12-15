@@ -1,5 +1,5 @@
 /* The two glass themes ("Glass", "Glass light" in Settings): frosted panels floating over a soft
-   blurred backdrop. From Vildor Pierre's fork (micronlogivdev/tubehaus, "Spatial"). Everything is
+   blurred backdrop. From Vildor Pierre's fork (micronlogivdev/enhanceyt, "Spatial"). Everything is
    scoped to html.spatial:not(.tv), so TVs and the other themes keep the stock look. */
 html.spatial:not(.tv) {
   --bg: transparent; --bg2: rgba(34, 36, 46, .52); --pop: rgba(30, 32, 42, .86);

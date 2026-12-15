@@ -1,4 +1,4 @@
-# TubeHaus server, part "saved": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "saved": loaded by enhanceyt_server.py into its one namespace, in order
 # ---------- videos kept on the server (#126): one file each in STATE/saved, listed in index.json ----------
 saved_lock = threading.Lock()
 

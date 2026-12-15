@@ -1,4 +1,4 @@
-# TubeHaus server, part "video_cache": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "video_cache": loaded by enhanceyt_server.py into its one namespace, in order
 # ---------- /api/v1/videos cache ----------
 # Invidious re-fetches any videos row older than ten minutes, and that refetch is
 # a YouTube round trip: measured 0.9-2.1 s on a click, 0.003 s warm.

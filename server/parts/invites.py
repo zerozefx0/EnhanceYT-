@@ -1,4 +1,4 @@
-# TubeHaus server, part "invites": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "invites": loaded by enhanceyt_server.py into its one namespace, in order
 # ---------- invites: new accounts only with a code from the server's owner (HT_INVITE_ONLY, #265) ----------
 # The owner makes an invite on the settings page: 16 characters from the app codes' alphabet (80 bits), shown as
 # a code, a link (/signup#invite=...) and a QR code. Kept in STATE/invites.json (written atomically, readable by the

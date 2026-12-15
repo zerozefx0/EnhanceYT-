@@ -1,4 +1,4 @@
-# TubeHaus server, part "engine_video": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "engine_video": loaded by enhanceyt_server.py into its one namespace, in order
 # ---- a video: streams, details, related videos ----
 # YouTube's "Sign in to confirm you're not a bot" for every client, even after a new address (#184): a burst of
 # lookups right then (pre-loading, the app trying again) is what keeps the address flagged. So for a while after:

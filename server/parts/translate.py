@@ -1,4 +1,4 @@
-# TubeHaus server, part "translate": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "translate": loaded by enhanceyt_server.py into its one namespace, in order
 # ---------- machine-translated subtitles ----------
 SUBS = f"{STATE}/subs"
 SUB_MAX = 1200                        # cues; longer videos get truncated, not dropped

@@ -1,4 +1,4 @@
-# TubeHaus server, part "live_captions": loaded by tubehaus_server.py into its one namespace, in order
+# EnhanceYT server, part "live_captions": loaded by enhanceyt_server.py into its one namespace, in order
 # ---------- live captions: YouTube gives none for live streams, so transcribe them ----------
 # whisper.cpp + a small ggml model (base-q5_1 keeps up with real time on 2 ARM cores).
 # Audio of the lightest variant is cut into ~10 s chunks (two segments); the text is
@@ -108,7 +108,7 @@ class LiveCaptioner:
 
     def transcribe(self, sqs, blobs, durs):
         t0 = time.time()
-        d = f"/var/tmp/tubehaus-cc-{self.vid}-{self.engine}"
+        d = f"/var/tmp/enhanceyt-cc-{self.vid}-{self.engine}"
         os.makedirs(d, exist_ok=True)
         wav = f"{d}/chunk.wav"
         r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "mpegts", "-i", "pipe:0", "-vn",

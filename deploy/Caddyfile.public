@@ -1,6 +1,6 @@
-# A public TubeHaus instance behind Anubis (proof-of-work bot check) and a sign-up wall.
-#   visitor -> :443 (this file, first block) -> anubis:8923 -> :8080 (second block) -> TubeHaus
-# Used with deploy/docker-compose.public.yml; the address comes from TUBEHAUS_SITE in .env.
+# A public EnhanceYT instance behind Anubis (proof-of-work bot check) and a sign-up wall.
+#   visitor -> :443 (this file, first block) -> anubis:8923 -> :8080 (second block) -> EnhanceYT
+# Used with deploy/docker-compose.public.yml; the address comes from ENHANCEYT_SITE in .env.
 {
 	admin off
 	servers :8080 {
@@ -9,7 +9,7 @@
 	}
 }
 
-{$TUBEHAUS_SITE} {
+{$ENHANCEYT_SITE} {
 	# a match replaces Caddy's own list (2.11), so it is repeated here, plus the HLS and DASH playlists (a live window is ~250 KB)
 	encode zstd gzip {
 		match {
@@ -92,7 +92,7 @@
 
 	# sign-up / sign-in pages and their API stay open; everything else needs an account
 	@member not path /signup /login /y/* /api/p/auth/* /api/p/health /robots.txt
-	forward_auth @member tubehaus:3010 {
+	forward_auth @member enhanceyt:3010 {
 		uri /api/p/auth/check
 		@unauth status 401
 		handle_response @unauth {
@@ -135,9 +135,9 @@
 		file_server
 	}
 
-	# everything else: the TubeHaus server (its API, YouTube's answers, the video streams, captions and pictures)
+	# everything else: the EnhanceYT server (its API, YouTube's answers, the video streams, captions and pictures)
 	handle {
-		reverse_proxy tubehaus:3010 {
+		reverse_proxy enhanceyt:3010 {
 			flush_interval -1
 		}
 	}
