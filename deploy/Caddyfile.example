@@ -1,0 +1,102 @@
+# TubeHaus behind Caddy. Replace tube.example.com and the paths/ports.
+#   web app     /srv/tubehaus/web   (the "web" folder of this repo)
+#   TubeHaus    127.0.0.1:3010      (server/tubehaus_server.py: the app's API and its own YouTube engine)
+#
+# TubeHaus has no accounts. Put your own login in front of everything
+# (forward_auth to Authelia/Authentik/..., or basic_auth) before exposing it.
+
+tube.example.com {
+	# a match replaces Caddy's own list (2.11), so it is repeated here, plus the HLS and DASH playlists (a live window is ~250 KB)
+	encode zstd gzip {
+		match {
+			header Content-Type application/atom+xml*
+			header Content-Type application/eot*
+			header Content-Type application/font*
+			header Content-Type application/geo+json*
+			header Content-Type application/graphql+json*
+			header Content-Type application/graphql-response+json*
+			header Content-Type application/javascript*
+			header Content-Type application/json*
+			header Content-Type application/ld+json*
+			header Content-Type application/manifest+json*
+			header Content-Type application/opentype*
+			header Content-Type application/otf*
+			header Content-Type application/rss+xml*
+			header Content-Type application/truetype*
+			header Content-Type application/ttf*
+			header Content-Type application/vnd.api+json*
+			header Content-Type application/vnd.ms-fontobject*
+			header Content-Type application/wasm*
+			header Content-Type application/x-httpd-cgi*
+			header Content-Type application/x-javascript*
+			header Content-Type application/x-opentype*
+			header Content-Type application/x-otf*
+			header Content-Type application/x-perl*
+			header Content-Type application/x-protobuf*
+			header Content-Type application/x-ttf*
+			header Content-Type application/xhtml+xml*
+			header Content-Type application/xml*
+			header Content-Type font/ttf*
+			header Content-Type font/otf*
+			header Content-Type image/svg+xml*
+			header Content-Type image/vnd.microsoft.icon*
+			header Content-Type image/x-icon*
+			header Content-Type multipart/bag*
+			header Content-Type multipart/mixed*
+			header Content-Type text/*
+			header Content-Type application/vnd.apple.mpegurl*
+			header Content-Type application/dash+xml*
+		}
+	}
+
+	# privacy and hardening: no referrer to other sites, no FLoC/Topics, no MIME sniffing,
+	# no framing by other sites, and keep search engines out of a private instance
+	header {
+		Referrer-Policy same-origin
+		X-Content-Type-Options nosniff
+		X-Frame-Options SAMEORIGIN
+		Permissions-Policy "interest-cohort=(), browsing-topics=()"
+		-Server
+	}
+	handle /robots.txt {
+		respond <<TXT
+			User-agent: *
+			Disallow: /
+			TXT 200
+	}
+
+	# --- your login goes here, e.g.
+	# basic_auth {
+	# 	me $2a$14$...   # caddy hash-password
+	# }
+
+	# the app's own files
+	handle /y/* {
+		root * /srv/tubehaus/web
+		header Cache-Control "no-cache"
+		file_server
+	}
+
+	# page navigations open the app; everything else (API, thumbnails, streams) goes to the TubeHaus server below
+	@page {
+		method GET HEAD
+		path / /watch /results /shorts /shorts/* /channel/* /c/* /user/* /@* /playlist /feed/* /settings /hashtag/*
+		header Accept *text/html*
+		not path /feed/channel/* /feed/playlist/* /feed/private* /feed/webhook/*
+		not query classic=*
+	}
+	handle @page {
+		root * /srv/tubehaus/web
+		header Cache-Control "no-cache"
+		rewrite * /index.html
+		file_server
+	}
+
+	# everything else: the TubeHaus server (its API, YouTube's answers in Invidious' shapes,
+	# the video streams, captions and pictures). flush_interval -1: streams pass as they come
+	handle {
+		reverse_proxy 127.0.0.1:3010 {
+			flush_interval -1
+		}
+	}
+}

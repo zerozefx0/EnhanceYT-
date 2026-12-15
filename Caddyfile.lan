@@ -1,0 +1,63 @@
+# LAN web setup for this checkout: plain HTTP on port 8080, no sign-in.
+# Start Caddy with: ./.tools/caddy run --config Caddyfile.lan
+# The TubeHaus server listens on 127.0.0.1:3010.
+
+:8080 {
+	encode zstd gzip
+
+	header {
+		Referrer-Policy same-origin
+		X-Content-Type-Options nosniff
+		X-Frame-Options SAMEORIGIN
+		-Server
+	}
+	handle /robots.txt {
+		respond "User-agent: *\nDisallow: /\n" 200
+	}
+
+	# long-lived files: fonts, icons, libraries (change rarely) stay in the browser cache
+	handle /y/font/* {
+		root * ./web
+		header Cache-Control "public, max-age=2592000, immutable"
+		file_server
+	}
+	handle /y/lib/* {
+		root * ./web
+		header Cache-Control "public, max-age=2592000, immutable"
+		file_server
+	}
+	handle /y/icon* {
+		root * ./web
+		header Cache-Control "public, max-age=604800"
+		file_server
+	}
+
+	# the web app files
+	handle /y/* {
+		root * ./web
+		header Cache-Control "no-cache"
+		file_server
+	}
+
+	# page routes open index.html
+	@page {
+		method GET HEAD
+		path / /watch /results /shorts /shorts/* /channel/* /c/* /user/* /@* /playlist /feed/* /settings /hashtag/* /signup /login /activate
+		header Accept *text/html*
+		not path /feed/channel/* /feed/playlist/* /feed/private* /feed/webhook/*
+		not query classic=*
+	}
+	handle @page {
+		root * ./web
+		header Cache-Control "no-cache"
+		rewrite * /index.html
+		file_server
+	}
+
+	# API, thumbnails, video streams: to the TubeHaus server
+	handle {
+		reverse_proxy 127.0.0.1:3010 {
+			flush_interval -1
+		}
+	}
+}
