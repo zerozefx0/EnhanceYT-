@@ -75,6 +75,18 @@ function saveVol() {
     local.set("music.muted", MP.muted);
   }, 180);
 }
+// remember what is playing so a page refresh does not stop it
+function saveMusicState() {
+  const s = cur();
+  if (!s) return;
+  local.set("music.queue", MP.queue);
+  local.set("music.i", MP.i);
+  local.set("music.at", audio.currentTime);
+  local.set("music.paused", audio.paused);
+  local.set("music.repeat", MP.repeat);
+  local.set("music.shuffle", MP.shuffle);
+  local.set("music.from", MP.from || "");
+}
 function applyVol() {
   const v = MP.muted ? 0 : MP.vol;
   snd.user(v);
@@ -296,6 +308,7 @@ async function start(i, { at = 0 } = {}) {
   }
   // near the end of the list: carry on with songs like the last one (as music apps do)
   if (MP.repeat === "off" && MP.i >= MP.queue.length - 2) extend();
+  saveMusicState();
 }
 async function extend() {
   const s = MP.queue[MP.queue.length - 1];
@@ -1373,3 +1386,23 @@ export async function musicArtist(page, m, alive) {
   });
   marked(page);
 }
+// ---------------------------------------------------------------- music state survives a page refresh
+// remember where we were whenever the playing song changes (also on pagehide so a refresh keeps it)
+addEventListener("pagehide", saveMusicState);
+addEventListener("beforeunload", saveMusicState);
+// restore after a reload: if this browser was playing a song, pick it up again at the same spot
+(function () {
+  const q = local.get("music.queue", []);
+  const i = +local.get("music.i", -1);
+  if (q.length && i >= 0 && i < q.length) {
+    MP.queue = q;
+    MP.i = i;
+    MP.repeat = local.get("music.repeat", "off");
+    MP.shuffle = local.get("music.shuffle", false) === true;
+    MP.from = local.get("music.from", "");
+    const at = +local.get("music.at", 0) || 0;
+    const paused = local.get("music.paused", true) === "true";
+    start(i, { at });
+    if (paused) audio.pause();
+  }
+})();
