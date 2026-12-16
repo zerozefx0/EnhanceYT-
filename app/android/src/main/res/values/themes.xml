@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- EnhanceYT: edge-to-edge on every supported Android version. The bars are transparent;
+         Compose draws its own frosted top bar and floating nav over them.
+         A notch or a water-drop cutout is part of the window: the app draws behind it and Compose's
+         safe-drawing insets keep the bars, buttons and pages out of it. -->
+    <style name="Theme.EnhanceYT.Base" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FFFFFF</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <!-- Android 9+: the window runs into the cutout along the screen's short edges, which is
+             where a water-drop notch sits: at the top in portrait, at the sides in landscape. -->
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="android:windowSplashScreenBackground">@color/ic_launcher_bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_fg</item>
+    </style>
+
+    <style name="Theme.EnhanceYT" parent="Theme.EnhanceYT.Base" />
+</resources>

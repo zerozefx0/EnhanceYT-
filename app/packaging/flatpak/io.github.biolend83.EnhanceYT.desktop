@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=EnhanceYT
+GenericName=YouTube client
+Comment=Private YouTube client: no Google account, no ads, no tracking
+Exec=enhanceyt %u
+Icon=io.github.biolend83.EnhanceYT
+Terminal=false
+Categories=AudioVideo;Video;Player;
+Keywords=youtube;video;player;subscriptions;
+MimeType=x-scheme-handler/enhanceyt;
