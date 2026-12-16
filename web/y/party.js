@@ -3,7 +3,7 @@
 // video moves everyone, and there is a short chat beside it. The server keeps rooms in memory only.
 import { $, esc, icon, api, local, toast, el } from "./util.js";
 import { player, navigate, popup, mi } from "./core.js";
-import { watchState as W } from "./watch.js";
+import { watchState as W } from "./watch-state.js";
 import { $t } from "./i18n.js";
 
 const P = { code: "", me: "", seq: 0, state: null, members: [], chat: [], box: null, polling: false, applying: 0, skew: 0, bound: false, reactAt: 0 };

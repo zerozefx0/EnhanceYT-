@@ -281,7 +281,7 @@ export function metaLine(v) {
 const fmtViewsLive = (n) => $t("{0}명 시청 중", fmtShort(+n));
 
 export function avatar(src, cls = "") {
-  return src ? `<img class="av ${cls}" loading="lazy" src="${esc(src)}" alt="">` : `<span class="av ph ${cls}">${icon("account")}</span>`;
+  return src ? `<img class="av ${cls}" loading="lazy" decoding="async" src="${esc(src)}" alt="">` : `<span class="av ph ${cls}">${icon("account")}</span>`;
 }
 export function chAvatar(v) {
   const s = v.authorThumb || state.lib.subs[v.authorId]?.thumb || knownAvatar(v.authorId);
@@ -295,9 +295,9 @@ export function card(v, kind = "grid", extra = "") {
   const href = v.short ? `/shorts/${v.id}` : `/watch?v=${v.id}${extra}`;
   const by = v.authorId ? `<a href="/channel/${esc(v.authorId)}" data-nav class="by" dir="auto">${esc(v.author)}${v.verified ? icon("verified", "vf") : ""}</a>` : `<span class="by" dir="auto">${esc(v.author)}</span>`;
   const more = `<button class="dots" data-menu="${esc(v.id)}" aria-label="${$t("작업 메뉴")}">${icon("more")}</button>`;
-  const th = `<a href="${href}" data-nav class="th"><img loading="lazy" src="${thumb(v.id)}" alt="">${badge(v)}</a>`;
+  const th = `<a href="${href}" data-nav class="th"><img loading="lazy" decoding="async" fetchpriority="low" src="${thumb(v.id)}" alt="">${badge(v)}</a>`;
   if (kind === "short") {
-    return `<div class="card short" data-vid="${esc(v.id)}"><a href="/shorts/${esc(v.id)}" data-nav class="th"><img loading="lazy" src="${thumb(v.id, "oar2")}" onerror="this.onerror=null;this.classList.add('lb');this.src='${thumb(v.id)}'" onload="if(this.naturalWidth<=120&&!this.classList.contains('lb')){this.classList.add('lb');this.src='${thumb(v.id)}'}" alt=""></a>
+    return `<div class="card short" data-vid="${esc(v.id)}"><a href="/shorts/${esc(v.id)}" data-nav class="th"><img loading="lazy" decoding="async" fetchpriority="low" src="${thumb(v.id, "oar2")}" onerror="this.onerror=null;this.classList.add('lb');this.src='${thumb(v.id)}'" onload="if(this.naturalWidth<=120&&!this.classList.contains('lb')){this.classList.add('lb');this.src='${thumb(v.id)}'}" alt=""></a>
       <div class="meta"><a href="/shorts/${esc(v.id)}" data-nav class="t" dir="auto">${esc(v.title)}</a><div class="s">${v.views != null ? fmtViews(v.views) : ""}</div></div>${more}</div>`;
   }
   if (kind === "grid") {
@@ -329,14 +329,16 @@ export function playlistCard(p) {
   const first = p.videos?.[0]?.videoId || p.first;
   const img = p.playlistThumbnail ? p.playlistThumbnail.replace(/^https?:\/\/[^/]+(?=\/vi\/)/, "") : first ? thumb(first) : "";
   const href = `/playlist?list=${esc(p.playlistId || p.id)}`;
-  return `<div class="card grid pl"><a href="${href}" data-nav class="th stack">${img ? `<img loading="lazy" src="${esc(img)}" alt="">` : ""}<span class="dur">${$t("{0}동영상 {1}개", icon("playlists"), p.videoCount ?? p.count ?? 0)}</span></a>
+  return `<div class="card grid pl"><a href="${href}" data-nav class="th stack">${img ? `<img loading="lazy" decoding="async" fetchpriority="low" src="${esc(img)}" alt="">` : ""}<span class="dur">${$t("{0}동영상 {1}개", icon("playlists"), p.videoCount ?? p.count ?? 0)}</span></a>
     <div class="meta"><div class="tx"><a href="${href}" data-nav class="t" dir="auto">${esc(p.title)}</a><span class="by" dir="auto">${esc(p.author || "")}</span><a href="${href}" data-nav class="s">${$t("전체 재생목록 보기")}</a></div></div></div>`;
 }
 
-// keep video objects where the card menu can find them
+// keep video objects where the card menu can find them (bounded for long scrolling sessions)
 export const known = new Map();
+const KNOWN_MAX = 1000;
 export function remember(list) {
   for (const v of list) if (v && v.id) known.set(v.id, v);
+  if (known.size > KNOWN_MAX) { let n = known.size - KNOWN_MAX; for (const k of known.keys()) { if (n-- <= 0) break; known.delete(k); } }
   return list;
 }
 export const norm = (list) => remember((list || []).filter((x) => x && (x.type === undefined || x.type === "video" || x.type === "shortVideo" || x.videoId)).map(normVideo));

@@ -2,7 +2,8 @@
 
 EnhanceYT is a personal YouTube web app for your LAN. It runs on your own server and opens in any browser on your network.
 
-- URL: **http://192.168.1.71:8080**
+- URL on this computer: **http://127.0.0.1:8080**
+- URL on other LAN devices: `http://<this-computer-LAN-IP>:8080`
 - Region: **India (IN)**
 - Theme color: **red `#FF0033`**
 - No sign-in and no accounts. It is for personal use only.
@@ -53,7 +54,7 @@ To stop everything, run:
 ## Check that it is running
 
 ```bash
-curl http://192.168.1.71:8080/api/p/health
+curl http://127.0.0.1:8080/api/p/health
 ```
 
 A good answer has `"ok": true` and `"name": "EnhanceYT"`.
@@ -66,7 +67,7 @@ The watchdog starts the server with these values:
 HT_BIND=127.0.0.1
 HT_PORT=3010
 HT_STATE=./state
-HT_PUBLIC_URL=http://192.168.1.71:8080
+HT_PUBLIC_URL=http://<LAN-IP>:8080
 HT_DOWNLOAD_DIR=./state/dl
 HT_YT_PROXY=""
 HT_WARP_ROTATE=0

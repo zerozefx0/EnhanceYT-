@@ -3,13 +3,41 @@ import { $, $$, esc, icon, api, lib, settings, local, toast, thumb, normVideo, a
 import { dialog } from "./core.js";
 import { player, routes, state, loadLib, navigate, render, renderGuideSubs, popup, mi, keysDialog, initCardHover, markRestore, saveScroll, known, videoMenu, pageCleanup } from "./core.js";
 import * as P from "./pages.js";
-import * as MU from "./music.js";
-import { watch, shorts, initMini, dockMini, stopPlayer } from "./watch.js";
 import { initTV } from "./tv.js";
-import { initDeArrow } from "./dearrow.js";
 import { initAvatars } from "./avatars.js";
-import { startReceiver, deviceName } from "./cast.js";
 import { $t, LANG, LANGS, LOCALE, REGION, FIRST_VISIT, translateDom, langLabel } from "./i18n.js";
+
+// Large route modules load on first use, so Home starts without parsing the music and watch code.
+let musicMod, watchMod, dearrowMod, castMod;
+const loadMusic = () => musicMod || (musicMod = import("./music.js").catch((e) => { musicMod = null; throw e; }));
+const loadWatch = () => watchMod || (watchMod = import("./watch.js").catch((e) => { watchMod = null; throw e; }));
+const loadDeArrow = () => dearrowMod || (dearrowMod = import("./dearrow.js").catch((e) => { dearrowMod = null; throw e; }));
+const loadCast = () => castMod || (castMod = import("./cast.js").catch((e) => { castMod = null; throw e; }));
+let miniReady = false;
+const ensureMini = (mod) => { if (!miniReady) { miniReady = true; mod.initMini(); } };
+const loadingPage = (page) => { if (!page.firstElementChild) page.innerHTML = `<div class="loading"><div class="spinner"></div></div>`; };
+const watchRoute = async (page, m, alive) => {
+  if (!watchMod) loadingPage(page);
+  const mod = await loadWatch();
+  if (!alive()) return;
+  ensureMini(mod);
+  pageCleanup.push(() => mod.dockMini());
+  return mod.watch(page, m, alive);
+};
+const shortsRoute = async (page, m, alive) => {
+  if (settings.calm || settings.hideShorts) return navigate(`/watch?v=${m[1]}`, { replace: true });
+  if (!watchMod) loadingPage(page);
+  const mod = await loadWatch();
+  if (!alive()) return;
+  ensureMini(mod);
+  return mod.shorts(page, m, alive);
+};
+const musicRoute = (name) => async (page, m, alive) => {
+  if (!musicMod) loadingPage(page);
+  const mod = await loadMusic();
+  if (!alive()) return;
+  return mod[name](page, m, alive);
+};
 
 // static text of index.html in the interface language
 translateDom(document.body);
@@ -52,8 +80,8 @@ modeReady.then(() => {
 // ---------------------------------------------------------------- routes (same URLs as YouTube)
 routes.push(
   [/^\/$/, P.home, { name: "home" }],
-  [/^\/watch$/, watch, { name: "watch" }],
-  [/^\/shorts\/([\w-]{11})$/, (page, m, alive) => (settings.calm || settings.hideShorts ? navigate(`/watch?v=${m[1]}`, { replace: true }) : shorts(page, m, alive)), { name: "shorts" }],
+  [/^\/watch$/, watchRoute, { name: "watch" }],
+  [/^\/shorts\/([\w-]{11})$/, shortsRoute, { name: "shorts" }],
   [/^\/shorts\/?$/, async (page) => {
     if (settings.calm || settings.hideShorts) return navigate("/", { replace: true });
     // Shorts tab: recommendations learned on this server -> Shorts from the subscription feed -> popular Shorts
@@ -87,16 +115,26 @@ routes.push(
   [/^\/feed\/saved$/, P.saved, { name: "saved" }],
   [/^\/feed\/channels$/, P.channelsMgr, { name: "channels" }],
   [/^\/feed\/trending$/, P.trending, { name: "trending" }],
-  [/^\/feed\/music\/?$/, MU.musicHome, { name: "music" }],
-  [/^\/feed\/music\/search$/, MU.musicSearch, { name: "music" }],
-  [/^\/feed\/music\/liked$/, MU.musicLiked, { name: "music" }],
-  [/^\/feed\/music\/album\/([\w-]{8,80})$/, MU.musicAlbum, { name: "music" }],
-  [/^\/feed\/music\/artist\/(UC[\w-]{22})$/, MU.musicArtist, { name: "music" }],
+  [/^\/feed\/music\/?$/, musicRoute("musicHome"), { name: "music" }],
+  [/^\/feed\/music\/search$/, musicRoute("musicSearch"), { name: "music" }],
+  [/^\/feed\/music\/liked$/, musicRoute("musicLiked"), { name: "music" }],
+  [/^\/feed\/music\/album\/([\w-]{8,80})$/, musicRoute("musicAlbum"), { name: "music" }],
+  [/^\/feed\/music\/artist\/(UC[\w-]{22})$/, musicRoute("musicArtist"), { name: "music" }],
   [/^\/hashtag\/([^/]+)$/, P.hashtag, { name: "search" }],
   [/^\/settings$/, P.settingsPage, { name: "settings" }],
 );
 
 // ---------------------------------------------------------------- theme
+function ensureSpatialCss() {
+  if (document.getElementById("spatialcss")) return;
+  const href = window.__spatialCss;
+  if (!href) return;
+  const l = document.createElement("link");
+  l.id = "spatialcss";
+  l.rel = "stylesheet";
+  l.href = href;
+  document.head.appendChild(l);
+}
 function applyTheme() {
   // following the system: the light or dark theme picked for it (#78)
   const th = settings.theme === "system"
@@ -104,6 +142,7 @@ function applyTheme() {
     : settings.theme;
   const glass = th === "spatial" || th === "spatial-light";   // spatial.css on the dark or light colours
   const t = glass ? (th === "spatial" ? "dark" : "light") : th;
+  if (glass) ensureSpatialCss();
   document.documentElement.classList.toggle("spatial", glass);
   document.documentElement.classList.toggle("spatial-light", th === "spatial-light");
   document.documentElement.dataset.theme = t;
@@ -153,16 +192,6 @@ document.addEventListener("click", (e) => {
 addEventListener("popstate", () => { markRestore(); render(); });
 history.scrollRestoration = "manual";
 addEventListener("beforeunload", saveScroll);
-
-// leaving the watch page moves the player into the mini player (before the page is cleared)
-routes.forEach((r) => {
-  if (r[2]?.name !== "watch") return;
-  const fn = r[1];
-  r[1] = async (page, m, alive) => {
-    pageCleanup.push(() => dockMini());
-    return fn(page, m, alive);
-  };
-});
 
 // ---------------------------------------------------------------- header: search
 const q = $("#q"), sugg = $("#sugg"), form = $("#sform");
@@ -363,10 +392,14 @@ function step(name, fn) {
   window.__step = name;
   try { fn(); } catch (e) { console.error(name, e); window.__beacon?.({ ev: "initfail", step: name, msg: e && (e.stack || e.message || e) }); }
 }
-step("mini", initMini);
+// optional background features load after the first page is on screen
+const idle = (fn, timeout = 3000) => {
+  const run = () => { try { fn(); } catch (e) { console.error("idle", e); } };
+  (window.requestIdleCallback || ((f) => setTimeout(f, 250)))(run, { timeout });
+};
 step("hover", initCardHover);
 step("tv", initTV);
-step("dearrow", initDeArrow);
+step("dearrow", () => idle(() => loadDeArrow().then((m) => m.initDeArrow()).catch(() => { })));
 step("avatars", initAvatars);
 // pictures fade in once loaded (app.css: Motion): mark each picture when it is there, or when it failed
 step("imgfx", () => {
@@ -376,8 +409,12 @@ step("imgfx", () => {
   document.querySelectorAll("img").forEach((i) => { if (i.complete) i.classList.add("ld"); });
   document.documentElement.classList.add("imgfx");
 });
-step("cast", () => modeReady.then((pub) => { if (!pub) startReceiver(); }));   // no send-to-TV on public instances
-addEventListener("settings", (e) => { if (e.detail === "castReceive") startReceiver(); });
+const startCastReceiver = () => { loadCast().then((m) => m.startReceiver()).catch(() => { }); };
+const maybeCast = () => modeReady.then((pub) => {   // no send-to-TV on public instances
+  if (!pub && (document.documentElement.classList.contains("tv") || settings.castReceive)) startCastReceiver();
+});
+step("cast", maybeCast);
+addEventListener("settings", (e) => { if (e.detail === "castReceive" || e.detail === "tv") maybeCast(); });
 loadLib().then(() => bell());
 if (!history.state) history.replaceState({ k: "first" }, "");
 // a server's own add-on, if it has one (web/y/local.js is not part of EnhanceYT and updates leave it alone)

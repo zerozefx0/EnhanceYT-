@@ -5,7 +5,7 @@ import { $, $$, esc, icon, api, lib, local, toast, thumb, fmtTime, el, IPHONE, s
 import { player, navigate, popup, mi, videoInfoFast, state } from "./core.js";
 import { sound } from "./sound.js";
 import { loadShaka } from "./player.js";
-import { $t, LANG, REGION } from "./i18n.js";
+import { $t, LANG, REGION, LOCALE } from "./i18n.js";
 import { topicShelves } from "./pages.js";
 
 // ---------------------------------------------------------------- server
@@ -56,13 +56,66 @@ function toggleLike(s) {
 const audio = new Audio();
 audio.preload = "auto";
 const MP = { queue: [], i: -1, orig: null, shuffle: false, repeat: local.get("music.repeat", "off"), sp: null, from: "",
-  radioFor: "", lyrics: null, lyricsFor: "", tab: local.get("music.tab", "queue"), open: false,
+  radioFor: "", lyrics: null, lyricsFor: "", tab: local.get("music.tab", "lyrics"), open: false,
+  lyTools: false,
   lyRoman: local.get("music.lyroman", false) === true, lyTr: local.get("music.lytr", false) === true,
-  lyRomanMap: null, lyTrMap: null, lyRomanAsk: "", lyTrAsk: "" };
+  lyRomanMap: null, lyTrMap: null, lyRomanAsk: "", lyTrAsk: "",
+  ambient: local.get("music.ambient", true) !== false,
+  vol: Math.max(0, Math.min(1, +(local.get("music.vol", 1)))), muted: local.get("music.muted", false) === true, volBeforeMute: 1 };
 const cur = () => MP.queue[MP.i];
 let seq = 0;
 // the sound: this song's loudness, the effects, and a level for fading (between songs, the sleep timer)
 const snd = sound(audio, "music");
+let volSaveT = 0;
+function saveVol() {
+  clearTimeout(volSaveT);
+  volSaveT = setTimeout(() => {
+    volSaveT = 0;
+    local.set("music.vol", MP.vol);
+    local.set("music.muted", MP.muted);
+  }, 180);
+}
+function applyVol() {
+  const v = MP.muted ? 0 : MP.vol;
+  snd.user(v);
+  saveVol();
+  paintVol();
+}
+addEventListener("pagehide", () => {
+  if (!volSaveT) return;
+  clearTimeout(volSaveT); volSaveT = 0;
+  local.set("music.vol", MP.vol);
+  local.set("music.muted", MP.muted);
+});
+snd.user(MP.muted ? 0 : MP.vol);
+function setVol(v) {
+  MP.vol = Math.max(0, Math.min(1, v));
+  if (MP.vol > 0) { MP.volBeforeMute = MP.vol; MP.muted = false; }
+  else MP.muted = true;
+  applyVol();
+}
+function toggleMute() {
+  if (MP.muted || MP.vol === 0) { MP.muted = false; MP.vol = MP.volBeforeMute > 0 ? MP.volBeforeMute : 1; }
+  else { MP.volBeforeMute = MP.vol || 1; MP.muted = true; }
+  applyVol();
+}
+function volIcon() {
+  const v = MP.muted ? 0 : MP.vol;
+  return icon(v === 0 ? "mute" : v < 0.5 ? "vollow" : "vol");
+}
+function paintVol() {
+  const bar = $("#mbar"), f = $("#mfull");
+  const v = MP.muted ? 0 : MP.vol;
+  if (bar) {
+    const b = $(".mb-volbtn", bar); if (b) b.innerHTML = volIcon();
+    const r = $(".mb-vol input", bar); if (r) { r.value = Math.round(v * 100); r.style.setProperty("--p", (v * 100) + "%"); }
+  }
+  if (f) {
+    const b = $(".mf-volbtn", f); if (b) b.innerHTML = volIcon();
+    const r = $(".mf-vol input", f); if (r) { r.value = Math.round(v * 100); r.style.setProperty("--p", (v * 100) + "%"); }
+    const lab = $(".mf-volval", f); if (lab) lab.textContent = Math.round(v * 100) + "%";
+  }
+}
 const FX = { speed: +local.get("music.speed", 1) || 1, pitch: local.get("music.pitch", true) !== false, fade: +local.get("music.fade", 0) || 0,
   sleepAt: 0, sleepEnd: false, inFrom: 0, inNext: false };
 function rate() {
@@ -86,6 +139,10 @@ function fadeTick() {
   }
   snd.fade(v);
 }
+const wide3Mq = matchMedia("(min-width: 1100px) and (orientation: landscape)");
+const wide3 = () => wide3Mq.matches;
+// the lyrics panel is on screen: the lyrics tab, or the cover art opened the third column
+const lyShown = () => { const f = $("#mfull"); return !!f && (wide3() ? f.classList.contains("lyr3") : MP.tab === "lyrics"); };
 let ticker = 0;
 audio.addEventListener("playing", () => {
   if (FX.inNext) { FX.inNext = false; FX.inFrom = Date.now(); }
@@ -199,7 +256,7 @@ async function start(i, { at = 0 } = {}) {
   FX.inFrom = 0;
   FX.inNext = !!FX.fade && !at;
   snd.fade(FX.inNext ? 0 : 1);
-  if (player.video && !player.video.paused) player.video.pause();
+  if (player.info && !player.video.paused) player.video.pause();
   show();
   paint();
   session();
@@ -215,7 +272,7 @@ async function start(i, { at = 0 } = {}) {
   // the next one, while this one plays
   setTimeout(() => songOf(MP.queue[MP.i + 1]), 3000);
   if (!incognito.on) store.push("recent", slim(s), 80);
-  if (MP.tab === "lyrics" && MP.open) loadLyrics();
+  if (MP.open && lyShown()) loadLyrics();
   prefetchLyrics(s);
   // how loud YouTube says it is (the server has it from the same answer as the streams)
   if (settings.soundNorm !== false) {
@@ -262,7 +319,7 @@ function prev() {
   if (audio.currentTime > 3 || MP.i <= 0) { audio.currentTime = 0; return; }
   start(MP.i - 1);
 }
-const toggle = () => { if (!cur()) return; if (audio.paused) { if (player.video && !player.video.paused) player.video.pause(); audio.play().catch(() => { }); } else audio.pause(); };
+const toggle = () => { if (!cur()) return; if (audio.paused) { if (player.info && !player.video.paused) player.video.pause(); audio.play().catch(() => { }); } else audio.pause(); };
 function shuffleArr(a) { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
 function setShuffle(on) {
   const c = cur();
@@ -338,7 +395,7 @@ function stop() {
 }
 
 // a video starting stops the music, and the other way round (start() pauses the video)
-if (player.video) player.video.addEventListener("play", () => { if (!audio.paused) audio.pause(); });
+player.on.videoPlay = () => { if (!audio.paused) audio.pause(); };
 
 // lock screen / headphone buttons
 function session() {
@@ -377,7 +434,12 @@ function build() {
     </div>
     <div class="mb-end">
       <span class="mb-time"></span>
+      <div class="mb-vol">
+        <button class="ib mb-volbtn" data-mb="mute" aria-label="${$t("음소거")}">${icon("vol")}</button>
+        <div class="mb-volbar"><input type="range" min="0" max="100" value="100" step="1" aria-label="${$t("볼륨")}"></div>
+      </div>
       <button class="ib mb-like" data-mb="like" aria-label="${$t("좋아요")}">${icon("heart")}</button>
+      <button class="ib" data-mb="video" aria-label="${$t("동영상으로 보기")}">${icon("movie")}</button>
       <button class="ib" data-mb="lyrics" aria-label="${$t("가사")}">${icon("lyrics")}</button>
       <button class="ib" data-mb="queue" aria-label="${$t("다음 곡 목록")}">${icon("qmusic")}</button>
       <button class="ib" data-mb="close" aria-label="${$t("음악 닫기")}">${icon("close")}</button>
@@ -391,26 +453,36 @@ function build() {
     else if (a === "play") toggle();
     else if (a === "prev") prev();
     else if (a === "next") next();
+    else if (a === "mute") toggleMute();
     else if (a === "like") toggleLike(cur());
+    else if (a === "video") openVideo();
     else if (a === "lyrics" || a === "queue") openFull(a);
     else if (a === "close") stop();
   });
   // tap / drag on the thin line seeks
   const pr = $(".mb-prog", bar);
   pr.addEventListener("click", (e) => { const r = pr.getBoundingClientRect(); if (dur()) audio.currentTime = ((e.clientX - r.left) / r.width) * dur(); });
+  const vr = $(".mb-vol input", bar);
+  vr.addEventListener("input", () => setVol(vr.value / 100));
+  vr.addEventListener("click", (e) => e.stopPropagation());
+  applyVol();
 
   const full = el(`<div id="mfull" hidden role="dialog" aria-label="${$t("재생 중")}">
+    <div class="mf-glow mf-g1"></div><div class="mf-glow mf-g2"></div>
     <div class="mf-bg"></div>
     <div class="mf-top">
       <button class="ib mf-down" data-mf="close" aria-label="${$t("닫기")}">${icon("down")}</button>
-      <div class="mf-from"><small>${$t("재생 중")}</small><b></b></div>
-      <span class="mf-tr"><button class="ib" data-mf="sound" aria-label="${$t("소리")}">${icon("eq")}</button><button class="ib" data-mf="more" aria-label="${$t("작업 메뉴")}">${icon("more")}</button></span>
+      <div class="mf-from">
+        <div class="mf-clk"><span class="mf-hm">00:00</span><span class="mf-sec">00</span></div>
+        <div class="mf-cdate"><span class="mf-day"></span><i class="mf-dot" aria-hidden="true"></i><span class="mf-dt"></span></div>
+      </div>
+      <span class="mf-tr"><button class="ib mf-amb-btn" data-mf="ambient" aria-label="${$t("앰비언트 모드")}" title="${$t("앰비언트 모드")}">${icon("ambient")}</button><button class="ib" data-mf="video" aria-label="${$t("동영상으로 보기")}">${icon("movie")}</button><button class="ib" data-mf="sound" aria-label="${$t("소리")}">${icon("eq")}</button><button class="ib" data-mf="more" aria-label="${$t("작업 메뉴")}">${icon("more")}</button></span>
     </div>
     <div class="mf-body">
       <div class="mf-main">
-        <div class="mf-cover"></div>
+        <div class="mf-cover" title="${$t("가사")}"></div>
         <div class="mf-meta">
-          <div class="mf-tx"><b class="mf-t" dir="auto"></b><a class="mf-a" dir="auto" data-nav></a></div>
+          <div class="mf-tx"><small class="mf-fromline"><em>${$t("재생 중")}</em><b></b></small><b class="mf-t" dir="auto"></b><a class="mf-a" dir="auto" data-nav></a></div>
           <button class="ib mf-like" data-mf="like" aria-label="${$t("좋아요")}">${icon("heart")}</button>
         </div>
         <div class="mf-seek"><input type="range" min="0" max="1000" value="0" step="1" aria-label="${$t("재생 위치")}"><div class="mf-times"><span>0:00</span><span>0:00</span></div></div>
@@ -420,6 +492,11 @@ function build() {
           <button class="mf-play" data-mf="play" aria-label="${$t("재생")}">${icon("play")}</button>
           <button class="ib mf-nx" data-mf="next" aria-label="${$t("다음 곡")}">${icon("next")}</button>
           <button class="ib mf-rp" data-mf="repeat" aria-label="${$t("반복")}">${icon("loop")}</button>
+        </div>
+        <div class="mf-vol">
+          <button class="ib mf-volbtn" data-mf="mute" aria-label="${$t("음소거")}">${icon("vol")}</button>
+          <input type="range" min="0" max="100" value="100" step="1" aria-label="${$t("볼륨")}">
+          <span class="mf-volval">100%</span>
         </div>
       </div>
       <div class="mf-side">
@@ -433,19 +510,33 @@ function build() {
     </div></div>`);
   document.body.append(full);
   full.addEventListener("click", (e) => {
+    const lt = e.target.closest("[data-lytools]");
+    if (lt) { setLyTools(!MP.lyTools); return; }
+    if (MP.lyTools && !e.target.closest(".ly-tools")) setLyTools(false);
     const t = e.target.closest("[data-tab]");
     if (t) return setTab(t.dataset.tab, true);
     const q = e.target.closest(".mf-queue .m-row");
     if (q && !e.target.closest("[data-mmore]")) { const k = +q.dataset.k; if (k === MP.i) toggle(); else start(k); return; }
     const lm = e.target.closest("[data-ly]");
     if (lm) { toggleLyMode(lm.dataset.ly); return; }
+    const lj = e.target.closest("[data-lyjump]");
+    if (lj) { jumpLyric(+lj.dataset.lyjump); return; }
     const ly = e.target.closest(".ly-line[data-ms]");
     if (ly && MP.lyrics?.synced && MP.lySync) { setLyOff(Math.round(audio.currentTime * 1000) - +ly.dataset.ms, true); return; }
-    if (ly && MP.lyrics?.synced) { audio.currentTime = Math.max(0, (+ly.dataset.ms + lyOff()) / 1000 + 0.01); if (audio.paused) toggle(); return; }
+    if (ly && MP.lyrics?.synced) { seekLyric(+ly.dataset.ms); return; }
+    const lrt = e.target.closest("[data-lyretry]");
+    if (lrt && cur()) { loadLyrics({ title: cur().title, artist: cur().artist || "" }); return; }
+    const lfd = e.target.closest("[data-lyfind]");
+    if (lfd) {
+      const fm = lfd.closest(".ly-none")?.querySelector(".ly-find");
+      if (fm) { fm.hidden = !fm.hidden; if (!fm.hidden) $(".ly-ft", fm)?.focus(); }
+      return;
+    }
     const lo = e.target.closest("[data-lyoff]");
     if (lo) { const v = lo.dataset.lyoff; if (v === "sync") { MP.lySync = !MP.lySync; paintLySync(); } else setLyOff(v === "0" ? 0 : lyOff() + +v); return; }
     const al = e.target.closest(".mf-a[href]");
     if (al) { e.preventDefault(); e.stopPropagation(); const h = al.getAttribute("href"); closeFull(() => navigate(h)); return; }
+    if (e.target.closest(".mf-cover")) { toggleLyricsCol(); return; }
     const b = e.target.closest("[data-mf]");
     if (!b) return;
     const a = b.dataset.mf;
@@ -456,12 +547,31 @@ function build() {
     else if (a === "shuffle") setShuffle(!MP.shuffle);
     else if (a === "repeat") setRepeat();
     else if (a === "like") toggleLike(cur());
+    else if (a === "mute") toggleMute();
+    else if (a === "video") openVideo();
     else if (a === "more" && cur()) songMenu(b, cur(), { playing: true });
     else if (a === "sound") openSound();
+    else if (a === "ambient") {
+      MP.ambient = !MP.ambient;
+      local.set("music.ambient", MP.ambient);
+      paint();
+      toast($t("앰비언트 모드") + ": " + $t(MP.ambient ? "켜기" : "끄기"));
+    }
   });
   const range = $(".mf-seek input", full);
   range.addEventListener("input", () => { MP.seeking = true; $(".mf-times span", full).textContent = fmtTime((range.value / 1000) * dur()); paintRange(); });
   range.addEventListener("change", () => { if (dur()) audio.currentTime = (range.value / 1000) * dur(); MP.seeking = false; });
+  const mvr = $(".mf-vol input", full);
+  mvr.addEventListener("input", () => setVol(mvr.value / 100));
+  // a hand-typed title/artist for the lyrics search
+  full.addEventListener("submit", (e) => {
+    const fm = e.target.closest(".ly-find");
+    if (!fm) return;
+    e.preventDefault();
+    const t = $(".ly-ft", fm).value.trim(), a = $(".ly-fa", fm).value.trim();
+    if (t) loadLyrics({ title: t, artist: a });
+  });
+  applyVol();
   // reading the lyrics by hand: stop following the song for a moment
   const lyr = $(".mf-lyrics", full);
   for (const ev of ["wheel", "touchmove"]) lyr.addEventListener(ev, () => { MP.handScroll = Date.now(); }, { passive: true });
@@ -475,19 +585,63 @@ function openFull(tab) {
   show();
   const f = $("#mfull");
   MP.open = true;
+  MP.lyTools = false;
+  paintLyTools();
   f.removeAttribute("hidden");
   requestAnimationFrame(() => f.classList.add("in"));
   document.documentElement.classList.add("mfull-open");
   // phones: the lyrics or the list take the cover's place only when asked for
   f.classList.toggle("panel", !!tab);
+  f.classList.remove("lyr3");
   setTab(tab || MP.tab);
   paint();
+  clearInterval(clkTick);
+  paintClock();
+  clkTick = setInterval(paintClock, 1000);
   if (!history.state?.mfull) history.pushState({ ...(history.state || {}), mfull: 1 }, "", location.href);
+}
+const pad2 = (n) => String(n).padStart(2, "0");
+let clkTick = 0, clkMin = "", clkRefs = null, clkFmt = null, dayFmt = null, dateFmt = null;
+// the clock in the player's top bar: the same look as the screensaver
+function paintClock() {
+  const f = $("#mfull");
+  if (!f) return;
+  const d = new Date();
+  if (!clkRefs || clkRefs.f !== f) clkRefs = { f, hm: $(".mf-hm", f), sec: $(".mf-sec", f), day: $(".mf-day", f), dt: $(".mf-dt", f) };
+  const min = d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate() + "-" + d.getHours() + "-" + d.getMinutes();
+  // only rebuild the minute/date when they change; seconds are one text node update
+  if (min !== clkMin) {
+    clkMin = min;
+    let hm, day = "", date = "";
+    try {
+      clkFmt ||= new Intl.DateTimeFormat(LOCALE, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+      hm = clkFmt.format(d);
+    } catch { hm = pad2(d.getHours()) + ":" + pad2(d.getMinutes()); }
+    try {
+      dayFmt ||= new Intl.DateTimeFormat(LOCALE, { weekday: "long" });
+      day = dayFmt.format(d);
+      dateFmt ||= new Intl.DateTimeFormat(LOCALE, { year: "numeric", month: "long", day: "numeric" });
+      date = dateFmt.format(d);
+    } catch { date = d.toLocaleDateString(); }
+    if (clkRefs.hm) clkRefs.hm.textContent = hm;
+    if (clkRefs.day) clkRefs.day.textContent = day;
+    if (clkRefs.dt) clkRefs.dt.textContent = date;
+  }
+  if (clkRefs.sec) clkRefs.sec.textContent = pad2(d.getSeconds());
+}
+/** wide landscape: the cover art opens the lyrics column between the player and Up next */
+function toggleLyricsCol() {
+  const f = $("#mfull");
+  if (!f || !wide3()) return;
+  if (f.classList.toggle("lyr3")) { loadLyrics(); followLyrics(audio.currentTime, true); }
+  paintQueue(true);
 }
 function hideFull() {
   const f = $("#mfull");
   if (!f || !MP.open) return false;
   MP.open = false;
+  clearInterval(clkTick);
+  clkTick = 0;
   f.classList.remove("in");
   document.documentElement.classList.remove("mfull-open");
   setTimeout(() => { if (!MP.open) f.setAttribute("hidden", ""); }, 260);
@@ -498,6 +652,14 @@ function closeFull(then) {
   const was = hideFull();
   if (was && history.state?.mfull) { MP.after = typeof then === "function" ? then : null; MP.backing = true; history.back(); }
   else if (typeof then === "function") then();
+}
+function openVideo() {
+  const s = cur();
+  if (!s) return;
+  const id = s.id;
+  const t = Math.floor(audio.currentTime || 0);
+  audio.pause();
+  closeFull(() => navigate(`/watch?v=${encodeURIComponent(id)}${t > 0 ? `&t=${t}` : ""}`));
 }
 // the back button (and a phone's back gesture) closes the full screen first; the capture phase runs before the router's
 addEventListener("popstate", (e) => {
@@ -511,10 +673,14 @@ addEventListener("popstate", (e) => {
 }, true);
 addEventListener("keydown", (e) => {
   if (!MP.open) return;
-  if (e.key === "Escape") { e.preventDefault(); closeFull(); }
+  const field = e.target.closest("input, textarea, select");
+  if (e.key === "Escape") { e.preventDefault(); if (MP.lyTools) setLyTools(false); else closeFull(); }
   else if (e.key === " " && !e.target.closest("input, textarea, button, a")) { e.preventDefault(); e.stopPropagation(); toggle(); }
-  else if (e.key === "ArrowRight" && !e.target.closest("input")) { e.stopPropagation(); audio.currentTime = Math.min(dur(), audio.currentTime + 5); }
-  else if (e.key === "ArrowLeft" && !e.target.closest("input")) { e.stopPropagation(); audio.currentTime = Math.max(0, audio.currentTime - 5); }
+  else if (e.key === "ArrowRight" && !field) { e.preventDefault(); e.stopPropagation(); audio.currentTime = Math.min(dur(), audio.currentTime + 5); }
+  else if (e.key === "ArrowLeft" && !field) { e.preventDefault(); e.stopPropagation(); audio.currentTime = Math.max(0, audio.currentTime - 5); }
+  else if (e.key === "ArrowUp" && !field) { e.preventDefault(); e.stopPropagation(); setVol((MP.muted ? 0 : MP.vol) + 0.05); toast(Math.round((MP.muted ? 0 : MP.vol) * 100) + "%"); }
+  else if (e.key === "ArrowDown" && !field) { e.preventDefault(); e.stopPropagation(); setVol((MP.muted ? 0 : MP.vol) - 0.05); toast(Math.round((MP.muted ? 0 : MP.vol) * 100) + "%"); }
+  else if ((e.key === "m" || e.key === "M") && !field) { e.preventDefault(); e.stopPropagation(); toggleMute(); }
 }, true);
 function setTab(t, tapped = false) {
   const was = MP.tab;
@@ -548,7 +714,11 @@ function paint() {
   $(".mb-like", bar).innerHTML = icon("heart", liked(s.id) ? "fill" : "");
   $(".mb-like", bar).classList.toggle("on", liked(s.id));
   bar.classList.toggle("playing", playing);
+  paintVol();
   if (f) {
+    f.classList.toggle("amb", MP.ambient);
+    const ab = $(".mf-amb-btn", f);
+    if (ab) { ab.classList.toggle("on", MP.ambient); ab.setAttribute("aria-pressed", MP.ambient); }
     if (f.dataset.id !== s.id) {
       f.dataset.id = s.id;
       $(".mf-cover", f).innerHTML = imgTag(s, true);
@@ -558,7 +728,7 @@ function paint() {
       a.textContent = s.artist;
       if (s.artistId && /^UC/.test(s.artistId)) a.setAttribute("href", `/feed/music/artist/${s.artistId}`); else a.removeAttribute("href");
     }
-    $(".mf-from b", f).textContent = MP.from || s.album || s.artist || "";
+    $(".mf-fromline b", f).textContent = MP.from || s.album || s.artist || "";
     $(".mf-play", f).innerHTML = icon(playing ? "pause" : "play");
     $(".mf-like", f).innerHTML = icon("heart", liked(s.id) ? "fill" : "");
     $(".mf-like", f).classList.toggle("on", liked(s.id));
@@ -566,7 +736,7 @@ function paint() {
     $(".mf-rp", f).classList.toggle("on", MP.repeat !== "off");
     $(".mf-rp", f).innerHTML = icon(MP.repeat === "one" ? "loop1" : "loop");
     f.classList.toggle("playing", playing);
-    if (MP.open) paintQueue();
+    if (MP.open) { paintQueue(); paintClock(); }
   }
   // the lists on the page: which song is playing
   $$(".m-row[data-id]").forEach((r) => {
@@ -578,7 +748,8 @@ function paint() {
 let queueSig = "";
 function paintQueue(force = false) {
   const f = $("#mfull");
-  if (!f || !MP.open || MP.tab !== "queue") return;
+  // on wide landscape screens Up next is always on screen, whatever the lyrics tab says
+  if (!f || !MP.open || (!wide3() && MP.tab !== "queue")) return;
   const box = $(".mf-queue", f);
   const sig = MP.i + "|" + MP.queue.map((x) => x.id).join(",");
   if (!force && sig === queueSig) return;
@@ -610,7 +781,7 @@ audio.addEventListener("timeupdate", () => {
     sp[1].textContent = fmtTime(d);
     paintRange();
   }
-  if (MP.open && MP.tab === "lyrics") followLyrics(t);
+  if (MP.open && lyShown()) followLyrics(t);
   const ms = navigator.mediaSession;
   if (ms?.setPositionState && d && Math.abs(t - lastPos) > 4) {
     lastPos = t;
@@ -637,11 +808,11 @@ function prefetchLyrics(s) {
   if (!s) return;
   setTimeout(() => { if (cur() === s) get("lyrics", lyricsArgs(s), 3600000).catch(() => { }); }, 1200);
 }
-async function loadLyrics() {
+async function loadLyrics(over = null) {
   const s = cur();
   const box = $("#mfull .mf-lyrics");
   if (!s || !box) return;
-  if (MP.lyricsFor === s.id) return;
+  if (!over && MP.lyricsFor === s.id) return;
   MP.lyricsFor = s.id;
   MP.lyrics = null;
   MP.lySync = false;
@@ -651,11 +822,27 @@ async function loadLyrics() {
   MP.lyTrAsk = "";
   box.innerHTML = `<div class="ly-wait"><span class="spin"></span>${$t("가사를 찾는 중")}</div>`;
   try {
-    const d = await get("lyrics", lyricsArgs(s), 3600000);
+    const a = lyricsArgs(s);
+    if (over) {
+      // a retry or a hand-typed title/artist: ask again and skip the caches
+      a.title = over.title;
+      a.artist = over.artist || "";
+      a.len = 0;
+      a.r = Date.now();
+    }
+    const d = await get("lyrics", a, over ? 0 : 3600000);
     if (cur() !== s) return;
     MP.lyrics = d;
     if (!d.lines?.length) {
-      box.innerHTML = `<div class="ly-none">${icon("lyrics")}<p>${$t("이 곡의 가사를 찾지 못했어요")}</p></div>`;
+      const ft = over ? over.title : s.title, fa = over ? (over.artist || "") : (s.artist || "");
+      box.innerHTML = `<div class="ly-none">${icon("lyrics")}<p>${$t("이 곡의 가사를 찾지 못했어요")}</p>
+        <div class="ly-none-b"><button class="pill" data-lyretry>${$t("다시 시도")}</button><button class="pill ghost" data-lyfind>${$t("제목이나 가수로 찾기")}</button></div>
+        <form class="ly-find" hidden>
+          <input class="ly-ft" type="text" autocomplete="off" placeholder="${$t("노래 제목")}" aria-label="${$t("노래 제목")}" value="${esc(ft)}">
+          <input class="ly-fa" type="text" autocomplete="off" placeholder="${$t("가수")}" aria-label="${$t("가수")}" value="${esc(fa)}">
+          <button class="pill" type="submit">${$t("가사 찾기")}</button>
+        </form>
+      </div>`;
       return;
     }
     // each line in its own direction, set here rather than found by the browser, so the sung part fills from where
@@ -663,14 +850,18 @@ async function loadLyrics() {
     // (by the first letter: a digit before it, Arabic-Indic or not, says nothing about the line)
     const dir = (w) => (/[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufeff]/u.test(w.match(/\p{L}/u)?.[0] || "") ? "rtl" : "ltr");
     box.innerHTML = `<div class="ly-bar">
-      <div class="ly-modes">
-        <button class="ly-mode${MP.lyRoman ? " on" : ""}" data-ly="roman" aria-pressed="${MP.lyRoman}">${$t("로마자")}</button>
-        <button class="ly-mode${MP.lyTr ? " on" : ""}" data-ly="tr" aria-pressed="${MP.lyTr}">${$t("번역")}</button>
+      <button class="ly-tools-btn" data-lytools aria-label="${$t("가사 설정")}" title="${$t("가사 설정")}" aria-expanded="${MP.lyTools}">${icon("tune")}</button>
+      <div class="ly-tools"${MP.lyTools ? "" : " hidden"}>
+        <div class="ly-modes">
+          <button class="ly-mode${MP.lyRoman ? " on" : ""}" data-ly="roman" aria-pressed="${MP.lyRoman}">${$t("로마자")}</button>
+          <button class="ly-mode${MP.lyTr ? " on" : ""}" data-ly="tr" aria-pressed="${MP.lyTr}">${$t("번역")}</button>
+          ${d.synced ? `<span class="ly-jump"><button data-lyjump="-1" aria-label="${$t("이전 가사")}" title="${$t("이전 가사")}">${icon("prev")}</button><button data-lyjump="1" aria-label="${$t("다음 가사")}" title="${$t("다음 가사")}">${icon("next")}</button></span>` : ""}
+        </div>
+        ${d.synced ? `<div class="ly-sync"><span class="ly-sync-t">${$t("가사 타이밍")}</span><div class="ly-sync-b">
+          <button data-lyoff="-500">−0.5${$t("초")}</button><output>0</output><button data-lyoff="500">+0.5${$t("초")}</button>
+          <button data-lyoff="0">${$t("초기화")}</button><button class="ly-sync-tap" data-lyoff="sync">${$t("지금 부르는 줄 누르기")}</button>
+        </div></div>` : ""}
       </div>
-      ${d.synced ? `<div class="ly-sync"><span class="ly-sync-t">${$t("가사 타이밍")}</span><div class="ly-sync-b">
-        <button data-lyoff="-500">−0.5${$t("초")}</button><output>0</output><button data-lyoff="500">+0.5${$t("초")}</button>
-        <button data-lyoff="0">${$t("초기화")}</button><button class="ly-sync-tap" data-lyoff="sync">${$t("지금 부르는 줄 누르기")}</button>
-      </div></div>` : ""}
     </div>
     <div class="ly ${d.synced ? "synced" : ""}">${d.synced ? '<div class="ly-pad"></div>' : ""}${d.lines.map(([ms, w]) =>
       w ? `<p class="ly-line" dir="${dir(w)}"${d.synced ? ` data-ms="${ms}"` : ""}><span>${esc(w)}</span><small class="ly-sub ly-roman" hidden></small><small class="ly-sub ly-tr" hidden></small></p>` : `<p class="ly-gap">${d.synced ? "♪" : ""}</p>`).join("")}${d.synced ? '<div class="ly-pad"></div>' : ""}
@@ -683,7 +874,7 @@ async function loadLyrics() {
     if (cur() !== s) return;
     MP.lyricsFor = "";
     box.innerHTML = `<div class="ly-none">${icon("info")}<p>${$t("가사를 불러오지 못했어요")}</p><button class="pill" onclick="this.closest('.mf-lyrics').dispatchEvent(new Event('retry'))">${$t("다시 시도")}</button></div>`;
-    box.addEventListener("retry", loadLyrics, { once: true });
+    box.addEventListener("retry", () => loadLyrics(), { once: true });
   }
 }
 const lyTexts = (d) => (d?.lines || []).map(([, w]) => w || "").filter((w) => w);
@@ -727,6 +918,24 @@ async function loadTr(s, lines) {
   finally { if (MP.lyTrAsk === s.id) MP.lyTrAsk = ""; }
   if (cur() === s && MP.lyrics) paintLySubs($("#mfull .mf-lyrics"), lines, "tr", MP.lyTr ? MP.lyTrMap?.[1] : null);
 }
+function lyToolsActive() {
+  const d = MP.lyrics;
+  return !!(MP.lyRoman || MP.lyTr || (d?.synced && (MP.lySync || lyOff())));
+}
+function paintLyTools() {
+  const box = $("#mfull .mf-lyrics");
+  if (!box) return;
+  const btn = $("[data-lytools]", box);
+  if (!btn) return;
+  const panel = $(".ly-tools", box);
+  if (panel) panel.hidden = !MP.lyTools;
+  btn.setAttribute("aria-expanded", MP.lyTools);
+  btn.classList.toggle("on", lyToolsActive());
+}
+function setLyTools(on = !MP.lyTools) {
+  MP.lyTools = !!on;
+  paintLyTools();
+}
 function applyLyModes(s) {
   if (!s || cur() !== s || !MP.lyrics) return;
   const box = $("#mfull .mf-lyrics");
@@ -739,6 +948,7 @@ function applyLyModes(s) {
   const lines = lyTexts(MP.lyrics);
   paintLySubs(box, lines, "roman", MP.lyRoman ? MP.lyRomanMap?.[1] : null);
   paintLySubs(box, lines, "tr", MP.lyTr ? MP.lyTrMap?.[1] : null);
+  paintLyTools();
   if (MP.lyRoman) loadRoman(s, lines);
   if (MP.lyTr) loadTr(s, lines);
 }
@@ -772,6 +982,7 @@ function paintLySync() {
   bar.classList.toggle("tap", !!MP.lySync);
   $(".mf-lyrics", $("#mfull"))?.classList.toggle("ly-tapping", !!MP.lySync);
   $(".ly-sync-tap", bar).textContent = MP.lySync ? $t("지금 부르는 줄을 눌러 주세요") : $t("지금 부르는 줄 누르기");
+  paintLyTools();
 }
 // the line being sung fills from left to right (a wrapped line row after row), as far as the song is
 // between its start and the next line's; one animation frame at a time while it plays
@@ -782,7 +993,7 @@ function lyFill() {
     lyRaf = 0;
     const d = MP.lyrics, k = MP.lyLine;
     const box = $("#mfull .mf-lyrics");
-    if (!d?.synced || !box || !MP.open || MP.tab !== "lyrics" || k < 0) return;
+    if (!d?.synced || !box || !MP.open || !lyShown() || k < 0) return;
     const p = $$(".ly > p", box)[k];
     if (!p) return;
     const ms = audio.currentTime * 1000 + 100 - lyOff();
@@ -792,6 +1003,23 @@ function lyFill() {
     if (!audio.paused) lyRaf = requestAnimationFrame(step);
   };
   lyRaf = requestAnimationFrame(step);
+}
+function seekLyric(ms) {
+  if (!MP.lyrics?.synced) return;
+  audio.currentTime = Math.max(0, (ms + lyOff()) / 1000 + 0.01);
+  if (audio.paused) toggle();
+  MP.handScroll = 0;
+  followLyrics(audio.currentTime, true);
+}
+function jumpLyric(dir) {
+  const d = MP.lyrics;
+  if (!d?.synced) return;
+  const ts = d.lines.filter(([, w]) => w).map(([ms]) => ms);
+  if (!ts.length) return;
+  let idx = -1;
+  for (let i = 0; i < ts.length; i++) if ((ts[i] + lyOff()) / 1000 <= audio.currentTime + 0.15) idx = i; else break;
+  const target = dir > 0 ? Math.min(ts.length - 1, idx + 1) : Math.max(0, idx - 1);
+  seekLyric(ts[target]);
 }
 function followLyrics(t, jump = false) {
   const d = MP.lyrics;
@@ -966,9 +1194,18 @@ export async function musicHome(page, m, alive) {
   const hour = new Date().getHours();
   const hello = hour < 5 ? $t("늦은 밤의 음악") : hour < 12 ? $t("좋은 아침이에요") : hour < 18 ? $t("오후의 음악") : $t("오늘 저녁의 음악");
   const lists = {};
-  page.innerHTML = `<div class="mpage">
-    <div class="m-hello"><div><small>${$t("음악")}</small><h1>${hello}</h1></div>${searchBox()}</div>
-    ${searches.length ? `<div class="m-chips">${searches.slice(0, 10).map((q) => `<a class="chip" href="/feed/music/search?q=${encodeURIComponent(q.id)}" data-nav>${icon("history", "sm")}${esc(q.id)}</a>`).join("")}</div>` : ""}
+  page.innerHTML = `<div class="mpage mhome">
+    <section class="m-hero">
+      <div class="m-hero-top">
+        <div class="m-hero-tx">
+          <span class="m-hero-tag">${icon("music", "fill")}${$t("음악")}</span>
+          <h1>${hello}</h1>
+          <p>${$t("앨범과 아티스트는 YouTube Music에서, 노래는 소리만 재생해요. 가사도 함께 보여 드려요.")}</p>
+        </div>
+        <div class="m-hero-search">${searchBox()}</div>
+      </div>
+      ${searches.length ? `<div class="m-chips">${searches.slice(0, 10).map((q) => `<a class="chip" href="/feed/music/search?q=${encodeURIComponent(q.id)}" data-nav>${icon("history", "sm")}${esc(q.id)}</a>`).join("")}</div>` : ""}
+    </section>
     <div class="m-quickbox"></div>
     <div class="m-rest"></div>
     <div class="m-yt"><div class="m-ytbox"></div></div></div>`;
@@ -992,7 +1229,7 @@ export async function musicHome(page, m, alive) {
   if (mine.length) html += sec($t("내 음악 재생목록"), cardRow(mine));
   if (opened.length) html += sec($t("최근에 본 앨범·아티스트"), cardRow(opened));
   if (!recent.length && !likes.length) {
-    html += `<div class="m-welcome">${icon("music", "fill")}<h2>${$t("듣고 싶은 노래를 찾아보세요")}</h2>
+    html += `<div class="m-welcome"><span class="m-welcome-ic">${icon("music", "fill")}</span><h2>${$t("듣고 싶은 노래를 찾아보세요")}</h2>
       <p>${$t("앨범과 아티스트는 YouTube Music에서, 노래는 소리만 재생해요. 가사도 함께 보여 드려요.")}</p></div>`;
   }
   rest.innerHTML = html;
@@ -1025,7 +1262,7 @@ export async function musicSearch(page, m, alive) {
   if (!q) return navigate("/feed/music", { replace: true });
   document.title = q + " - " + $t("음악");
   if (!incognito.on) store.push("searches", { id: q }, 15);
-  page.innerHTML = `<div class="mpage"><div class="m-hello m-hello-s">${searchBox(q)}</div><div class="m-res">${loading(8)}</div></div>`;
+  page.innerHTML = `<div class="mpage msearch"><div class="m-hello m-hello-s"><div class="m-hello-tx"><small>${$t("음악")}</small><h1>${esc(q)}</h1></div>${searchBox(q)}</div><div class="m-res">${loading(8)}</div></div>`;
   bindSearch(page);
   let d;
   try { d = await get("search", { q }); } catch (e) {

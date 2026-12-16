@@ -121,11 +121,16 @@ export function loadShaka() {
     document.head.append(s);
   }));
 }
-// prefetch it in idle time after the home page is up (so a click starts at once)
-// (weak devices like TVs do not prefetch right away: the page freezes while it loads)
+// prefetch it in idle time after the first page has rendered (so a click starts at once without competing
+// with the initial page load); weak devices like TVs wait longer, and data-saver clients load it on demand
 export const TV_DEVICE = /EnhanceYTTV|HomeTubeTV|Android TV|GoogleTV|Google TV|AFT[A-Z]|BRAVIA|SMART-TV|SmartTV|HbbTV|Tizen|Web0S|webOS|TV Bro|Puffin.*TV|CrKey|AndroidTV/i.test(navigator.userAgent);
-// (TVs wait 6 s after the home page, so the first click does not wait either)
-setTimeout(() => (window.requestIdleCallback || ((f) => f()))(() => loadShaka().catch(() => { }), { timeout: 8000 }), TV_DEVICE ? 6000 : 0);
+function scheduleShakaPrefetch() {
+  if (settings.dataSaver || navigator.connection?.saveData) return;
+  const run = () => (window.requestIdleCallback || ((f) => setTimeout(f, 250)))(() => loadShaka().catch(() => { }), { timeout: 8000 });
+  // (TVs wait 6 s after the home page, so the first click does not wait either)
+  if (TV_DEVICE) setTimeout(run, 6000); else run();
+}
+addEventListener("routed", scheduleShakaPrefetch, { once: true });
 
 // ---------------------------------------------------------------- player
 // an audio track's identity: its language and role (main = the original, dub, description)
@@ -158,13 +163,18 @@ export class Player {
     this.skipped = new Set();
     this.badCodec = new Set();   // codecs that dropped frames on this device
     this.smooth = new Map();     // track id -> score for decoding smoothly
-    this.build();
   }
 
+  // Built on first use (watch, Shorts, TV or a playing video): Home and other pages do not pay for its DOM,
+  // listeners or idle timers.
+  get root() { if (!this._root) this.build(); return this._root; }
+  get video() { if (!this._video) this.build(); return this._video; }
+
   build() {
+    if (this._root) return;
     // made in the page's own document, not in el()'s <template>: a <video> born in a template can play sound
     // with a black picture on Apple WebKit (found in Vildor Pierre's fork, micronlogivdev/enhanceyt)
-    const r = (this.root = document.createElement("div"));
+    const r = (this._root = document.createElement("div"));
     r.className = "ytp paused ctl";
     r.tabIndex = -1;
     r.innerHTML = `
@@ -217,14 +227,18 @@ export class Player {
   </div>
   <div class="ytp-menu"></div>
   <div class="ytp-ctx"></div>`;
-    this.video = $("video", r);
-    const v = this.video;
+    const v = (this._video = $("video", r));
     // loudness matching (and the equalizer, when it is asked for videos too)
     this.snd = sound(v, "video");
     v.volume = settings.volume >= 0.05 ? settings.volume : 1;
     v.muted = false;
     this.autoMuted = false;
-    this.q = (s) => $(s, r);
+    this._qs = new Map();
+    this.q = (s) => {
+      let e = this._qs.get(s);
+      if (!e || !e.isConnected) { e = $(s, r) || null; if (e) this._qs.set(s, e); }
+      return e;
+    };
     this.bindVideo();
     this.bindControls();
     this.bindProgress();
@@ -299,7 +313,7 @@ export class Player {
     r.classList.toggle("native", native);
     r.classList.remove("ended");
     this.q(".ytp-title").textContent = info.title;
-    this.q(".ytp-poster").style.backgroundImage = `url(/vi/${info.videoId}/maxres.jpg), url(/vi/${info.videoId}/hqdefault.jpg)`;
+    this.q(".ytp-poster").style.backgroundImage = `url(/vi/${info.videoId}/hqdefault.jpg)`;
     r.classList.add("poster");
     this.chapters = this.live ? [] : parseChapters(info.description, info.lengthSeconds);
     this.sb = this.pickStoryboard(info.storyboards);
@@ -780,8 +794,10 @@ export class Player {
     const box = this.q(".ytp-caption");
     if (!this.cues) { if (force || box.innerHTML) box.innerHTML = ""; return; }
     const t = this.video.currentTime;
-    const act = [];
-    for (const c of this.cues) { if (c.s > t) break; if (c.e > t) act.push(c); }
+    const cues = this.cues, act = [];
+    let lo = 0, hi = cues.length - 1, idx = -1;
+    while (lo <= hi) { const mid = (lo + hi) >> 1; if (cues[mid].s <= t) { idx = mid; lo = mid + 1; } else hi = mid - 1; }
+    for (let i = idx; i >= 0 && i >= idx - 32; i--) { const c = cues[i]; if (c.e > t) act.unshift(c); }
     const key = act.map((c) => c.s).join(",");
     if (!force && key === this.capKey) return;
     this.capKey = key;
@@ -874,42 +890,49 @@ export class Player {
       const [lo, hi] = this.range();
       return lo + Math.max(0, Math.min(1, (x - b.left) / b.width)) * (hi - lo);
     };
+    const tipImg = this.q(".ytp-tipimg"), tipBig = this.q(".ytp-scrubimg"), tipChap = this.q(".ytp-tipchap");
+    const tipTime = this.q(".ytp-tiptime"), tipSb = this.q(".ytp-tipsb");
+    let imgCss = "", bigCss = "";
     const showTip = (x) => {
       this.tipX = x;
-      const t = tAt(x);
-      this.hoverT = t;
       const b = pg.getBoundingClientRect();
+      const [lo, hi] = this.range();
+      const t = lo + Math.max(0, Math.min(1, (x - b.left) / (b.width || 1))) * (hi - lo);
+      this.hoverT = t;
       const fr = this.live ? null : this.sbFrame(t);
-      const img = this.q(".ytp-tipimg");
       if (fr) {
         const scale = 160 / fr.w;
-        img.style.cssText = `display:block;width:${fr.w * scale}px;height:${fr.h * scale}px;background-image:url("${fr.url}");` +
+        const css = `display:block;width:${fr.w * scale}px;height:${fr.h * scale}px;background-image:url("${fr.url}");` +
           `background-size:${fr.cols * fr.w * scale}px ${fr.rows * fr.h * scale}px;background-position:-${fr.x * scale}px -${fr.y * scale}px`;
+        if (css !== imgCss) { imgCss = css; tipImg.style.cssText = css; }
         // while dragging, show that frame large over the whole video (the approach of pncsoares/youtube-video-player-clone, MIT)
         if (this.scrubbing) {
-          const big = this.q(".ytp-scrubimg"), W = this.root.clientWidth, H = this.root.clientHeight;
+          const W = this.root.clientWidth, H = this.root.clientHeight;
           const s2 = Math.min(W / fr.w, H / fr.h), bw = fr.w * s2, bh = fr.h * s2;
-          big.style.cssText = `display:block;left:${(W - bw) / 2}px;top:${(H - bh) / 2}px;width:${bw}px;height:${bh}px;background-image:url("${fr.url}");` +
+          const bcss = `display:block;left:${(W - bw) / 2}px;top:${(H - bh) / 2}px;width:${bw}px;height:${bh}px;background-image:url("${fr.url}");` +
             `background-size:${fr.cols * bw}px ${fr.rows * bh}px;background-position:-${fr.x * s2}px -${fr.y * s2}px`;
+          if (bcss !== bigCss) { bigCss = bcss; tipBig.style.cssText = bcss; }
         }
-      } else img.style.display = "none";
+      } else if (imgCss !== "none") { imgCss = "none"; tipImg.style.cssText = "display:none"; }
       const ch = this.chapters.find((c) => t >= c.start && t < c.end);
       // near the peak YouTube says "Most replayed" where the chapter name would be
-      const hot = this.heat && this.heat.peak != null && Math.abs(t - this.heat.peak) <= Math.max(2, (this.range()[1] || 0) * 0.012);
-      this.q(".ytp-tipchap").textContent = hot ? $t("가장 많이 다시 본 장면") : ch ? ch.title : "";
+      const hot = this.heat && this.heat.peak != null && Math.abs(t - this.heat.peak) <= Math.max(2, (hi || 0) * 0.012);
+      const chapTxt = hot ? $t("가장 많이 다시 본 장면") : ch ? ch.title : "";
+      if (tipChap.textContent !== chapTxt) tipChap.textContent = chapTxt;
       // the SponsorBlock part under the pointer, named next to its timeline colour. Marks are painted in this.segments order,
       // so where they overlap the last one covering the pointer is the one on top. The highlight is painted 4px wide from its
       // start; only where no other mark is under the pointer does it also count up to 4px to its left, as it's hard to hit
-      const near = (4 / (b.width || 1)) * ((this.range()[1] - this.range()[0]) || 0);
+      const near = (4 / (b.width || 1)) * ((hi - lo) || 0);
       const sb = this.live ? null : this.segments.filter((x) => x.cat === HIGHLIGHT ? t >= x.start && t <= x.start + near : t >= x.start && t < x.end).pop()
         || this.segments.find((x) => x.cat === HIGHLIGHT && t >= x.start - near && t < x.start);
-      const sbEl = this.q(".ytp-tipsb");
       if (sb) {
         const [name, col] = sb.cat === HIGHLIGHT ? [$t("하이라이트"), HIGHLIGHT_COLOR] : SB_CATS[sb.cat] || [sb.cat, "#0f0"];
-        sbEl.innerHTML = `<i style="background:${col}"></i>${esc(name)}`;
+        const html = `<i style="background:${col}"></i>${esc(name)}`;
+        if (tipSb._h !== html) { tipSb._h = html; tipSb.innerHTML = html; }
       }
-      sbEl.classList.toggle("on", !!sb);
-      this.q(".ytp-tiptime").textContent = this.live ? "-" + fmtTime(this.range()[1] - t) : fmtTime(t);
+      tipSb.classList.toggle("on", !!sb);
+      const timeTxt = this.live ? "-" + fmtTime(hi - t) : fmtTime(t);
+      if (tipTime.textContent !== timeTxt) tipTime.textContent = timeTxt;
       tip.classList.add("show");
       const w = tip.offsetWidth, x0 = Math.max(4, Math.min(b.width - w - 4, x - b.left - w / 2));
       tip.style.left = x0 + "px";
@@ -933,7 +956,7 @@ export class Player {
         pg.removeEventListener("pointercancel", up);
         this.scrubbing = false;
         this.root.classList.remove("scrubbing");
-        this.q(".ytp-scrubimg").style.display = "none";
+        this.q(".ytp-scrubimg").style.cssText = "display:none"; bigCss = ""; imgCss = "";
         const t = this.scrubT;
         this.scrubT = null;
         tip.classList.remove("show");
@@ -949,7 +972,7 @@ export class Player {
   // ------------------------------------------------------------ video events
   bindVideo() {
     const v = this.video, r = this.root;
-    v.addEventListener("play", () => { r.classList.remove("paused"); if (this.ended) { this.ended = false; r.classList.remove("ended"); } this.setIcons(); this.autoHide(); });
+    v.addEventListener("play", () => { r.classList.remove("paused"); if (this.ended) { this.ended = false; r.classList.remove("ended"); } this.setIcons(); this.autoHide(); this.on.videoPlay?.(); });
     v.addEventListener("pause", () => { r.classList.add("paused"); this.setIcons(); this.showCtl(true); this.on.progress?.(true); });
     v.addEventListener("playing", () => {
       this.setBuffering(false); r.classList.remove("poster"); this.hideErr();
@@ -998,28 +1021,45 @@ export class Player {
   setIcons() {
     const v = this.video;
     const playIc = this.ended ? "replay" : v.paused ? "play" : "pause";
-    this.q(".b-play").innerHTML = icon(playIc);
+    const bp = this.q(".b-play");
+    if (this._barPlayIc !== playIc) { this._barPlayIc = playIc; bp.innerHTML = icon(playIc); }
     if (this._playIc !== playIc) {
       const c = this.q(".c-play");
       c.innerHTML = icon(playIc);
       if (this._playIc) { c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop"); }
       this._playIc = playIc;
     }
-    this.q(".b-play").title = this.ended ? $t("다시 보기") : v.paused ? $t("재생 (k)") : $t("일시중지 (k)");
-    this.q(".b-mute").innerHTML = icon(v.muted || v.volume === 0 ? "mute" : v.volume < 0.5 ? "vollow" : "vol");
+    const title = this.ended ? $t("다시 보기") : v.paused ? $t("재생 (k)") : $t("일시중지 (k)");
+    if (bp.title !== title) bp.title = title;
+    const muteIc = v.muted || v.volume === 0 ? "mute" : v.volume < 0.5 ? "vollow" : "vol";
+    if (this._muteIc !== muteIc) { this._muteIc = muteIc; this.q(".b-mute").innerHTML = icon(muteIc); }
     const sl = this.q(".ytp-volbar input");
-    sl.value = v.muted ? 0 : v.volume;
-    sl.style.setProperty("--p", (v.muted ? 0 : v.volume) * 100 + "%");
-    this.q(".b-auto").classList.toggle("on", settings.autoplay);
-    this.q(".b-auto").title = settings.autoplay ? $t("자동재생 사용") : $t("자동재생 사용 안함");
+    const vol = v.muted ? 0 : v.volume;
+    if (sl.value !== String(vol)) sl.value = vol;
+    const volP = vol * 100 + "%";
+    if (this._volP !== volP) { this._volP = volP; sl.style.setProperty("--p", volP); }
+    const ba = this.q(".b-auto");
+    ba.classList.toggle("on", settings.autoplay);
+    const autoTitle = settings.autoplay ? $t("자동재생 사용") : $t("자동재생 사용 안함");
+    if (ba.title !== autoTitle) ba.title = autoTitle;
     const fs = !!(document.fullscreenElement || document.webkitFullscreenElement) || document.body.classList.contains("tvfull");
-    this.q(".b-fs").innerHTML = icon(fs ? "fsx" : "fs");
-    this.q(".b-theater").innerHTML = icon(this.mode === "theater" ? "theaterx" : "theater");
-    this.root.classList.toggle("fs", fs);
-    this.q(".b-next").style.display = this.next ? "" : "none";
-    this.q(".c-next").style.visibility = this.next ? "" : "hidden";
-    this.q(".b-prev").style.display = this.hasPrev ? "" : "none";
-    this.q(".c-prev").style.visibility = this.hasPrev ? "" : "hidden";
+    if (this._fsState !== fs) {
+      this._fsState = fs;
+      this.q(".b-fs").innerHTML = icon(fs ? "fsx" : "fs");
+      this.root.classList.toggle("fs", fs);
+    }
+    const th = this.mode === "theater";
+    if (this._theaterOn !== th) { this._theaterOn = th; this.q(".b-theater").innerHTML = icon(th ? "theaterx" : "theater"); }
+    if (this._nextShown !== !!this.next) {
+      this._nextShown = !!this.next;
+      this.q(".b-next").style.display = this.next ? "" : "none";
+      this.q(".c-next").style.visibility = this.next ? "" : "hidden";
+    }
+    if (this._prevShown !== !!this.hasPrev) {
+      this._prevShown = !!this.hasPrev;
+      this.q(".b-prev").style.display = this.hasPrev ? "" : "none";
+      this.q(".c-prev").style.visibility = this.hasPrev ? "" : "hidden";
+    }
   }
 
   // ------------------------------------------------------------ controls
@@ -1178,6 +1218,7 @@ export class Player {
   showCtl(stay) {
     this.root.classList.add("ctl");
     clearTimeout(this.hideT);
+    if (this.drawT) { clearTimeout(this.drawT); this.drawT = 0; requestAnimationFrame(this._draw); }
     if (!stay) this.autoHide();
   }
   autoHide() {
@@ -1507,22 +1548,34 @@ export class Player {
 
   // ------------------------------------------------------------ periodic work (progress bar, captions, SponsorBlock, stats, sleep timer)
   loop() {
-    // drawing (progress bar, captions) runs in rAF only while the page is visible,
+    // drawing (progress bar, captions) runs in rAF only while needed, and pauses to a slow timer when idle,
     // skipping, the sleep timer and the clock run on a timer so they work with the screen off (background playback)
     let lastStats = 0;
     const draw = () => {
-      // no video: look again in a quarter second instead of running every frame for nothing
-      if (!this.info) { setTimeout(() => requestAnimationFrame(draw), 250); return; }
+      // idle (no video, or paused with nothing to draw): poll slowly instead of running every frame for nothing
+      const v = this.video;
+      const busy = !!this.info && (this.scrubbing || this.mode === "mini" || this.mode === "shorts" ||
+        (!v.paused && (this.root.classList.contains("ctl") || !!this.capTrack)));
+      if (!busy) {
+        if (!this.drawT) this.drawT = setTimeout(() => { this.drawT = 0; requestAnimationFrame(draw); }, this.info ? 200 : 1000);
+        return;
+      }
       requestAnimationFrame(draw);
       const now = performance.now();
       if (this.root.classList.contains("ctl") || this.scrubbing || this.mode === "mini" || this.mode === "shorts") this.paintProgress(this.hoverT);
-      this.renderCaption();
+      if (this.capTrack) this.renderCaption();
       if (this.statsOn && now - lastStats > 500) { lastStats = now; this.renderStats(); }
     };
+    this._draw = draw;
     requestAnimationFrame(draw);
     setInterval(() => {
       if (!this.info) return;
       const v = this.video;
+      // paused with controls or captions showing: keep the bar and caption in step with seeking without a rAF loop
+      if (v.paused) {
+        if (this.root.classList.contains("ctl")) this.paintProgress(this.hoverT);
+        if (this.capTrack) this.renderCaption();
+      }
       const [, hi] = this.range();
       if (this.live) {
         this.q(".ytp-livebadge").classList.toggle("edge", hi - v.currentTime < 30);

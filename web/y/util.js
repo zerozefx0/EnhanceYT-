@@ -64,7 +64,7 @@ const DEFAULTS = {
   lang: "auto",           // interface language: auto = the browser's
   look: "2",              // design: 2 = EnhanceYT 2.0 (as in the apps), 1 = the Flow look before it
   smart: true,            // "this video at a glance" under a video
-  theme: "light",         // light | dark | system | spatial | spatial-light (default: light, like classic YouTube)
+  theme: "dark",          // light | dark | system | spatial | spatial-light (default: dark)
   themeLight: "light",    // following the system: the light theme it uses (light | spatial-light) (#78)
   themeDark: "dark",      // ... and the dark one (dark | spatial)
   autoplay: true,         // autoplay the next video
@@ -153,17 +153,47 @@ export function toGate(back = location.href) {
 }
 const inflight = new Map();
 const cache = new Map();
-export async function api(path, { method = "GET", body, ttl = 0, signal, quiet = false } = {}) {
+// Kept answers are bounded by both entry count and approximate JSON size: hover prefetch keeps large
+// video answers, and old tabs should not grow until the device runs out of memory.
+const CACHE_MAX_ENTRIES = 120;
+const CACHE_MAX_CHARS = 8 * 1024 * 1024;
+let cacheChars = 0;
+const cacheSizeOf = (v) => {
+  try { return v == null ? 0 : typeof v === "string" ? v.length : JSON.stringify(v).length; } catch { return 0; }
+};
+const cacheDelete = (key) => {
+  const c = cache.get(key);
+  if (!c) return;
+  cache.delete(key);
+  cacheChars -= c.s || 0;
+};
+const apiPath = (path) => {
   // YouTube answers in the interface language: asked in English (the server's default), it translates titles and
   // texts written in other languages into English. First in the query, so a trailing "?fast=1" stays the last part
   if (path.startsWith("/api/v1/") && !/[?&]hl=/.test(path)) {
     const i = path.indexOf("?");
     path = i < 0 ? `${path}?hl=${LANG}` : `${path.slice(0, i)}?hl=${LANG}&${path.slice(i + 1)}`;
   }
+  return path;
+};
+/** a GET answer already kept for at least ttl, without starting a request (for navigating without a duplicate fetch) */
+export function apiPeek(path, ttl) {
+  if (!ttl) return undefined;
+  const c = cache.get("GET" + apiPath(path));
+  return c && Date.now() - c.t < ttl ? c.v : undefined;
+}
+export async function api(path, { method = "GET", body, ttl = 0, signal, quiet = false } = {}) {
+  path = apiPath(path);
   const key = method + path;
   if (method === "GET" && ttl) {
     const c = cache.get(key);
-    if (c && Date.now() - c.t < ttl) return c.v;
+    if (c && Date.now() - c.t < ttl) {
+      // recently asked answers stay longest when the cache is over its budget
+      cache.delete(key);
+      cache.set(key, c);
+      return c.v;
+    }
+    if (c) cacheDelete(key);
     if (inflight.has(key)) return inflight.get(key);
   }
   const p = (async () => {
@@ -177,14 +207,16 @@ export async function api(path, { method = "GET", body, ttl = 0, signal, quiet =
     try { d = await r.json(); } catch { }
     if (!r.ok) throw new HttpError(r.status, d && d.error ? $tMsg(d.error) : $t("서버 오류 ") + r.status);
     if (method === "GET" && ttl) {
-      // kept answers expire, and at most 200 stay: every video the mouse rests on is fetched early
-      // (a full video answer is large), so an open tab used to grow until the computer ran out of memory
-      const now = Date.now();
-      cache.delete(key);
-      cache.set(key, { t: now, ttl, v: d });
-      if (cache.size > 200) {
-        for (const [k, c] of cache) { if (now - c.t >= c.ttl) cache.delete(k); }
-        while (cache.size > 200) cache.delete(cache.keys().next().value);
+      // kept answers expire and are evicted least-recently-used under the entry/size budget
+      const now = Date.now(), s = cacheSizeOf(d);
+      cacheDelete(key);
+      cache.set(key, { t: now, ttl, v: d, s });
+      cacheChars += s;
+      if (cache.size > CACHE_MAX_ENTRIES || cacheChars > CACHE_MAX_CHARS) {
+        for (const [k, c] of cache) { if (now - c.t >= c.ttl) cacheDelete(k); }
+        while (cache.size > CACHE_MAX_ENTRIES || (cacheChars > CACHE_MAX_CHARS && cache.size > 1)) {
+          cacheDelete(cache.keys().next().value);
+        }
       }
     }
     return d;
@@ -318,7 +350,9 @@ async function fillTitles(p) {
   } finally { titling = false; }
 }
 export const localLibrary = () => L.libAll();
-export const dropCache = (prefix) => { for (const k of cache.keys()) if (k.includes(prefix)) cache.delete(k); };
+export const dropCache = (prefix) => {
+  for (const k of [...cache.keys()]) if (k.includes(prefix)) cacheDelete(k);
+};
 
 // ---------------------------------------------------------------- video objects
 export function thumb(id, q = "hqdefault") {
@@ -512,6 +546,8 @@ const P = {
   sun: "M480-360q50 0 85-35t35-85q0-50-35-85t-85-35q-50 0-85 35t-35 85q0 50 35 85t85 35Zm0 80q-83 0-141.5-58.5T280-480q0-83 58.5-141.5T480-680q83 0 141.5 58.5T680-480q0 83-58.5 141.5T480-280ZM200-440H40v-80h160v80Zm720 0H760v-80h160v80ZM440-760v-160h80v160h-80Zm0 720v-160h80v160h-80ZM256-650l-101-97 57-59 96 100-52 56Zm492 496-97-101 53-55 101 97-57 59Zm-98-550 97-101 59 57-100 96-56-52ZM154-212l101-97 55 53-97 101-59-57Zm326-268Z",
   phone: "M280-40q-33 0-56.5-23.5T200-120v-720q0-33 23.5-56.5T280-920h400q33 0 56.5 23.5T760-840v720q0 33-23.5 56.5T680-40H280Zm0-120v40h400v-40H280Zm0-80h400v-480H280v480Zm0-560h400v-40H280v40Zm0 0v-40 40Zm0 640v40-40Z",
   sparkle: "m744-576-30-66-66-30 66-30 30-66 30 66 66 30-66 30-30 66Zm0 504-30-66-66-30 66-30 30-66 30 66 66 30-66 30-30 66ZM336-192l-60-132-132-60 132-60 60-132 60 132 132 60-132 60-60 132Zm0-182 24-50 50-24-50-24-24-50-24 50-50 24 50 24 24 50Zm0-74Z",
+  expand: "M120-120v-200h80v120h120v80H120Zm520 0v-80h120v-120h80v200H640ZM120-640v-200h200v80H200v120h-80Zm520 0v-120H520v-80h200v200h-80Z",
+  compress: "M240-120v-80h120v-120h80v200H240Zm360 0v-200h80v120h120v80H600ZM120-600v-80h120v-120h80v200H120Zm520 0v-200h80v120h120v80H640Z",
 };
 const F = {
   menu: "M160-240q-17 0-28.5-11.5T120-280q0-17 11.5-28.5T160-320h640q17 0 28.5 11.5T840-280q0 17-11.5 28.5T800-240H160Zm0-200q-17 0-28.5-11.5T120-480q0-17 11.5-28.5T160-520h640q17 0 28.5 11.5T840-480q0 17-11.5 28.5T800-440H160Zm0-200q-17 0-28.5-11.5T120-680q0-17 11.5-28.5T160-720h640q17 0 28.5 11.5T840-680q0 17-11.5 28.5T800-640H160Z",

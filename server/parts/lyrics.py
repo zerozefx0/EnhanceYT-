@@ -80,9 +80,22 @@ def _ly_plain(text):
 
 def _lyrics_lrclib(title, artist, length):
     """LRCLIB (synced and plain). None when it has no match or does not answer."""
-    for q in lyrics_queries(title, artist)[:3]:
+    titles, artists = _song_parts(title, artist)
+    # free-text queries first, then the separate track/artist fields (they tolerate extra words in a title)
+    tries = [{"q": q} for q in lyrics_queries(title, artist)[:3]]
+    for a in artists[:2]:
+        for x in titles[:2]:
+            tries.append({"track_name": x, "artist_name": a})
+        tries.append({"track_name": titles[0] if titles else title})
+    seen = set()
+    for params in tries:
+        sig = tuple(sorted(params.items()))
+        if sig in seen:
+            continue
+        seen.add(sig)
+        q = " ".join(params.values())
         try:
-            req = urllib.request.Request("https://lrclib.net/api/search?q=" + urllib.parse.quote(q), headers={"User-Agent": LYRICS_UA})
+            req = urllib.request.Request("https://lrclib.net/api/search?" + urllib.parse.urlencode(params), headers={"User-Agent": LYRICS_UA})
             with urllib.request.urlopen(req, timeout=8) as r:
                 found = json.loads(r.read(3_000_000))
         except Exception:
@@ -184,19 +197,163 @@ def _lyrics_ovh(title, artist, length):
     return {"synced": False, "lines": lines} if lines else None
 
 
-def music_lyrics(title, artist, length):
-    """{synced, lines, len}: LRCLIB first, then NetEase, then lyrics.ovh. A failing source is skipped.
+def _lyrics_kugou(title, artist, length):
+    """Kugou: search for the song, then its LRC lyric (mostly timed). None when no match."""
+    import base64
+    titles, artists = _song_parts(title, artist)
+    nt = [_norm_t(x) for x in titles if _norm_t(x)]
+    na = [_norm_t(x) for x in artists if _norm_t(x)]
+    hdr = {"User-Agent": BROWSER_UA, "Referer": "https://www.kugou.com/"}
+    for q in lyrics_queries(title, artist)[:2]:
+        try:
+            u = "https://krcs.kugou.com/search?" + urllib.parse.urlencode({"ver": 1, "man": "yes", "client": "mobi", "keyword": q})
+            with urllib.request.urlopen(urllib.request.Request(u, headers=hdr), timeout=8) as r:
+                d = json.loads(r.read(1_500_000))
+            cands = d.get("candidates") or []
+        except Exception:
+            continue
+        scored = []
+        for c in cands:
+            if not isinstance(c, dict) or not c.get("id") or not c.get("accesskey"):
+                continue
+            name = _norm_t(c.get("song") or "")
+            singer = _norm_t(c.get("singer") or "")
+            title_ok = bool(name) and any(name == t or name in t or t in name for t in nt)
+            artist_ok = not na or any(a and (a in singer or (len(singer) >= 2 and singer in a)) for a in na)
+            dur = (c.get("duration") or 0) / 1000.0
+            close = bool(length and dur and abs(dur - length) <= 5)
+            if not title_ok and not close:
+                continue
+            scored.append((title_ok, artist_ok, close, -abs(dur - length) if length and dur else 0, c))
+        scored.sort(key=lambda x: x[:4], reverse=True)
+        for _, _, _, _, c in scored[:2]:
+            try:
+                u = "https://lyrics.kugou.com/download?" + urllib.parse.urlencode({
+                    "ver": 1, "client": "pc", "id": c["id"], "accesskey": c.get("accesskey") or "", "fmt": "lrc", "charset": "utf8"})
+                with urllib.request.urlopen(urllib.request.Request(u, headers=hdr), timeout=8) as r:
+                    dd = json.loads(r.read(1_500_000))
+                raw = dd.get("content") or ""
+                text = base64.b64decode(raw).decode("utf-8", "replace") if raw else ""
+            except Exception:
+                continue
+            lines = [[ms, w] for ms, w in lyrics_lrc(text)
+                     if not re.search(r"(?i)Vemus|本歌曲翻唱由|酷狗|kugou", w)]
+            if any(w for _, w in lines):
+                dur = int(round((c.get("duration") or 0) / 1000.0)) or None
+                return {"synced": True, "lines": lines, "len": dur}
+            plain = _ly_plain(text)
+            if any(w for _, w in plain):
+                return {"synced": False, "lines": plain}
+    return None
+
+
+def _vtt_lyrics(text):
+    """[[ms, words]] from a WebVTT track (the video's own captions as a last lyric source)"""
+    import html as _html
+    out = []
+    ts = re.compile(r"^\s*(?:(\d+):)?(\d{1,2}):(\d{2})[.,](\d{1,3})\s*-->")
+    lines = text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    i = 0
+    while i < len(lines):
+        m = ts.match(lines[i])
+        if not m:
+            i += 1
+            continue
+        ms = (int(m.group(1) or 0) * 3600 + int(m.group(2)) * 60 + int(m.group(3))) * 1000 + int((m.group(4) + "00")[:3])
+        i += 1
+        buf = []
+        while i < len(lines) and lines[i].strip():
+            w = _html.unescape(re.sub(r"<[^>]*>", "", lines[i])).strip()
+            if w:
+                buf.append(w)
+            i += 1
+        w = re.sub(r"\s+", " ", " ".join(buf)).strip()
+        if not w or re.fullmatch(r"\[.*\]", w) or not re.sub(r"[^\w]", "", w):
+            continue
+        if out and out[-1][1] == w:
+            continue
+        out.append([ms, w])
+    return out
+
+
+def _lyrics_youtube_caption(vid, length=0):
+    """The video's own captions when every lyric site failed. None when it has none."""
+    if not vid or not re.fullmatch(r"[\w-]{11}", vid):
+        return None
+    try:
+        tracks = eng_caption_list(vid) or []
+    except Exception:
+        tracks = []
+    if not tracks:
+        return None
+    # manual captions first, then auto-generated ones
+    tracks = sorted(tracks, key=lambda t: 1 if t.get("kind") == "asr" else 0)
+    for tr in tracks[:2]:
+        try:
+            raw = eng_caption(vid, label=tr.get("label") or "")
+            text = raw.decode("utf-8", "replace") if isinstance(raw, (bytes, bytearray)) else str(raw)
+        except Exception:
+            continue
+        lines = _vtt_lyrics(text)
+        if any(w for _, w in lines):
+            return {"synced": True, "lines": lines, "len": int(length) or None}
+    return None
+
+
+def music_lyrics(title, artist, length, vid=""):
+    """{synced, lines, len}: LRCLIB first; if it has nothing, NetEase, Kugou and lyrics.ovh run together
+    and the first timed result wins, then the video's own captions as a last resort. A failing source is skipped.
     len is the length of the recording the times were made for, so the page can tell a music video
     (an intro, an ending) from the song itself"""
-    labels = {"lrclib": "LRCLIB", "netease": "NetEase", "ovh": "lyrics.ovh"}
-    for name, fn in (("lrclib", _lyrics_lrclib), ("netease", _lyrics_netease), ("ovh", _lyrics_ovh)):
+    labels = {"lrclib": "LRCLIB", "netease": "NetEase", "kugou": "Kugou", "ovh": "lyrics.ovh", "yt": "YouTube CC"}
+    usable = lambda r: bool(r and r.get("lines") and any(w for _, w in r["lines"]))
+    try:
+        r = _lyrics_lrclib(title, artist, length)
+    except Exception as ex:
+        log("music", f"lyrics lrclib FAIL {repr(ex)[:100]}")
+        r = None
+    if usable(r):
+        r["source"] = labels["lrclib"]
+        return r
+
+    # LRCLIB missed: ask the other lyric sites at the same time, so a missing song stays quick
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    sources = (("netease", _lyrics_netease), ("kugou", _lyrics_kugou), ("ovh", _lyrics_ovh))
+    ex = ThreadPoolExecutor(len(sources), thread_name_prefix="lyr")
+    plain_pick = None
+    try:
+        futs = {ex.submit(fn, title, artist, length): name for name, fn in sources}
         try:
-            r = fn(title, artist, length)
-        except Exception as ex:
-            log("music", f"lyrics {name} FAIL {repr(ex)[:100]}")
-            continue
-        if r and r.get("lines") and any(w for _, w in r["lines"]):
-            r["source"] = labels[name]
+            for fut in as_completed(futs, timeout=12):
+                name = futs[fut]
+                try:
+                    r = fut.result()
+                except Exception as err:
+                    log("music", f"lyrics {name} FAIL {repr(err)[:100]}")
+                    continue
+                if not usable(r):
+                    continue
+                r["source"] = labels[name]
+                if r.get("synced"):
+                    return r
+                if plain_pick is None:
+                    plain_pick = r
+        except Exception:
+            pass
+    finally:
+        ex.shutdown(wait=False, cancel_futures=True)
+    if plain_pick:
+        return plain_pick
+
+    # still nothing: the video's own captions (manual first, auto-generated second)
+    if vid:
+        try:
+            r = _lyrics_youtube_caption(vid, length)
+        except Exception as err:
+            log("music", f"lyrics yt FAIL {repr(err)[:100]}")
+            r = None
+        if usable(r):
+            r["source"] = labels["yt"]
             return r
     return {"synced": False, "lines": []}
 
@@ -293,7 +450,8 @@ def music_api(p, qs):
             return 400, {"error": "bad song"}
         # kept under what LRCLIB is asked, not the video alone: a music video found by search comes with the
         # video's title and channel, the same video on an album or artist page with the song's title and artist
-        key, fn = ("lyrics", vid, tuple(lyrics_queries(title, artist)[:3]), length), lambda: music_lyrics(title, artist, length)
+        key, fn = ("lyrics", vid, tuple(lyrics_queries(title, artist)[:3]), length), lambda: music_lyrics(title, artist, length, vid)
+        refresh = bool(qs.get("r"))
     elif what == "song":
         vid, title, artist = qs.get("v") or "", (qs.get("title") or "")[:300], (qs.get("artist") or "")[:200]
         try:
@@ -306,9 +464,12 @@ def music_api(p, qs):
         key, fn = ("song", vid, title, artist, length, hl, region), lambda: music_song_of(title, artist, length, hl, region)
     else:
         return 404, {"error": "unknown"}
+    refresh = what == "lyrics" and bool(qs.get("r"))
     with music_lock:
         hit = music_cache.get(key)
-    if hit and time.time() - hit[0] < MUSIC_TTL:
+    # an empty lyrics answer is remembered for 5 minutes only, so a later try asks the sources again
+    ttl = MUSIC_TTL if (what != "lyrics" or (hit and hit[1].get("lines"))) else 300
+    if not refresh and hit and time.time() - hit[0] < ttl:
         return 200, hit[1]
     try:
         out = fn()
@@ -316,7 +477,9 @@ def music_api(p, qs):
         log("music", f"{what} FAIL {repr(ex)[:120]}")
         return (200, hit[1]) if hit else (502, {"error": "YouTube didn't answer"})
     with music_lock:
-        music_cache[key] = (time.time(), out)
+        # a retry that still finds nothing is not kept, so the next try is fresh too
+        if not (refresh and what == "lyrics" and not (out.get("lines") or [])):
+            music_cache[key] = (time.time(), out)
         if len(music_cache) > 2000:
             for k in sorted(music_cache, key=lambda k: music_cache[k][0])[:400]:
                 music_cache.pop(k, None)

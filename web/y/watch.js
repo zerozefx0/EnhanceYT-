@@ -1,27 +1,13 @@
 // Watch page, Shorts, mini player
-import { $, $$, el, esc, icon, api, lib, settings, toast, fmtTime, fmtViews, fmtCount, ago, epoch, exactTime, thumb, normVideo, metaOf, pickThumb, fmtSubs, safeHtml, linkify, parseT, copy, PUBLIC, siteName, incognito } from "./util.js";
+import { $, $$, el, esc, icon, api, apiPeek, lib, settings, toast, fmtTime, fmtViews, fmtCount, ago, epoch, exactTime, thumb, normVideo, metaOf, pickThumb, fmtSubs, safeHtml, linkify, parseT, copy, PUBLIC, siteName, incognito } from "./util.js";
 import { videoInfo, videoInfoFast, prefetch, player, state, card, norm, remember, known, fillProgress, infinite, avatar, subBtn, navigate, videoMenu, shareDialog, saveDialog, downloadDialog, keysDialog, setList, inList, queue, setPosCache, hasPos, ensurePos, posToken, applyPosFetched, getPos, isWatched, setWatched, onWatchedChange, pageCleanup, popup, closePopup, syncWatchedMenuItem, mi } from "./core.js";
 import { loadPlaylist, plFill, plTotal } from "./pages.js";
 import { capText } from "./player.js";
 import { $t, LANG, LOCALE, REGION } from "./i18n.js";
 import { recOn, recTick, recDoneOnHide } from "./homerec.js";
 import { videoAspect } from "./video-aspect.js";
-
-const W = {
-  id: null, info: null, v: null,        // now playing
-  vote: "",                             // its like / dislike: "likes" | "dislikes" | ""
-  pl: null, plIndex: 0, plWait: false,  // playlist context (plWait, plLink, plSeq, plEnded: placeInList)
-  plLink: 0, plSeq: 0, plEnded: null,
-  related: [],
-  lists: [], relMore: null, relSeq: 0,  // mixes, albums and playlists beside the related videos; the token of their next page
-  sentMeta: false,
-  lastSave: 0,
-  unwatchedAt: null,
-  watchedLocked: false,
-  watchedSession: new Set(),
-  sigId: null, sigT: 0, sigAt: 0, sigSent: false, sigOn: false,   // this viewing, for the account's recommendations
-};
-export const watchState = W;
+import { watchState as W } from "./watch-state.js";
+export { watchState } from "./watch-state.js";
 
 function applyActiveWatchedGuard(id, on) {
   if (!W.id || (id && W.id !== id)) return;
@@ -316,7 +302,8 @@ export async function watch(page, m, alive) {
       // a second sooner, and the related videos and subscriber count are filled in when the full one arrives
       // both asked for at once: when the full one is kept (here or on the server) it is the one that wins
       full = videoInfo(id);
-      info = await Promise.race([full, videoInfoFast(id).then((f) => (f && !f.error ? f : full), () => full)]);
+      const kept = apiPeek(`/api/v1/videos/${id}`, 300000);
+      info = kept || await Promise.race([full, videoInfoFast(id).then((f) => (f && !f.error ? f : full), () => full)]);
     }
     catch (e) {
       if (!alive()) return;
@@ -1107,7 +1094,8 @@ export async function shorts(page, m, alive) {
       // as on the watch page: the full answer when it is here already (prefetched), else the quick one, so the
       // Short starts about half a second sooner; the channel's picture and the title in the app's language follow
       full = videoInfo(id);
-      info = await Promise.race([full, videoInfoFast(id).then((f) => (f && !f.error ? f : full), () => full)]);
+      const kept = apiPeek(`/api/v1/videos/${id}`, 300000);
+      info = kept || await Promise.race([full, videoInfoFast(id).then((f) => (f && !f.error ? f : full), () => full)]);
     } catch (e) { player.showErr(e.message); return; }
     // prefetch the next 2 Shorts
     prefetchNext(id);

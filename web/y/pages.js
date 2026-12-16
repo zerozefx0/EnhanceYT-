@@ -7,7 +7,7 @@ import { $t, LANG, LANGS, LOCALE, REGION, fmtShort, langLabel } from "./i18n.js"
 import { bgFallback } from "./avatars.js";
 import { LOCAL_SORTS, viewLimit, refineSearch, searchSourceSort } from "./search-filters.js";
 import { musicFilter, homeMusicFilter, withTimeout, serverHomeUsable, recRestart } from "./homerec.js";
-import { watchState } from "./watch.js";
+import { watchState } from "./watch-state.js";
 
 const grid = (cls = "") => `<div class="vgrid ${cls}"></div>`;
 const spinner = `<div class="loading"><div class="spinner"></div></div>`;

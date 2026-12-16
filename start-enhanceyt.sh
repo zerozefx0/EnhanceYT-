@@ -7,7 +7,7 @@ DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$DIR" || exit 1
 
 mkdir -p state
-URL="http://192.168.1.71:8080"
+URL="http://127.0.0.1:8080"
 
 # Start the watchdog in its own session, so it keeps running after this script exits.
 if ! pgrep -f '[e]nhanceyt-watchdog.sh' >/dev/null 2>&1; then

@@ -74,11 +74,13 @@ const handles = new Set();
  */
 export function sound(el, kind) {
   const h = {
-    el, kind, db: NaN, fadeV: 1, g: null,
+    el, kind, db: NaN, fadeV: 1, userV: 1, g: null,
     /** this video's loudness (dB over YouTube's target), NaN when unknown */
     level(db) { h.db = +db; h.update(); },
     /** 0..1 on top of everything (fading between songs, the sleep timer) */
     fade(v) { h.fadeV = Math.max(0, Math.min(1, v)); h.gain(); },
+    /** user volume 0..1 (music player) */
+    user(v) { h.userV = Math.max(0, Math.min(1, v)); h.gain(); },
     wanted() {
       if (!CAN_FX) return false;
       const f = fx();
@@ -90,7 +92,7 @@ export function sound(el, kind) {
       h.gain();
     },
     gain() {
-      const v = (CAN_LEVEL ? levelOf(h.db) : 1) * h.fadeV;
+      const v = (CAN_LEVEL ? levelOf(h.db) : 1) * h.fadeV * (kind === "music" ? h.userV : 1);
       if (h.g) {
         // the element's own volume (the video's slider) still applies before the graph
         if (kind === "music") el.volume = 1;
