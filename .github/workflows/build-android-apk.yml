@@ -62,10 +62,15 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Decode release keystore (optional)
-        if: ${{ secrets.KEYSTORE_B64 != '' }}
+        # secrets context is not allowed in step `if:` — check inside the shell instead
         env:
           KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
-        run: echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then
+            echo "No KEYSTORE_B64 secret set; release APK will be debug-signed."
+            exit 0
+          fi
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
 
       - name: Run Android unit tests
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.run_tests }}
@@ -82,12 +87,15 @@ jobs:
           GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx3g
           # Empty values are unset below, so a release build without a keystore
           # falls back to debug signing and still installs by sideloading.
-          ENHANCEYT_KEYSTORE: ${{ secrets.KEYSTORE_B64 != '' && format('{0}/release.jks', runner.temp) || '' }}
           ENHANCEYT_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           ENHANCEYT_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           ENHANCEYT_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           set -euo pipefail
+          # Point at the decoded keystore only when the decode step actually wrote one.
+          if [ -s "$RUNNER_TEMP/release.jks" ]; then
+            export ENHANCEYT_KEYSTORE="$RUNNER_TEMP/release.jks"
+          fi
           for v in ENHANCEYT_KEYSTORE ENHANCEYT_KEYSTORE_PASSWORD ENHANCEYT_KEY_ALIAS ENHANCEYT_KEY_PASSWORD; do
             if [ -z "${!v:-}" ]; then unset "$v"; fi
           done
