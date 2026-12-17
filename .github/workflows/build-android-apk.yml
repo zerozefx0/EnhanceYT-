@@ -1,12 +1,36 @@
 name: Build Android APK
 
+# Builds the Android app (app/ module :android) on a GitHub-hosted runner.
+# Push to main: builds debug + release. Manual run: pick debug, release or both.
+# The APKs are uploaded as workflow artifacts (Actions -> run -> Artifacts).
 on:
   workflow_dispatch:
+    inputs:
+      build_type:
+        description: "APK type to build"
+        type: choice
+        default: both
+        options: [both, debug, release]
+      run_tests:
+        description: "Run Android unit tests"
+        type: boolean
+        default: true
   push:
     branches: [main, master]
+    paths:
+      - "app/**"
+      - ".github/workflows/build-android-apk.yml"
+  pull_request:
+    paths:
+      - "app/**"
+      - ".github/workflows/build-android-apk.yml"
 
 permissions:
   contents: read
+
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -20,7 +44,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: "21"
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
@@ -28,24 +52,85 @@ jobs:
           accept-android-sdk-licenses: true
           packages: platform-tools
 
-      - name: Accept Android SDK licenses and install build dependencies
+      - name: Install Android platform and build tools
         shell: bash
         run: |
           yes | sdkmanager --licenses >/dev/null || true
-          sdkmanager --install "platforms;android-36" "build-tools;35.0.0"
+          sdkmanager --install "platforms;android-36" "build-tools;35.0.0" "build-tools;36.0.0"
 
-      - name: Build release APK
+      - name: Set up Gradle (with dependency cache)
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Decode release keystore (optional)
+        if: ${{ secrets.KEYSTORE_B64 != '' }}
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+
+      - name: Run Android unit tests
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.run_tests }}
         working-directory: app
         env:
           GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx3g
         run: |
           chmod +x ./gradlew
-          ./gradlew --no-daemon --max-workers=2 --stacktrace :android:assembleRelease
+          ./gradlew --no-daemon --max-workers=2 --stacktrace :android:testDebugUnitTest
 
-      - name: Upload APK
+      - name: Build APK
+        working-directory: app
+        env:
+          GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx3g
+          # Empty values are unset below, so a release build without a keystore
+          # falls back to debug signing and still installs by sideloading.
+          ENHANCEYT_KEYSTORE: ${{ secrets.KEYSTORE_B64 != '' && format('{0}/release.jks', runner.temp) || '' }}
+          ENHANCEYT_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          ENHANCEYT_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          ENHANCEYT_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          for v in ENHANCEYT_KEYSTORE ENHANCEYT_KEYSTORE_PASSWORD ENHANCEYT_KEY_ALIAS ENHANCEYT_KEY_PASSWORD; do
+            if [ -z "${!v:-}" ]; then unset "$v"; fi
+          done
+
+          chmod +x ./gradlew
+          kind="${{ github.event_name == 'workflow_dispatch' && inputs.build_type || 'both' }}"
+          tasks=""
+          case "$kind" in
+            debug)   tasks=":android:assembleDebug" ;;
+            release) tasks=":android:assembleRelease" ;;
+            *)       tasks=":android:assembleDebug :android:assembleRelease" ;;
+          esac
+          echo "Building: $tasks"
+          ./gradlew --no-daemon --max-workers=2 --stacktrace $tasks
+
+          ver=$(sed -n 's/^app.version=//p' gradle.properties | tr -d '\r')
+          mkdir -p "$GITHUB_WORKSPACE/dist"
+          if ls android/build/outputs/apk/debug/*.apk >/dev/null 2>&1; then
+            cp android/build/outputs/apk/debug/*.apk "$GITHUB_WORKSPACE/dist/EnhanceYT-${ver}-debug.apk"
+          fi
+          if ls android/build/outputs/apk/release/*.apk >/dev/null 2>&1; then
+            cp android/build/outputs/apk/release/*.apk "$GITHUB_WORKSPACE/dist/EnhanceYT-${ver}-release.apk"
+          fi
+          ls -lh "$GITHUB_WORKSPACE/dist"
+
+      - name: Check APK files
+        shell: bash
+        run: |
+          set -e
+          for f in dist/*.apk; do
+            [ -f "$f" ] || { echo "No APK was built"; exit 1; }
+            unzip -l "$f" | grep -q 'AndroidManifest.xml'
+            echo "OK: $f ($(du -h "$f" | cut -f1))"
+          done
+          sha256sum dist/*.apk > dist/SHA256SUMS.txt
+          cat dist/SHA256SUMS.txt
+
+      - name: Upload APK artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: EnhanceYT-release-apk
-          path: app/android/build/outputs/apk/release/*.apk
+          name: EnhanceYT-apk-${{ github.run_number }}
+          path: |
+            dist/*.apk
+            dist/SHA256SUMS.txt
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30

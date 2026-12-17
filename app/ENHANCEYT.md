@@ -42,14 +42,29 @@ The original server/web copy stays in the parent folder and is not touched by th
   the cards shows the profile in use and opens the profiles. Quality gains a Downloads group:
   download quality, sound quality, H.264 compatibility and a shortcut to the Downloads screen.
 
-## Build later
+## Build
+
+Requirements: JDK 21, Android SDK platform 36 (`platforms;android-36`) and build-tools 36.0.0.
+Run Gradle from the `app/` folder:
 
 ```sh
-./gradlew --no-daemon :android:assembleRelease
+cd app
+./gradlew --no-daemon --max-workers=2 :android:testDebugUnitTest
+./gradlew --no-daemon --max-workers=2 :android:assembleDebug
+./gradlew --no-daemon --max-workers=2 :android:assembleRelease
 ```
 
-The APK is in `android/build/outputs/apk/release/`. With no release keystore it is signed with the
-debug key, which is fine for sideloading. The signing env vars are `ENHANCEYT_KEYSTORE`,
-`ENHANCEYT_KEYSTORE_PASSWORD`, `ENHANCEYT_KEY_ALIAS`, `ENHANCEYT_KEY_PASSWORD`.
+The APKs are in `app/android/build/outputs/apk/debug/` and `app/android/build/outputs/apk/release/`.
+With no release keystore the release APK is signed with the debug key, which is fine for
+sideloading. The signing env vars are `ENHANCEYT_KEYSTORE`, `ENHANCEYT_KEYSTORE_PASSWORD`,
+`ENHANCEYT_KEY_ALIAS` and `ENHANCEYT_KEY_PASSWORD`; blank values are ignored.
 
-This fork stays under the upstream AGPL-3.0 license. Existing copyright and license notices are kept.
+### Cloud build (GitHub Actions)
+
+`.github/workflows/build-android-apk.yml` builds debug and release APKs on an Ubuntu runner and
+uploads them as artifacts. Run it from **Actions → Build Android APK → Run workflow**, or push to
+`main`. To sign the release APK with your own key, add the secrets `KEYSTORE_B64`,
+`KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD` in the repository settings.
+
+This fork's app module is under the GPL-3.0 license (`app/LICENSE`); the upstream server and web
+code is under AGPL-3.0 (`LICENSE`). Existing copyright and license notices are kept.

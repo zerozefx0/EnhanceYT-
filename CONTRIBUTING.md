@@ -62,8 +62,8 @@ Want to join the triage team or review an area? Say so in `#development` on
 
 ## Pull requests
 
-- Send app changes to `android-app`, server and web changes to `main` (see the README)
+- Send Android app changes (`app/`) and server/web changes to `main` in this repository (see the README). The upstream project uses separate `android-app` and `main` branches.
 - Link the issue (`Fixes #123`); for a feature, an `accepted` one
 - Say how you tested it, and whether an AI tool helped (see the README)
 
-By contributing you agree that your work is released under the [AGPL-3.0](LICENSE), like the rest of the project.
+By contributing you agree that your work is released under the [AGPL-3.0](LICENSE) for the server and web code, and under the [GPL-3.0](app/LICENSE) for the app code, like the rest of the project.

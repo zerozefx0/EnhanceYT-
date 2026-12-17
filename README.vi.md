@@ -1,3 +1,6 @@
+
+> **Ghi chú:** Kho này chứa ứng dụng Android (`app/`). Xem [README.md](README.md) (tiếng Anh) để biết cách build APK Android và thông tin của kho này.
+
 <div align="center">
 
 ## 💖 Thank you, supporters

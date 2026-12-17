@@ -30,8 +30,6 @@ android {
     }
     // the same build with its native libraries compressed in the APK (smaller to send; unpacked once at install)
     if (findProperty("arm64") == "true") packaging.jniLibs.useLegacyPackaging = true
-    defaultConfig {
-    }
 
     // V8 for the SABR engine (arm64): built only when android/v8 holds the v8-build branch's library
     if (file("v8/lib/libv8_monolith.a").exists()) {
@@ -52,13 +50,15 @@ android {
     androidResources.noCompress += "ttf"
 
     signingConfigs {
-        // the release key lives outside the repository; without it the APK is signed with the debug key
-        val ks = providers.environmentVariable("ENHANCEYT_KEYSTORE").orNull
-        if (ks != null) create("release") {
+        // the release key lives outside the repository; without it the APK is signed with the debug key.
+        // Blank environment variables are ignored so CI runs without secrets still build.
+        val ks = providers.environmentVariable("ENHANCEYT_KEYSTORE").orNull?.takeIf { it.isNotBlank() }
+        val ksPassword = providers.environmentVariable("ENHANCEYT_KEYSTORE_PASSWORD").orNull?.takeIf { it.isNotBlank() }
+        if (ks != null && ksPassword != null && file(ks).isFile) create("release") {
             storeFile = file(ks)
-            storePassword = providers.environmentVariable("ENHANCEYT_KEYSTORE_PASSWORD").get()
-            keyAlias = providers.environmentVariable("ENHANCEYT_KEY_ALIAS").getOrElse("enhanceyt")
-            keyPassword = providers.environmentVariable("ENHANCEYT_KEY_PASSWORD").orNull ?: storePassword
+            storePassword = ksPassword
+            keyAlias = providers.environmentVariable("ENHANCEYT_KEY_ALIAS").orNull?.takeIf { it.isNotBlank() } ?: "enhanceyt"
+            keyPassword = providers.environmentVariable("ENHANCEYT_KEY_PASSWORD").orNull?.takeIf { it.isNotBlank() } ?: ksPassword
         }
     }
 

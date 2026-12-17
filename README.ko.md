@@ -1,3 +1,6 @@
+
+> **참고:** 이 저장소는 Android 앱(`app/`)을 포함합니다. Android APK 빌드 방법과 이 저장소의 안내는 영문 [README.md](README.md)를 보세요.
+
 <div align="center">
 
 ## 💖 후원해 주신 분들께 감사드려요
